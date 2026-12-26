@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Butschi’s IDLE-Merge</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAANnUlEQVR4AcRZeXSU1RX/fbNl9uzJZAWMJECKiYSCAibEni4qp9jTBbsca1utrUptTzdbsf/YHu2i9LS2pYr0dEMpFaxLrKJEFDdkCUhMQpiQzEwmC0lmX769932TGULIoMJ4Ooeb+91337v3/t6935s7Dx3e96cw324uaCNa++GSvRVwFr3fsN4TgMNasP5jH3Udv+ML+cEb1xW+3NZs77ziUmvnVXWWztY5aPV8S+cKl7lzRZG5c1WBZU5qybd0LrRbOmttts4amz1D86y2zgZLwb5lBbbJ+pKK4zab81PvBeS8AMpLCrf8+juuJx+8qaRxYkjCE/tEHHQD74zpcHhcj0NzUNekHt0xA7pFA47K+jmpV9HDz+kxqeMwRRGkaULPwWcAll23EocObmnc9L0Nz7lKXQ+dDwQtn1vN0F9/mfnW1lgUtv4wDgxx2LKkCO6rqjDUyqh6FmdjVfC0zh5Py++td6+pwqONxdi39zCmAlHceet6fG79lbdbrc7r5o4SyAqAU7nv3rPMgEqHHu4g0OowYo2JQyKcQCTEKI5IOEnPxDWZxkgOh9IycZIjGfm99YloEisNKlbbDXjhhQ4ceekBbPrsCAXJbfzAABqKuRa7KYXvlE9GFdRUsAxAUoLx82tg33QD7Pd88QxdoGz43BpERTljvwoKFhf1YdViEeVFBixekNfygQEUGHQlnS8J6HlKRumwDjwvkoME2A4bVjYgf0MrzE0LckIFN7TCcOXijH2el87EK6vIN3ElZwbOfkpt8dljmqREOFzOG1FhSE3haYdCMR6RuAi12KHNyeUfxWlD2j7z1XMshJf+6oFvlxdcbAagWU5T0c0anC0ejatIKirCtBtBScHgnqNIjgRmT7tgmdka3NOVsc+Tr9oIj+UFHBz03p3PcFYAAhnZPK7DvSNm9PJWMKMs+JCkwnvci11tm/DPhbdP0234Zz17Jq6N3Ybtmnz7+9I/0Xo3vN0+pO2zzUoHrcqAlFTT4jk8K4AxyUCvkhVWPR3MtKxb1Ws7FKIMhMloUFRIVpCSVYQ0mXgO9MxX34CElzsEDHeQszhHEcz9LyuAmdPzqgvh43T4ld6KbXoztnF5+IvGzVn4hem36sx4gHwwX1Wn9WiGEXb9+UPMqjWajWi6pR13/PsHuOnuDWCfBDgCoodXR8QR5ZgPk80Yd/ZuU0IRpSQw/3NRVgC1jbX40s3XoKamLLPOXr4G5Y3fRWXzPR8KMdvMB3P4RlTFL0b1+M24BQFqSdjYXJQVwMzJvsF3YbRUoKT+ZlzSsBLz6xox75IlmDfNs8mumsUw2S9BnqNO484GA0pbR1HUEoe5rBSm6fG03lLUjJKF34DRWgGPaIVZZ4GRsjwzltnPWQEoUgIHXtyCia6fo87eBWvJcigSD1WRiAvE6ftAYjwtS1DPkkX60ovBZA9j+Ya9uPTGraj5wqMoa3seFdfuRN2tv0HJVU9D5RKQya6iiGSXB+PW4uWZOA0mA6wFtow8+yErAINyGm1LgqgpS51CqiJrxhVZgKJKUGRySFzOyOnxFI/Hk6ho7sO1P3kaRrOIJY0yxKnSs/znL+1C/rL9YEErM0AwX/mLKtD20+vx445NqKhznbVuppAVwMxJA/1RqHQga05Y4LTTKacC1LQ8i89bexBN697Bf391FV7+03L4j1yChcUV6N18C9zbbsDJh7+Cnge/hYn9LUjZFTKc+brhzvW4dv0qOB3WmaGc85wVgEL9yJ7tw+j5xyDKx+Ngu6Kw3VbIEaOZz0yeQZUtfai5fAgd91+BwLCJdljAwZ31yHdFUVAZRtxfiPiYgwKWoGWQ1mqcbDLOfGUiZVmWIhlx9kN2AGEJK2yK1k6zRWxXGAC24+cjizOC+k8ew76HlyB6WkcZIsCUsfgUh4EDZaheMkqBC5lxlYJWSK9xemac+Ro4cUhrpyX3L2FUsrctWQGwoNPE2mmVvbzkgO2QQuWSjV96dR/69pdgtM8Chc1ntc24zGO834ay+qnUOMmz9WlZpfct3U47rHqc75MVgCKqmNlOq6qipVslIDKlPM3zhAiW+fbgq6e24zvurVh0724Y7juOPD5M83kqPTHFCXTYy6FwahTOmB8cAZMJhKqc0bNNYTKznQmaGkgxLmXE2Q/ZAcxqp5lRlt5UuukUorRDEvHJwSdxi3Ec6+pduMJqwrKQHtdGTmL9ib8BNIcdkTo6klcNdeDOZx/Dmu/34We+x7Gx5yE0jh0A06sELsWFlKwqyHk7rVJamRNFFagEeDBeGXZjjVVF1bq1cHz248hrrEOl1YLyvDw0IIaaYC9lQEDzyBvYaBhG2/qr0dS6HE2FTiy1mXD9xH6URT1a0AplVbNPXKUs56id5nDvaKqdVugYZelVaNfT3C6EYTfoIYejEN1DgCCCMxmRRw2YWa+Hkw9ScALWJgdQu3AebO0rYWyYD0uNC0U0ryjPhEVT3RpIhbKVsiuAvcTpUiG3F9NO22DVGVK20hnQ0i1Codp18gHEZBn80V4kXzsMwe1FMpGEoChgHbydAKhU5y4koQQjiNMcyTsGhb7kOI6DnqhMDGkgFfai03vBuEq+ctpOW+YVU8AylY4AlVIMVdSOwTFTPiZ4AaMePwLd/Qj6xzCZFBARJcQlCX5TIdiLGVA4jE8GkSAAya4exCcC9CNe0oDGqQNVyKZCQFnwjLMM5KSdvuzmdty+8we48a7PgyImAFT7sgSZykghPmQqwmBShnt0HEOxBHxEozyfAiXrMJhHwClj3YoF3ngCnqkQRhhRlqYEAWEqOY+hAKx8FJrHgtc4ZQDTn4tqp798yzWorS3TTClklBlnR5+2YwqPOP0+eBwLcCjBYTAWh5cC81OgPbIROwpbEKM6kqksXnQsQj9dCJyiOYPRGIaphEaTPAYUIw5Zq6FQ+aSDZ/PZZuW8nVZ5DznikYhT2PwEGvK6sMLxCgz2EWwtXYlfFKzGg/Zm3F+4GluKV8FrcGjzWcn59Rb8rmgVdnIuvCjZ8bzixC7TfDxSfCV4OjLTwTPO5ivJIeS8nYbKQ428Blv0Jfz+00/j0buDuP+OJH731T78eu1u8MoghuUJBAUf1ORJKIn+aX5S40HBi5eNOjxudmC32YbX9TIE/hTNS+m1+Yke8rGfylXQss7+GEw5aKfptEN1mR7VpSI2NPmwfN01MHx0C6wLPoGqujIsXWLDdfX9qC7woabQd+G8cIx8SJqvBVe6ctdOL19kxsFtNRpds9oOUP1THwzIMej0OpgsJtz5mTNz0nMvht9/l5K7dvqHjzRg4yOXYePDS9HrMSPk6Qb8u6FMHkSULm/5hIAXjlVq+o2PLJ3mqflsjUbT69+v/kd/bYb2yUU7PRoxIRBWEIwCPaMl8J0Yhbd3CP6B05gYDiAyGYM7UqPpA2F1mqfmByKzZNL3uv1456kn4d+5HZ4nHsPbzz+PIbLD7KfX+yckHKHb6Zy004LAQxQFMH4sshgdR8rRfTyBYXcAbp8VzwxcjpFEgaYXRTELFxCNhnHk8GtY1bUXOysN+MeiIjxUbccDXBDW/c+g98RxWpvyw+yw2+mctNPMmEBfPIwneAlvTDXh4e6rUXtbPyYX34ee8HzNMdMzkHNzAbF4DPVjg/h+XTFKt26D5aav07VNOWrzrfimXQ9pqI9uwZO0WalN0EooF+20FhR9+87kAmVkbGQMZa5SCp4yNEsvziGPjHrxESMHp9UMHOsCRQvY7LAYdLDTcVkmxBGOhDL29v7Ng+FdHnAXezs9VzAMjGdwCOUV5cimnz0eoeBUFQhQy4HnngXefgvKsA+8rEAmhREcgqHJjL2WfI6A6bREZPuTVSsoKjaPc1o7nS4fFjQrj0gkiLFxP3bseAxP7NyBkTGfJrNxpk/PO8MFrSzMeRb00CWwl/5L6nS/G8HeExiLCQgkRMQEGYMELs9kSWWA3iUWdE7aaZHKJR1MLBbBO+8ehvtUL/6zexd++8CDGDjVp8lsnOlFci6IvBZ0ap2gBWWzO/GKosPBYALuqRiGCIiPaDzOYw/9x4nfYIZOp0uto/X7cnU7rQWh1bQAifp/k9HENuccYuNMr83XQAiZcmDlpKffFo6SCtxFzd9DAR7/noxjZzCJzXQD8gdRhwpXLdmXNLAirW+C8eJupy+bbqcrXI6UUfrVxLrSmuo61FQtQFXFPFQSMc5kNs70ogaWp50UptelThWR1judhch31aCDrtF/K+rxZ+pI38xzoKb6UphMpsz8Uj6ibVBO2ulvf20tJifHMTE5hsmpcY2iVErxRAwJIsaZnNal52XjyWQCNqsdBfnFcDoKwd6NaCyUsT8xMYaG8Onc3U6PD/dRKQjajor0PnzoRJkaFi0w6ywXfjvt8fhPHphxO63l8//wR6XjNanHyWyusx6jHn/oj3/afhR/75jC068GsXKJESsWGdBUy2GpS8GyUhktZedSc7GMRpuERqOEJur556IGnYwK+iFTTEd1kQLMRacdOoRaKjHcXIpAUvjjBwYQSwQ379jjtd/3F3/bH/410b73rUB759vB9te7I+1v9sfbXx1ItL/iPpdeG0y0HxhNth+YSra/HkzMSYdDifaT0Xi7JxZr98aic9Lb3tH2XXvebNv93Cv5LJZsAP4HAAD//wSLezIAAAAGSURBVAMApzNmkxpSH8QAAAAASUVORK5CYII=">
+<style>
+:root {
+  --hell: #f6efdc; --tinte: #1c1a22; --gelb: #ffc93c; --rot: #e0301e; --orange: #f07a1f; --lack: #22202a; --lampe: #ffb52e;
+  --schild: 8vh; --pult: 18vh; color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  font-family: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; color: var(--hell);
+  background: #120f16 radial-gradient(ellipse at 50% 45%, #4a2d2b 0%, #241a22 45%, #0d0b10 80%);
+  overflow: hidden; user-select: none; -webkit-user-select: none;
+}
+/* Gehäuse: Seitenwände mit Streifen, darin Schild, Bildschirm, Pult */
+#spiel {
+  position: relative; height: 100vh; height: 100dvh; width: -moz-fit-content; width: fit-content; margin: 0 auto; padding: 0 30px; display: flex; flex-direction: column;
+  background: linear-gradient(90deg, #000 0, transparent 5px, transparent 25px, #000 30px, #000 calc(100% - 30px), transparent calc(100% - 25px), transparent calc(100% - 5px), #000 100%),
+    repeating-linear-gradient(155deg, #f6e3b4 0 26px, var(--gelb) 26px 52px, var(--orange) 52px 78px, var(--rot) 78px 104px, #6d1a2a 104px 150px);
+  box-shadow: 0 0 60px #000;
+}
+#schild {
+  height: var(--schild); min-height: 40px; max-height: 84px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  background: linear-gradient(#5a0f12, #a81c18 50%, #5a0f12); border: 3px solid #0d0b10; border-radius: 10px 10px 0 0;
+}
+#schild::before, #schild::after { content: ""; position: absolute; left: 0; right: 0; height: 9px; background: radial-gradient(circle, #fff6c8 0 2px, var(--lampe) 3px, transparent 4px) 0 0 / 18px 9px; animation: lampen 1.3s steps(1) infinite; }
+#schild::before { top: 1px; } #schild::after { bottom: 1px; animation-delay: -.65s; }
+h1 {
+  font: italic 400 min(5vh, 46px)/1 Impact, "Arial Black", Bahnschrift, sans-serif; letter-spacing: .03em; white-space: nowrap; padding: 0 .3em; color: #fff3b8;
+  text-shadow: 0 0 6px #ffcf4a, 0 0 18px #ff9a1f, 0 0 34px #ff6a00; animation: leuchten 1.3s infinite;
+}
+@keyframes leuchten { 0%, 52% { opacity: 1; } 60%, 92% { opacity: .38; } 100% { opacity: 1; } }
+@keyframes lampen { 0% { opacity: 1; } 50% { opacity: .25; } }
+#kulisse { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+/* Bildschirm */
+#innen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 13px; }
+#stand, #feld, #kette { position: relative; } #kette, .wert span { text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+#schirm { position: relative; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 158px auto 158px; gap: 18px; padding: 12px 18px; background: #0a0f1f; border: solid #17151c; border-width: 10px 6px; box-shadow: inset 0 0 0 2px #000, inset 0 0 50px #000; border-radius: 22px; }
+#schirm::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; border-radius: 14px; background: repeating-linear-gradient(rgb(0 0 0 / .13) 0 1px, transparent 1px 3px), linear-gradient(115deg, rgb(255 255 255 / .07), transparent 30%); }
+#feld { position: relative; min-width: 0; min-height: 0; }
+#brett { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; touch-action: none; cursor: crosshair; }
+.seite { min-height: 0; min-width: 0; }
+#stand { display: grid; align-content: center; gap: 2.6vh; }
+.wert span { display: block; font-size: 15px; color: #c9c3e6; }
+.wert b { display: block; font: 700 38px/1.1 Consolas, "Lucida Console", monospace; letter-spacing: -.04em; color: var(--lampe); text-shadow: 0 0 10px rgb(255 140 0 / .7); }
+#rekord { font-size: 26px; } #satzname { font-size: 22px; letter-spacing: 0; color: #7dffb0; text-shadow: 0 0 10px rgb(60 255 140 / .5); }
+#naechstes { width: 96px; height: 96px; display: block; margin-top: 4px; }
+#kette { list-style: none; padding: 0; display: grid; align-content: center; gap: .45vh; height: 100%; }
+#kette li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 9px; font-size: 15px; }
+#kette canvas { width: min(4.5vh, 42px); height: min(4.5vh, 42px); display: block; }
+#kette li.fremd { opacity: .5; }
+/* Bedienpult */
+#pult {
+  height: var(--pult); min-height: 104px; max-height: 172px; flex: none; display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; justify-items: center; gap: 10px; padding: 0 14px;
+  background: linear-gradient(rgb(255 255 255 / .16), transparent 8%), radial-gradient(circle at 10px 10px, #77727f 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 10px) 10px, #77727f 0 3px, transparent 4px), linear-gradient(#383440, #1a181f);
+  border: 3px solid #0d0b10; border-top: 5px solid var(--gelb);
+}
+#stick { height: calc(100% - 8px); width: 150px; touch-action: none; cursor: grab; overflow: visible; }
+button { font: inherit; font-size: 16px; font-weight: 700; color: var(--tinte); background: var(--hell); border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer; min-height: 40px; }
+button:hover { background: #fff; }
+button:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; }
+.knoepfe { display: grid; grid-template-columns: repeat(4, 46px); grid-gap: 9px 8px; }
+.knoepfe button { box-shadow: 0 4px 0 #a79c80, 0 6px 5px rgb(0 0 0 / .6); }
+.knoepfe button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a79c80; }
+#neu { grid-column: 1 / -1; white-space: nowrap; }
+#neu.sicher { background: var(--gelb); }
+.knoepfe button:not(#neu) { padding: 0; } .knoepfe svg { display: block; margin: auto; }
+.knoepfe [aria-pressed="true"] .aus, .knoepfe [aria-pressed="false"] .an { display: none; }
+#knopf { position: relative; width: min(13.5vh, 122px); height: min(13.5vh, 122px); min-width: 84px; min-height: 84px; padding: 0; border-radius: 50%; touch-action: none; background: radial-gradient(circle at 40% 30%, #6a6572, #0c0b0f 70%); box-shadow: 0 4px 8px #000, inset 0 0 0 2px #000; }
+#knopf i { position: absolute; left: 11%; top: 11%; width: 78%; height: 78%; border-radius: 50%; background: radial-gradient(circle at 38% 28%, #ff8d7c, #d41b12 45%, #7c0707); box-shadow: 0 9px 0 #5a0505, 0 13px 9px rgb(0 0 0 / .7); transform: translateY(-8px); transition: transform .06s, box-shadow .06s; }
+#knopf i::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 50%; background: radial-gradient(circle at 45% 38%, #fff2d8, #ff6a4a 38%, #ff2a14 75%); box-shadow: 0 0 26px 8px rgb(255 50 20 / .75); animation: blinken 1s infinite; }
+#knopf.gedrueckt i { transform: translateY(1px); box-shadow: 0 0 0 #5a0505, 0 1px 2px #000; }
+#knopf.gedrueckt i::after { animation: none; opacity: 1; }
+@keyframes blinken { 0%, 42% { opacity: .95; } 55%, 90% { opacity: 0; } 100% { opacity: .95; } }
+#rekfeld { display: block; background: none; padding: 0; min-height: 0; text-align: left; font-weight: 400; } #rekfeld span { text-decoration: underline; text-underline-offset: 3px; }
+.bestenliste:empty::before { content: "Noch keine Einträge."; }
+#rekweg { width: 100%; background: none; border: 2px solid var(--rot); color: #a81c10; } #rekweg.sicher { background: var(--gelb); } #rekweg:disabled { opacity: .4; cursor: default; }
+#rekwahl .fertig { margin-top: 10px; }
+/* Rundenende und Auswahlfenster */
+#ende { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; display: grid; align-items: center; justify-items: center; padding: 10px; overflow: auto; background: rgb(8 8 20 / .72); border-radius: 14px; }
+#ende[hidden] { display: none; }
+#karte { background: var(--hell); color: var(--tinte); border-radius: 10px; padding: 20px 24px; width: min(100%, 370px); }
+#karte h2 { font-size: 26px; line-height: 1.1; }
+#karte .punkte { font-size: 48px; font-weight: 700; line-height: 1.1; }
+#karte p { font-size: 16px; line-height: 1.35; }
+.bestenliste { list-style: none; padding: 0; margin: 12px 0; font-size: 16px; font-variant-numeric: tabular-nums; }
+.bestenliste li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 76px; grid-gap: 6px; align-items: baseline; padding: 4px 8px; border-radius: 4px; }
+.bestenliste span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bestenliste span:nth-child(3) { font-weight: 700; }
+.bestenliste span:nth-child(4) { font-size: 14px; text-align: right; font-weight: 400; }
+.bestenliste li.jetzt { background: var(--gelb); font-weight: 700; }
+#namensfeld { display: block; margin-top: 10px; font-size: 15px; font-weight: 700; }
+#namensfeld[hidden] { display: none; }
+#name { display: block; width: 100%; margin-top: 4px; padding: 7px 11px; font: inherit; font-size: 19px; color: var(--tinte); background: #fff; border: 2px solid var(--tinte); border-radius: 6px; user-select: text; -webkit-user-select: text; }
+#name:focus { outline: 3px solid var(--gelb); outline-offset: 1px; }
+#nochmal, .fertig { width: 100%; background: var(--rot); color: #fff; font-size: 18px; }
+#nochmal:hover, .fertig:hover { background: #b82214; }
+dialog { margin: auto; border: 0; border-radius: 10px; padding: 24px; width: min(420px, 94vw); background: var(--hell); color: var(--tinte); }
+dialog::backdrop { background: rgb(8 8 20 / .75); }
+dialog h2 { font-size: 28px; line-height: 1.1; margin-bottom: 14px; }
+.fertig { margin-top: 20px; }
+#fkfeld { height: 124px; display: grid; align-items: center; justify-items: center; border-radius: 6px; font-size: 18px; background: linear-gradient(90deg, #fff 50%, #c9d3d6 50%); border: 2px solid var(--tinte); }
+fieldset { border: 0; padding: 0; margin-top: 16px; }
+legend { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+fieldset:disabled { opacity: .45; }
+.wahl { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; } .wahl.zwei { grid-template-columns: 1fr 1fr; } .wahl.eine { grid-template-columns: 1fr; }
+.wahl label { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 12px; font-size: 18px; border: 2px solid #8b8794; border-radius: 6px; background: #fff; cursor: pointer; }
+.wahl label.an { border-color: var(--tinte); background: var(--gelb); font-weight: 700; }
+.wahl label:focus-within { outline: 3px solid var(--tinte); outline-offset: 2px; }
+.wahl input { position: absolute; opacity: 0; pointer-events: none; }
+.wahl i { width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; border: 2px solid var(--tinte); }
+.wahl.eine label { justify-content: flex-start; } .wahl.eine span { flex: 1; } .wahl.eine canvas { width: 44px; height: 44px; margin-left: 5px; }
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  :root { --schild: 46px; --pult: 128px; }
+  #spiel { width: 100%; padding: 0 5px; }
+  h1 { font-size: min(7.4vw, 40px); }
+  #schirm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 6px 8px; border-width: 5px 3px; border-radius: 14px; }
+  #stand { grid-template-columns: auto auto auto auto; justify-content: space-between; align-items: center; gap: 8px; }
+  .wert span { font-size: 13px; } .wert b { font-size: 24px; } #rekord { font-size: 18px; } #satzname { font-size: 16px; }
+  #naechstes { width: 44px; height: 44px; margin: 0; }
+  #kette { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; height: auto; }
+  #kette li { display: block; } #kette span { display: none; }
+  #kette canvas { width: 100%; height: auto; max-width: 44px; margin: auto; }
+  #pult { padding: 0 4px; gap: 4px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } #stick { width: 80px; } #knopf { width: 84px; height: 84px; min-width: 0; }
+  .knoepfe { grid-template-columns: repeat(4, 38px); grid-gap: 9px 4px; }
+}
+</style>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IDLE-Merge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0a10">
+<meta name="robots" content="noindex">
+<style>
+/* Nur iPhone-Fassung: Platz für Kamera-Aussparung und Strich unten, kein Federn, keine Lupe */
+html { position: fixed; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#spiel { height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin-top: env(safe-area-inset-top); }
+@media (orientation: landscape) and (max-height: 480px) {
+  body::after { content: "Bitte das iPhone hochkant halten"; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 99; display: flex; align-items: center; justify-content: center; background: #0b0a10; color: #ffc93c; font-size: 24px; font-weight: 700; }
+}
+</style>
+</head>
+<body>
+<script>
+/* Bewusst uralte Schreibweise: läuft auch im Internet Explorer und meldet dort, warum das Spiel nicht startet. */
+window.onerror = function (text, datei, zeile) {
+  if (window.spielLaeuft || document.getElementById("stoerung")) return;
+  var ie = !!document.documentMode, d = document.createElement("div");
+  d.id = "stoerung"; d.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99;padding:40px;background:#f3f1e7;color:#17303a;font:20px/1.5 'Segoe UI',sans-serif";
+  d.appendChild(document.createElement("h2")).appendChild(document.createTextNode("Butschi’s IDLE-Merge kann hier nicht starten"));
+  d.appendChild(document.createElement("p")).appendChild(document.createTextNode(ie
+    ? "Diese Seite ist im Internet Explorer offen. Bitte die Datei mit Microsoft Edge, Chrome oder Firefox öffnen: Rechtsklick auf die Datei, dann \"Öffnen mit\"."
+    : "Bitte diese Meldung abfotografieren: " + text + " (Zeile " + zeile + ") " + navigator.userAgent));
+  document.body.appendChild(d);
+};
+</script>
+
+<canvas id="kulisse" aria-hidden="true"></canvas>
+<main id="spiel">
+  <header id="schild"><h1>Butschi’s IDLE-Merge</h1></header>
+  <div id="schirm">
+    <canvas id="innen" aria-hidden="true"></canvas>
+    <section id="stand" class="seite" aria-label="Spielstand">
+      <div class="wert"><span>Punkte</span><b id="punkte">0</b></div>
+      <button id="rekfeld" class="wert" type="button" title="Bestenliste ansehen (R)"><span>Rekord</span><b id="rekord">0</b></button>
+      <div class="wert"><span>Symbole</span><b id="satzname"></b></div>
+      <div class="wert"><span>Nächstes</span><canvas id="naechstes"></canvas></div>
+    </section>
+    <div id="feld"><canvas id="brett" aria-label="Spielfeld: Symbole fallen lassen, gleiche Symbole verschmelzen"></canvas></div>
+    <section class="seite" aria-label="Reihenfolge der Symbole"><ol id="kette"></ol></section>
+    <div id="ende" hidden>
+      <div id="karte" role="dialog" aria-labelledby="endtitel">
+        <h2 id="endtitel">Kiste voll!</h2>
+        <div class="punkte" id="endpunkte"></div>
+        <p id="endtext"></p>
+        <label id="namensfeld">Dein Name<input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Name eingeben"></label>
+        <ol class="bestenliste"></ol>
+        <button id="nochmal" type="button">Noch mal</button>
+      </div>
+    </div>
+  </div>
+  <section id="pult" aria-label="Bedienpult">
+    <svg id="stick" viewBox="0 0 140 130" aria-hidden="true">
+      <defs>
+        <radialGradient id="kugelfarbe" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff7c9"/><stop offset=".3" stop-color="#ffc93c"/><stop offset=".75" stop-color="#d98200"/><stop offset="1" stop-color="#6e3a00"/></radialGradient>
+        <linearGradient id="stange" x1="0" x2="1"><stop offset="0" stop-color="#5f676d"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#4b5358"/></linearGradient>
+      </defs>
+      <ellipse cx="70" cy="109" rx="56" ry="17" fill="#000" opacity=".55"/><ellipse cx="70" cy="105" rx="54" ry="16" fill="#8b9299"/><ellipse cx="70" cy="103" rx="54" ry="16" fill="#4a4752"/><ellipse cx="70" cy="102" rx="26" ry="9" fill="#0b0a0e"/>
+      <g id="hebel"><path d="M64.500 102V36h11v66a5.500 3 0 0 1-11 0z" fill="url(#stange)"/><ellipse cx="70" cy="95" rx="15" ry="7" fill="#1b1920"/><circle cx="70" cy="29" r="24" fill="url(#kugelfarbe)"/><ellipse cx="62" cy="18" rx="8" ry="5" fill="#fff" opacity=".75" transform="rotate(-30 62 18)"/></g>
+    </svg>
+    <div class="knoepfe">
+      <button id="neu" type="button">Neues Spiel</button>
+      <button id="symbole" type="button" aria-label="Symbole auswählen" title="Symbole auswählen (S)">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><circle cx="7" cy="7" r="4.500"/><path d="M17 2l1.500 3.400 3.700.4-2.800 2.500.8 3.600L17 10l-3.200 1.900.8-3.600-2.800-2.500 3.700-.4zM3 13.500h8v8H3zM17 13l4.800 8.500h-9.600z"/></svg>
+      </button>
+      <button id="fk" type="button" aria-label="Fadenkreuz auswählen" title="Fadenkreuz auswählen (F)">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>
+      </button>
+      <button id="musik" type="button" aria-label="Musik" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/><path class="aus" d="M3 3l18 18"/></svg>
+      </button>
+      <button id="ton" type="button" aria-label="Ton" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke-linejoin="round"/>
+          <path class="an" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="aus" d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+      </button>
+    </div>
+    <button id="knopf" type="button" aria-label="Fallen lassen"><i></i></button>
+  </section>
+</main>
+<dialog id="rekwahl" aria-labelledby="rektitel">
+  <h2 id="rektitel">Bestenliste</h2>
+  <ol class="bestenliste"></ol>
+  <button id="rekweg" type="button">Bestenliste löschen</button>
+  <button class="fertig" type="button">Fertig</button>
+</dialog>
+<dialog id="symwahl" aria-labelledby="symtitel">
+  <h2 id="symtitel">Symbole</h2>
+  <div class="wahl eine" id="symliste"></div>
+  <button class="fertig" type="button">Fertig</button>
+</dialog>
+<dialog id="fkwahl" aria-labelledby="fktitel">
+  <h2 id="fktitel">Fadenkreuz</h2>
+  <div id="fkfeld"><span id="fknormal">Normales Fadenkreuz</span><img id="fkprobe" alt="Vorschau" hidden></div>
+  <fieldset><legend>Größe</legend>
+<div class="wahl">    <label><input type="radio" name="fkgroesse" value="0">Normal</label><label><input type="radio" name="fkgroesse" value="1">Groß</label><label><input type="radio" name="fkgroesse" value="2">Sehr groß</label></div>
+  </fieldset>
+  <fieldset id="fkfarben"><legend>Farbe</legend>
+<div class="wahl zwei">    <label><input type="radio" name="fkfarbe" value="gelb"><i style="background:#ffd400"></i>Gelb</label><label><input type="radio" name="fkfarbe" value="rot"><i style="background:#ff2a1a"></i>Rot</label><label><input type="radio" name="fkfarbe" value="blau"><i style="background:#0a7dff"></i>Blau</label><label><input type="radio" name="fkfarbe" value="schwarz"><i style="background:#000"></i>Schwarz</label></div>
+  </fieldset>
+  <button class="fertig" type="button">Fertig</button>
+</dialog>
+
+
+<script>
+/* ---------- Ersatz für Funktionen, die älteren Browsern fehlen (Windows 7: Edge endet bei Version 109, oft ist er noch älter) ---------- */
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+  const [a, b, c, d] = (Array.isArray(r) ? r : [r, r, r, r]).map(v => Math.min(v, w / 2, h / 2));
+  this.moveTo(x + a, y); this.lineTo(x + w - b, y); this.arcTo(x + w, y, x + w, y + b, b); this.lineTo(x + w, y + h - c); this.arcTo(x + w, y + h, x + w - c, y + h, c);
+  this.lineTo(x + d, y + h); this.arcTo(x, y + h, x, y + h - d, d); this.lineTo(x, y + a); this.arcTo(x, y, x + a, y, a); this.closePath();
+};
+if (!CanvasRenderingContext2D.prototype.createConicGradient) CanvasRenderingContext2D.prototype.createConicGradient = function (w, x, y) { return this.createLinearGradient(x - .7, y - .7, x + .7, y + .7); };
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...k) { this.textContent = ""; this.append(...k); };
+
+"use strict";
+/* ---------- Einstellungen (hier am Spielgefühl drehen) ---------- */
+const B = 440, H = 660;                       // Spielfeld in eigenen Einheiten
+const LINKS = 10, RECHTS = 430, BODEN = 650;  // Innenwände der Kiste
+const LINIE = 112, HALTE_Y = 56;              // Überlauf-Linie, Höhe des gehaltenen Teils
+const SCHWERKRAFT = 1500, REIBUNG = 0.35;
+const TEILSCHRITTE = 8, RUNDEN = 2;           // Genauigkeit der Physik je 1/60 s
+const PAUSE = 0.45;                           // Sekunden zwischen zwei Würfen
+const UEBERLAUF = 2;                          // so lange darf ein Teil über der Linie liegen
+const KETTENZEIT = 0.9;                       // Verschmelzungen in dieser Zeit zählen als Kette
+const GEWICHTE = [30, 28, 22, 13, 7];         // Häufigkeit der Teile 1 bis 5 beim Nachschub
+const PC_BONUS = 150;                         // zwei der größten Symbole verschwinden und bringen das
+
+const TEILE = [15, 21, 28, 35, 43, 52, 62, 73, 85, 97, 110, 124].map(r => ({ r })); // Name, Farbe und Bild kommen aus der gewählten Symbolreihe
+const punkteFuer = s => (s + 1) * (s + 2) / 2;
+
+/* ---------- Speicher (bleibt im Browser auf diesem PC) ---------- */
+const speicher = {
+  lies(k, leer) { try { const v = JSON.parse(localStorage.getItem("pcmerge." + k)); return v === null ? leer : v; } catch { return leer; } },
+  schreib(k, v) { try { localStorage.setItem("pcmerge." + k, JSON.stringify(v)); } catch { /* ohne Speicher weiterspielen */ } },
+};
+const bestenliste = () => speicher.lies("bestenliste", []);
+let spielername = String(speicher.lies("name", "")).slice(0, 14);
+function merkeStand() {
+  const l = bestenliste().filter(e => e.id !== lauf);
+  if (punkte > 0) l.push({ id: lauf, punkte, name: spielername, datum: new Date().toLocaleDateString("de-DE") });
+  l.sort((a, b) => b.punkte - a.punkte);
+  speicher.schreib("bestenliste", l.slice(0, 5));
+}
+
+/* ---------- Spielzustand ---------- */
+const $ = id => document.getElementById(id);
+const brett = $("brett"), ctx = brett.getContext("2d");
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)");
+let koerper = [], funken = [], texte = [];
+let punkte, lauf, altRekord, groesstes, aktuell, danach, zielX = B / 2, wartet, vorbei;
+let kette, kettenRest, beben = 0, zeit = 0, neuTimer = 0;
+let entdeckt = speicher.lies("entdeckt", 5);  // so viele Teile sind in der Reihenfolge sichtbar
+const tasten = new Set();
+
+function ziehe() {
+  let z = Math.random() * GEWICHTE.reduce((a, b) => a + b);
+  for (let i = 0; i < GEWICHTE.length; i++) if ((z -= GEWICHTE[i]) < 0) return i;
+  return 0;
+}
+function neuesSpiel() {
+  koerper = []; funken = []; texte = [];
+  punkte = 0; groesstes = 0; wartet = 0; vorbei = false; kette = 0; kettenRest = 0; beben = 0;
+  lauf = Date.now(); altRekord = (bestenliste()[0] || { punkte: 0 }).punkte;
+  aktuell = Math.min(ziehe(), 2); danach = ziehe();
+  $("ende").hidden = true;
+  setzeSatz(true); neuZurueck(); zeigeStand(); zeigeNaechstes();
+}
+function neuerKoerper(stufe, x, y) {
+  const r = TEILE[stufe].r;
+  return { stufe, x, y, px: x, py: y, vx: 0, vy: 0, r, voll: r, a: 0, pa: 0, w: 0, im: 1 / Math.pow(r, 1.6), alter: 0, oben: 0, weg: false };
+}
+const begrenze = (x, r) => Math.max(LINKS + r, Math.min(RECHTS - r, x));
+
+function lassFallen() {
+  if (vorbei || wartet > 0) return;
+  const k = neuerKoerper(aktuell, begrenze(zielX, TEILE[aktuell].r), HALTE_Y);
+  k.vy = 120; k.w = (Math.random() - .5) * 2;
+  koerper.push(k);
+  aktuell = danach; danach = ziehe(); wartet = PAUSE;
+  zeigeNaechstes(); spieleTon("fallen");
+}
+
+/* ---------- Fadenkreuz (Größe und Farbe wählbar, für bessere Sichtbarkeit) ---------- */
+const FK_FARBEN = { gelb: "#ffd400", rot: "#ff2a1a", blau: "#0a7dff", schwarz: "#000000" };
+const FK_GROESSEN = [0, 56, 100];             // 0 = normales Fadenkreuz von Windows
+let fk = { groesse: 0, farbe: "gelb", ...speicher.lies("fadenkreuz", {}) };
+if (!FK_GROESSEN[fk.groesse]) fk.groesse = 0;
+if (!FK_FARBEN[fk.farbe]) fk.farbe = "gelb";
+function fkBild(px, farbe) { // heller Rand, dunkler Rand, Farbe: hebt sich von jedem Untergrund ab
+  const p = 64 / px; // Strichstärke in Bildschirmpunkten: bleibt auch beim großen Kreuz schlank
+  const linien = "M32 4V24M32 40V60M4 32H24M40 32H60", strich = (f, b) => `<path d="${linien}" stroke="${f}" stroke-width="${b}"/><circle cx="32" cy="32" r="${b / 2}" fill="${f}"/>`;
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 64 64" fill="none">${strich("#fff", 6 * p)}${strich("#10222a", 4.4 * p)}${strich(farbe, 2.4 * p)}</svg>`);
+}
+function zeigeFadenkreuz() {
+  const px = FK_GROESSEN[fk.groesse], farbe = FK_FARBEN[fk.farbe];
+  brett.style.cursor = px ? `url("${fkBild(px, farbe)}") ${px / 2} ${px / 2}, crosshair` : "";
+  const v = $("fkprobe"); v.hidden = !px; if (px) { v.src = fkBild(px, farbe); v.width = v.height = px; }
+  $("fknormal").hidden = !!px; $("fkfarben").disabled = !px;
+  document.querySelectorAll("[name=fkgroesse]").forEach(e => { e.checked = +e.value === fk.groesse; e.parentNode.classList.toggle("an", e.checked); });
+  document.querySelectorAll("[name=fkfarbe]").forEach(e => { e.checked = e.value === fk.farbe; e.parentNode.classList.toggle("an", e.checked); });
+}
+
+/* ---------- Ton (wird im Browser erzeugt, keine Dateien nötig) ---------- */
+const LAUTSTAERKE = 1.2;
+const LEITER = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; // Halbtöne je Kettenglied: klingt immer höher und passt zusammen
+let ton = null, tonAn = speicher.lies("ton", true), ploppFrei = 0;
+function weckeTon() { // Browser erlauben Ton erst nach einer Eingabe
+  if (!tonAn && !musikAn) return;
+  try {
+    if (!ton) {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      ton = { ac, aus: tonAusgang(ac) }; if (!tonAn) ton.aus.gain.value = 0;
+    }
+    if (ton.ac.state !== "running") ton.ac.resume().catch(() => {});
+  } catch { ton = null; }
+}
+function tonAusgang(ac) {
+  const g = ac.createGain(), k = ac.createDynamicsCompressor();
+  g.gain.value = LAUTSTAERKE; g.connect(k); k.connect(ac.destination);
+  return g;
+}
+function klang(ac, aus, t, art, von, bis, gleiten, dauer, laut) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = art; o.frequency.setValueAtTime(von, t); o.frequency.exponentialRampToValueAtTime(bis, t + gleiten);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(laut, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
+  o.connect(g); g.connect(aus); o.start(t); o.stop(t + dauer + 0.02);
+}
+const ploppHoehe = (stufe, kette) => 460 * Math.pow(2, (LEITER[Math.min(kette, LEITER.length) - 1] - stufe * 1.2) / 12);
+function plopp(ac, aus, t, stufe, kette) { // große Teile tiefer und satter, jedes Kettenglied höher
+  const f = ploppHoehe(stufe, kette), dauer = 0.19 + stufe * 0.014;
+  klang(ac, aus, t, "sine", f * 0.45, f, 0.05, dauer, 0.7);
+  klang(ac, aus, t, "triangle", f, f * 2, 0.05, dauer * 0.6, 0.14);
+  if (stufe >= 5) klang(ac, aus, t, "sine", 130, 48, 0.14, 0.3, 0.6);
+}
+const KLAENGE = {
+  plopp(ac, aus, t, stufe, kette) { t = Math.max(t, ploppFrei); ploppFrei = t + 0.07; plopp(ac, aus, t, stufe, kette); },
+  fallen(ac, aus, t) { klang(ac, aus, t, "sine", 300, 170, 0.06, 0.08, 0.16); },
+  neu(ac, aus, t) { [523, 659, 784, 1047].forEach((f, i) => klang(ac, aus, t + 0.16 + i * 0.09, "triangle", f, f, 0.01, i === 3 ? 0.45 : 0.16, 0.28)); },
+  ende(ac, aus, t) { [392, 330, 262, 196].forEach((f, i) => klang(ac, aus, t + i * 0.17, "triangle", f, f * 0.97, 0.15, i === 3 ? 0.6 : 0.2, 0.35)); },
+};
+function spieleTon(name, ...werte) {
+  if (tonAn && ton && ton.ac.state === "running") KLAENGE[name](ton.ac, ton.aus, ton.ac.currentTime, ...werte);
+}
+function zeigeTon() {
+  $("ton").setAttribute("aria-pressed", tonAn); $("ton").title = tonAn ? "Ton ausschalten (M)" : "Ton einschalten (M)";
+}
+function schalteTon() {
+  tonAn = !tonAn; speicher.schreib("ton", tonAn); zeigeTon();
+  if (ton) ton.aus.gain.value = tonAn ? LAUTSTAERKE : 0; // stoppt auch gerade klingende Töne
+  weckeTon();
+}
+
+/* ---------- Hintergrundmusik: je Symbolreihe ein flottes 80er-Arcade-Stück, im Browser erzeugt ---------- */
+const MUSIK_LAUT = 0.5;
+/* tempo: Schläge je Minute · akk: Bass und vier Töne · lied: je Takt Akkord und acht Achtel Melodie (0 = Pause) · bass: Halbtöne über dem Grundton je Achtel (null = Pause)
+   trommel: je Achtel k = Bassdrum, s = Snare, h = Hi-Hat · swing: Verzögerung jeder zweiten Achtel · puls: Klangfarbe der Melodie (Anteil der Pulsbreite) */
+const LIEDER = {
+  obst: { // sonnig und hüpfend
+    tempo: 138, swing: 0, puls: .25, bass: [0, null, null, 12, 0, null, 7, null], trommel: "k h s h k k s h",
+    akk: { C: [48, 60, 64, 67, 72], Am: [45, 60, 64, 69, 72], Dm: [50, 62, 65, 69, 74], G: [43, 59, 62, 67, 71], F: [41, 60, 65, 69, 72], Em: [52, 59, 64, 67, 71] },
+    lied: [
+      ["C", [72, 0, 76, 79, 0, 76, 79, 0]], ["Am", [81, 0, 79, 76, 0, 72, 76, 0]], ["Dm", [77, 0, 74, 77, 0, 81, 77, 74]], ["G", [79, 0, 74, 71, 0, 74, 79, 0]],
+      ["C", [72, 0, 76, 79, 0, 76, 84, 0]], ["Am", [81, 0, 84, 81, 0, 76, 72, 0]], ["Dm", [74, 77, 81, 0, 77, 74, 0, 77]], ["G", [79, 77, 74, 0, 71, 74, 0, 0]],
+      ["F", [81, 0, 77, 0, 72, 77, 81, 0]], ["Em", [79, 0, 76, 0, 71, 76, 79, 0]], ["Dm", [77, 0, 74, 0, 69, 74, 77, 0]], ["C", [76, 79, 76, 0, 72, 0, 0, 0]],
+      ["F", [81, 0, 77, 81, 0, 84, 81, 77]], ["Em", [79, 0, 76, 79, 0, 83, 79, 76]], ["Dm", [77, 74, 77, 81, 0, 77, 74, 0]], ["G", [79, 0, 74, 0, 71, 0, 74, 0]],
+    ],
+  },
+  tiere: { // verspielt, mit Schunkel-Takt
+    tempo: 126, swing: .2, puls: .5, bass: [0, null, 12, null, 7, null, 12, null], trommel: "k h s h k h s h",
+    akk: { F: [41, 60, 65, 69, 72], Bb: [46, 58, 62, 65, 70], C: [48, 58, 60, 64, 67], Dm: [50, 57, 62, 65, 69], Gm: [43, 58, 62, 67, 70] },
+    lied: [
+      ["F", [77, 0, 72, 69, 72, 0, 77, 0]], ["Bb", [74, 0, 70, 74, 77, 0, 74, 0]], ["F", [72, 0, 69, 72, 77, 0, 69, 0]], ["C", [67, 70, 72, 0, 76, 0, 72, 0]],
+      ["F", [77, 0, 72, 69, 72, 0, 81, 0]], ["Dm", [77, 0, 74, 77, 81, 0, 77, 0]], ["Gm", [79, 0, 74, 70, 74, 0, 79, 0]], ["C", [76, 72, 70, 0, 67, 0, 72, 0]],
+      ["Bb", [74, 74, 0, 77, 0, 74, 70, 0]], ["F", [72, 72, 0, 77, 0, 72, 69, 0]], ["Gm", [70, 70, 0, 74, 0, 70, 67, 0]], ["C", [67, 70, 72, 76, 79, 0, 0, 0]],
+      ["Dm", [81, 0, 77, 74, 77, 0, 81, 0]], ["Bb", [82, 0, 77, 74, 77, 0, 74, 0]], ["C", [76, 79, 76, 72, 70, 0, 67, 0]], ["F", [69, 72, 77, 0, 77, 0, 0, 0]],
+    ],
+  },
+  all: { // treibend wie ein altes Weltraumspiel
+    tempo: 144, swing: 0, puls: .125, bass: [0, 0, 12, 0, 0, 0, 12, 0], trommel: "k h s h k h s k",
+    akk: { Am: [45, 57, 60, 64, 69], F: [41, 57, 60, 65, 69], G: [43, 59, 62, 67, 71], E: [40, 56, 59, 64, 68], Dm: [50, 57, 62, 65, 69] },
+    lied: [
+      ["Am", [69, 0, 76, 0, 72, 76, 0, 81]], ["F", [81, 0, 77, 0, 72, 0, 69, 72]], ["G", [74, 0, 79, 0, 74, 71, 0, 74]], ["Am", [76, 0, 72, 0, 69, 0, 0, 0]],
+      ["Am", [69, 0, 76, 0, 72, 76, 0, 81]], ["F", [84, 0, 81, 0, 77, 0, 81, 0]], ["G", [83, 0, 79, 0, 74, 79, 0, 83]], ["E", [80, 0, 76, 0, 71, 0, 68, 0]],
+      ["Dm", [77, 77, 0, 74, 77, 0, 81, 0]], ["Am", [76, 76, 0, 72, 76, 0, 81, 0]], ["F", [77, 77, 0, 72, 77, 0, 81, 0]], ["G", [79, 0, 74, 0, 71, 0, 74, 0]],
+      ["Dm", [77, 0, 81, 77, 0, 74, 0, 69]], ["F", [77, 0, 81, 77, 0, 72, 0, 69]], ["E", [76, 0, 80, 76, 0, 71, 0, 68]], ["Am", [69, 0, 72, 0, 76, 0, 0, 0]],
+    ],
+  },
+  pc: { // technisch, etwas kantiger
+    tempo: 134, swing: 0, puls: .25, bass: [0, null, 0, 12, 0, null, 12, 0], trommel: "k h s h k k s h",
+    akk: { Cm: [48, 60, 63, 67, 72], Ab: [44, 60, 63, 68, 72], Bb: [46, 58, 62, 65, 70], G: [43, 59, 62, 67, 71], Fm: [41, 60, 65, 68, 72] },
+    lied: [
+      ["Cm", [72, 0, 72, 75, 0, 72, 79, 0]], ["Ab", [80, 0, 75, 72, 0, 75, 80, 0]], ["Bb", [77, 0, 74, 70, 0, 74, 77, 0]], ["G", [79, 0, 74, 0, 71, 0, 74, 0]],
+      ["Cm", [72, 0, 72, 75, 0, 79, 84, 0]], ["Ab", [80, 0, 84, 80, 0, 75, 72, 0]], ["Bb", [82, 0, 77, 74, 0, 77, 82, 0]], ["G", [83, 0, 79, 0, 74, 0, 0, 0]],
+      ["Fm", [77, 80, 0, 77, 72, 0, 77, 0]], ["Cm", [75, 79, 0, 75, 72, 0, 75, 0]], ["Ab", [75, 80, 0, 75, 72, 0, 75, 0]], ["G", [74, 79, 0, 74, 71, 0, 74, 0]],
+      ["Fm", [80, 0, 77, 80, 0, 84, 80, 0]], ["Bb", [77, 0, 74, 77, 0, 82, 77, 0]], ["G", [79, 74, 71, 74, 79, 0, 83, 0]], ["Cm", [84, 0, 72, 0, 72, 0, 0, 0]],
+    ],
+  },
+};
+const achtel = l => 30 / l.tempo;
+let musikAn = speicher.lies("musik", true), musik = null;
+function musikAusgang(ac, ziel, l) { // Melodie leicht abgerundet mit kurzem Echo, Trommeln direkt
+  const ein = ac.createGain(), tief = ac.createBiquadFilter(), echo = ac.createDelay(2), zurueck = ac.createGain(), laut = ac.createGain();
+  tief.type = "lowpass"; tief.frequency.value = 3600; tief.Q.value = .3; echo.delayTime.value = achtel(l) * 1.5; zurueck.gain.value = .2; laut.gain.value = MUSIK_LAUT;
+  ein.connect(tief); tief.connect(laut); tief.connect(echo); echo.connect(zurueck); zurueck.connect(echo); zurueck.connect(laut); laut.connect(ziel);
+  const rausch = ac.createBuffer(1, Math.round(ac.sampleRate * .3), ac.sampleRate), d = rausch.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const n = 24, re = new Float32Array(n), im = new Float32Array(n); for (let k = 1; k < n; k++) re[k] = Math.sin(Math.PI * k * l.puls) / k; // Pulswelle wie in alten Soundchips
+  return { ein, laut, rausch, puls: ac.createPeriodicWave(re, im) };
+}
+function note(ac, ziel, t, art, hoehe, dauer, laut) { // art: Wellenform oder eigene Pulswelle
+  const o = ac.createOscillator(), g = ac.createGain();
+  if (typeof art === "string") o.type = art; else o.setPeriodicWave(art);
+  o.frequency.value = 440 * Math.pow(2, (hoehe - 69) / 12);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(laut, t + .006); g.gain.linearRampToValueAtTime(laut * .6, t + dauer * .7); g.gain.linearRampToValueAtTime(0, t + dauer);
+  o.connect(g); g.connect(ziel); o.start(t); o.stop(t + dauer + .02);
+}
+function trommel(ac, m, t, art) {
+  const g = ac.createGain(); g.connect(m.laut);
+  if (art === "k") {
+    const o = ac.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .11);
+    g.gain.setValueAtTime(.26, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); o.start(t); o.stop(t + .18); return;
+  }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), dauer = art === "s" ? .12 : .035;
+  s.buffer = m.rausch; f.type = art === "s" ? "bandpass" : "highpass"; f.frequency.value = art === "s" ? 1900 : 7000; f.Q.value = .6;
+  g.gain.setValueAtTime(art === "s" ? .13 : .035, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer); s.connect(f); f.connect(g); s.start(t); s.stop(t + dauer + .01);
+}
+function musikSchritt(ac, m, t, n, l) { // n = fortlaufende Achtel
+  const e = achtel(l), takt = Math.floor(n / 8), i = n % 8, runde = Math.floor(takt / l.lied.length) % 3, [name, melodie] = l.lied[takt % l.lied.length], a = l.akk[name];
+  if (i % 2) t += e * l.swing;
+  if (l.bass[i] !== null) note(ac, m.ein, t, "triangle", a[0] + l.bass[i], e * .85, .19);
+  const solo = runde === 1; // jede dritte Runde ohne Melodie, dafür laufen die Akkorde schneller durch
+  note(ac, m.ein, t, m.puls, a[1 + (solo ? i * 2 : i) % 4] + (solo ? 12 : 0), e * (solo ? .45 : .5), solo ? .045 : .026);
+  if (solo) note(ac, m.ein, t + e / 2, m.puls, a[1 + (i * 2 + 1) % 4] + 12, e * .45, .038);
+  if (melodie[i] && !solo) {
+    let lang = 1; while (lang < 3 && i + lang < 8 && !melodie[i + lang]) lang++;
+    note(ac, m.ein, t, m.puls, melodie[i], e * (lang - .15), .075); if (runde === 2) note(ac, m.ein, t, "triangle", melodie[i] - 12, e * (lang - .15), .06);
+  }
+  trommel(ac, m, t, takt % 8 === 7 && i > 5 ? "s" : l.trommel[i * 2]); // kleiner Wirbel alle acht Takte
+}
+function musikPlanen() {
+  if (!musikAn || !ton || ton.ac.state !== "running") return;
+  const ac = ton.ac;
+  if (musik && musik.id !== satz.id) { // andere Symbole: altes Stück ausblenden
+    const alt = musik.laut; alt.gain.setTargetAtTime(0, ac.currentTime, .12); setTimeout(() => alt.disconnect(), 3000); musik = null;
+  }
+  if (!musik) { const l = LIEDER[satz.id]; musik = { ...musikAusgang(ac, ac.destination, l), id: satz.id, l, n: 0, t: ac.currentTime + .4 }; }
+  if (musik.t < ac.currentTime) musik.t = ac.currentTime + .05;
+  while (musik.t < ac.currentTime + 1.2) { musikSchritt(ac, musik, musik.t, musik.n++, musik.l); musik.t += achtel(musik.l); }
+}
+function zeigeMusik() { $("musik").setAttribute("aria-pressed", musikAn); $("musik").title = musikAn ? "Musik ausschalten (H)" : "Musik einschalten (H)"; }
+function schalteMusik() {
+  musikAn = !musikAn; speicher.schreib("musik", musikAn); zeigeMusik(); weckeTon();
+  if (musik) musik.laut.gain.setTargetAtTime(musikAn ? MUSIK_LAUT : 0, ton.ac.currentTime, .12);
+  musikPlanen();
+}
+setInterval(musikPlanen, 300);
+document.addEventListener("visibilitychange", () => { // Fenster im Hintergrund: Musik hält an
+  if (!ton) return;
+  if (document.hidden) ton.ac.suspend().catch(() => {}); else weckeTon();
+});
+
+/* ---------- Physik: Kreise, positionsbasiert mit kleinen Teilschritten ---------- */
+const treffer = [];
+// Schiebt um "tief" auseinander. Nur der im Schritt entstandene Anteil wirkt als Geschwindigkeit,
+// alte Überlappung (z. B. nach dem Verschmelzen) wird sanft und ohne Wegschleudern aufgelöst.
+function kontakt(a, b, nx, ny, tief) {
+  const ia = a.im, ib = b ? b.im : 0, ges = ia + ib;
+  const dx = (a.x - a.px) - (b ? b.x - b.px : 0), dy = (a.y - a.py) - (b ? b.y - b.py : 0);
+  const naehert = Math.max(0, -(dx * nx + dy * ny));
+  const hart = Math.min(tief, naehert + 0.15);
+  const weich = Math.min(tief - hart, 0.6), s = (hart + weich) / ges, sw = weich / ges;
+  a.x += nx * s * ia; a.y += ny * s * ia; a.px += nx * sw * ia; a.py += ny * sw * ia;
+  if (b) { b.x -= nx * s * ib; b.y -= ny * s * ib; b.px -= nx * sw * ib; b.py -= ny * sw * ib; }
+  // Reibung samt Drehung
+  const tx = -ny, ty = nx;
+  const rutsch = dx * tx + dy * ty - (a.a - a.pa) * a.r - (b ? (b.a - b.pa) * b.r : 0);
+  const max = REIBUNG * (hart + weich);
+  const f = Math.max(-max, Math.min(max, rutsch / 3)) / ges;
+  a.x -= tx * f * ia; a.y -= ty * f * ia; a.a += 2 * f * ia / a.r;
+  if (b) { b.x += tx * f * ib; b.y += ty * f * ib; b.a += 2 * f * ib / b.r; }
+}
+function physik(dt) {
+  const h = dt / TEILSCHRITTE;
+  for (let n = 0; n < TEILSCHRITTE; n++) {
+    for (const k of koerper) {
+      if (k.r < k.voll) k.r = Math.min(k.voll, k.r + k.voll * 3 * h);
+      k.vy += SCHWERKRAFT * h;
+      k.px = k.x; k.py = k.y; k.pa = k.a;
+      k.x += k.vx * h; k.y += k.vy * h; k.a += k.w * h;
+    }
+    for (let runde = 0; runde < RUNDEN; runde++) {
+      for (let i = 0; i < koerper.length; i++) {
+        const a = koerper[i];
+        for (let j = i + 1; j < koerper.length; j++) {
+          const b = koerper[j], dx = a.x - b.x, dy = a.y - b.y, sum = a.r + b.r;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > (sum + .5) * (sum + .5)) continue;
+          if (a.stufe === b.stufe) { treffer.push([a, b]); }
+          const d = Math.sqrt(d2);
+          if (d >= sum) continue;
+          if (d > 1e-6) kontakt(a, b, dx / d, dy / d, sum - d); else kontakt(a, b, 0, -1, sum);
+        }
+      }
+      for (const k of koerper) {
+        if (k.x - k.r < LINKS) kontakt(k, null, 1, 0, LINKS - k.x + k.r);
+        if (k.x + k.r > RECHTS) kontakt(k, null, -1, 0, k.x + k.r - RECHTS);
+        if (k.y + k.r > BODEN) kontakt(k, null, 0, -1, k.y + k.r - BODEN);
+      }
+    }
+    for (const k of koerper) {
+      k.vx = (k.x - k.px) / h; k.vy = (k.y - k.py) / h; k.w = (k.a - k.pa) / h * .998;
+      const v = Math.hypot(k.vx, k.vy);
+      if (v > 1500) { k.vx *= 1500 / v; k.vy *= 1500 / v; }
+    }
+    if (treffer.length) {
+      for (const [a, b] of treffer) if (!a.weg && !b.weg) verschmelze(a, b);
+      treffer.length = 0;
+      koerper = koerper.filter(k => !k.weg);
+    }
+  }
+}
+function verschmelze(a, b) {
+  a.weg = b.weg = true;
+  const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, stufe = a.stufe + 1, letzte = stufe >= TEILE.length;
+  kette = kettenRest > 0 ? kette + 1 : 1; kettenRest = KETTENZEIT;
+  const plus = (letzte ? PC_BONUS : punkteFuer(stufe)) * kette;
+  punkte += plus;
+  spieleTon("plopp", Math.min(stufe, TEILE.length - 1), kette);
+  if (!letzte) {
+    const k = neuerKoerper(stufe, begrenze(x, a.voll), y);
+    k.r = a.voll; k.vx = (a.vx + b.vx) / 4; k.vy = (a.vy + b.vy) / 4;
+    k.a = k.pa = a.a; k.alter = .5;
+    koerper.push(k);
+    groesstes = Math.max(groesstes, stufe);
+    if (stufe >= entdeckt) {
+      entdeckt = stufe + 1; speicher.schreib("entdeckt", entdeckt); zeigeKette(); spieleTon("neu");
+      texte.push({ x: B / 2, y: 205, text: "Neu: " + TEILE[stufe].name + "!", gr: 36, t: 0, dauer: 2 });
+    }
+  }
+  texte.push({ x, y, text: "+" + plus + (kette > 1 ? "  Kette ×" + kette : ""), gr: Math.min(19 + stufe * 1.5 + kette * 2, 38), t: 0, dauer: 1 });
+  if (!ruhig.matches) {
+    const farbe = TEILE[a.stufe].farbe, anzahl = 8 + stufe * 2;
+    for (let i = 0; i < anzahl; i++) {
+      const w = Math.random() * 6.283, v = 80 + Math.random() * (120 + stufe * 25);
+      funken.push({ x: x + Math.cos(w) * a.voll, y: y + Math.sin(w) * a.voll, vx: Math.cos(w) * v, vy: Math.sin(w) * v - 60, gr: 2 + Math.random() * 3.5, t: 0, farbe });
+    }
+    if (stufe >= 5) beben = Math.max(beben, stufe - 3);
+  }
+  zeigeStand(); merkeStand();
+}
+
+/* ---------- Ablauf ---------- */
+function schritt(dt) {
+  zeit += dt;
+  for (const t of texte) t.t += dt;
+  for (const f of funken) { f.t += dt; f.vy += 500 * dt; f.x += f.vx * dt; f.y += f.vy * dt; }
+  texte = texte.filter(t => t.t < t.dauer); funken = funken.filter(f => f.t < .6);
+  beben = Math.max(0, beben - dt * 20);
+  if (vorbei) return;
+  wartet = Math.max(0, wartet - dt); kettenRest = Math.max(0, kettenRest - dt);
+  const richtung = (tasten.has("ArrowRight") ? 1 : 0) - (tasten.has("ArrowLeft") ? 1 : 0);
+  if (richtung) zielX = begrenze(zielX + richtung * 330 * dt, TEILE[aktuell].r);
+  physik(dt);
+  for (const k of koerper) {
+    k.alter += dt;
+    k.oben = k.alter > 1 && k.y - k.r < LINIE ? k.oben + dt : 0;
+    if (k.oben > UEBERLAUF) return beende();
+  }
+}
+function beende() {
+  vorbei = true; merkeStand(); spieleTon("ende");
+  const dieser = lauf;
+  setTimeout(() => { if (vorbei && lauf === dieser) zeigeEnde(); }, 900);
+}
+function zeigeEnde() {
+  const neu = punkte > altRekord && punkte > 0;
+  $("endtitel").textContent = neu ? "Neuer Rekord!" : "Kiste voll!";
+  $("endpunkte").textContent = punkte.toLocaleString("de-DE");
+  $("endtext").textContent = "Größtes Symbol: " + TEILE[groesstes].name + "." +
+    (neu ? "" : " Zum Rekord fehlen " + (altRekord - punkte + 1).toLocaleString("de-DE") + " Punkte.");
+  const dabei = zeigeListe();
+  $("namensfeld").hidden = !dabei; $("name").value = spielername; $("ende").hidden = false;
+  if (dabei && matchMedia("(pointer: fine)").matches) { $("name").focus(); $("name").select(); } else $("nochmal").focus();
+}
+function zeigeListe() { // liefert, ob diese Runde unter den besten fünf ist
+  const l = bestenliste();
+  document.querySelectorAll(".bestenliste").forEach(ol => ol.replaceChildren(...l.map((e, i) => {
+    const li = document.createElement("li"); li.className = e.id === lauf ? "jetzt" : "";
+    li.append(...[(i + 1) + ".", e.name || "Kein Name", e.punkte.toLocaleString("de-DE"), e.datum].map(t => { const s = document.createElement("span"); s.textContent = t; return s; }));
+    return li;
+  })));
+  return l.some(e => e.id === lauf);
+}
+
+/* ---------- Teile zeichnen (Einheitskreis, Radius 1, Licht von oben links) ---------- */
+function box(c, x, y, w, h, r, farbe) { c.fillStyle = farbe; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
+function kreis(c, x, y, r, farbe) { c.fillStyle = farbe; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
+const D = "#1c2a33", W = "#f6f3e8";
+const STAHL = ["#fcfeff", "#bcc7cd", "#7b8890", "#e4eaed", "#94a1a8"], GOLD = ["#fff4bd", "#ecc04b", "#a06c10", "#f8dd84", "#b9862a"], DUNKEL = ["#66747e", "#2b3942", "#121b21", "#3a4953", "#1a252c"];
+function verlauf(c, x1, y1, x2, y2, farben) { const g = c.createLinearGradient(x1, y1, x2, y2); farben.forEach((f, i) => g.addColorStop(i / (farben.length - 1), f)); return g; }
+function kugel(c, x, y, r, farben) { const g = c.createRadialGradient(x - r * .35, y - r * .4, r * .05, x, y, r); farben.forEach((f, i) => g.addColorStop(i / (farben.length - 1), f)); return g; }
+function platte(c, x, y, w, h, r, farben) { // Metallplatte mit Lichtkante
+  box(c, x, y, w, h, r, verlauf(c, x, y, x + w * .55, y + h, farben));
+  c.lineWidth = .022; c.strokeStyle = verlauf(c, x, y, x + w, y + h, ["rgb(255 255 255 / .85)", "rgb(255 255 255 / .1)", "rgb(0 0 0 / .55)"]);
+  c.beginPath(); c.roundRect(x + .011, y + .011, w - .022, h - .022, r); c.stroke();
+}
+function kontakte(c, x, y, n, b, luecke, h) { for (let i = 0; i < n; i++) box(c, x + i * (b + luecke), y, b, h, .01, verlauf(c, 0, y, 0, y + h, GOLD)); }
+function schraube(c, x, y, r) { kreis(c, x, y, r, kugel(c, x, y, r, STAHL.slice(0, 3))); c.strokeStyle = "#3d4a52"; c.lineWidth = r * .32; c.beginPath(); c.moveTo(x - r * .5, y - r * .5); c.lineTo(x + r * .5, y + r * .5); c.moveTo(x + r * .5, y - r * .5); c.lineTo(x - r * .5, y + r * .5); c.stroke(); }
+function chip(c, x, y, w, h) { platte(c, x, y, w, h, .02, ["#4a5861", "#1d2930", "#0f171c"]); box(c, x + w * .18, y + h * .3, w * .64, h * .09, 0, "rgb(255 255 255 / .4)"); box(c, x + w * .18, y + h * .52, w * .42, h * .08, 0, "rgb(255 255 255 / .25)"); }
+function luefter(c, x, y, r, hell, dunkel) {
+  kreis(c, x, y, r, verlauf(c, x - r, y - r, x + r, y + r, STAHL)); kreis(c, x, y, r * .91, "#0c1318");
+  for (let i = 0; i < 9; i++) {
+    c.save(); c.translate(x, y); c.rotate(i * .6981); c.fillStyle = verlauf(c, 0, -r * .3, r * .5, r * .3, [hell, dunkel]);
+    c.beginPath(); c.moveTo(r * .2, -r * .1); c.quadraticCurveTo(r * .55, -r * .36, r * .85, -r * .12); c.quadraticCurveTo(r * .88, r * .08, r * .8, r * .2); c.quadraticCurveTo(r * .5, -r * .04, r * .2, r * .1); c.fill(); c.restore();
+  }
+  kreis(c, x, y, r * .3, kugel(c, x, y, r * .3, STAHL.slice(0, 3))); kreis(c, x, y, r * .13, kugel(c, x, y, r * .13, ["#8b979e", "#2b3942"]));
+}
+function spiegelung(c, x, y, w, h) { // Lichtstreifen auf Glas
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = verlauf(c, x, y, x + w * .6, y + h, ["rgb(255 255 255 / .5)", "rgb(255 255 255 / .06)"]);
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x + w * .52, y); c.lineTo(x + w * .22, y + h); c.lineTo(x, y + h); c.fill(); c.restore();
+}
+function schriftzug(c, text, x, y, gr, farbe) { c.font = "700 " + gr + "px Bahnschrift, 'Segoe UI', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = farbe; c.fillText(text, x, y); }
+const BILDER = [
+  c => { // Schraube: Linsenkopf mit Kreuzschlitz
+    kreis(c, 0, 0, .74, verlauf(c, -.6, -.6, .6, .6, ["#8a979e", "#48555d"])); kreis(c, 0, 0, .69, kugel(c, 0, 0, .69, ["#ffffff", "#dde4e7", "#a3afb6", "#64727a"]));
+    c.save(); c.rotate(.5);
+    for (const [b, l, f] of [[.17, .5, "#eef3f5"], [.145, .475, "#56636b"], [.1, .43, "#1d282f"]]) { c.fillStyle = f; c.beginPath(); c.roundRect(-l, -b, 2 * l, 2 * b, .06); c.roundRect(-b, -l, 2 * b, 2 * l, .06); c.fill(); }
+    kreis(c, 0, 0, .11, "#0c1216"); c.restore();
+  },
+  c => { // RAM: Kühlblech, Speicherchips, Goldkontakte
+    box(c, -.8, -.36, 1.6, .62, .04, verlauf(c, 0, -.36, 0, .26, ["#2d9a5c", "#0f4a29"]));
+    for (let i = 0; i < 6; i++) chip(c, -.73 + i * .247, -.27, .215, .32);
+    for (let i = 0; i < 12; i++) box(c, -.72 + i * .124, .085, .05, .035, 0, i % 3 ? "#d8c08a" : "#c9d2d6");
+    kontakte(c, -.76, .15, 7, .075, .02, .15); kontakte(c, .0, .15, 8, .075, .02, .15);
+    box(c, -.8, -.38, 1.6, .07, .03, verlauf(c, -.8, 0, .8, 0, STAHL));
+  },
+  c => { // SSD: gebürstetes Aluminium
+    platte(c, -.56, -.7, 1.12, 1.36, .08, STAHL);
+    c.lineWidth = .008; for (let i = 0; i < 26; i++) { c.strokeStyle = i % 2 ? "rgb(255 255 255 / .28)" : "rgb(0 0 0 / .1)"; c.beginPath(); c.moveTo(-.53, -.66 + i * .05); c.lineTo(.53, -.66 + i * .05); c.stroke(); }
+    platte(c, -.42, -.44, .84, .66, .04, DUNKEL); schriftzug(c, "SSD", 0, -.2, .36, "#fff"); box(c, -.32, .04, .64, .05, 0, "#ef8f35");
+    for (const [x, y] of [[-.46, -.6], [.46, -.6], [-.46, .36], [.46, .36]]) schraube(c, x, y, .06);
+    box(c, -.4, .47, .8, .17, .02, "#10181d"); kontakte(c, -.36, .5, 9, .06, .023, .13);
+  },
+  c => { // CPU: vernickelter Deckel auf grüner Platine
+    platte(c, -.66, -.66, 1.32, 1.32, .05, ["#36a368", "#1b6a40", "#0d4025"]);
+    for (let s = 0; s < 4; s++) { c.save(); c.rotate(s * Math.PI / 2); for (let i = 0; i < 9; i++) box(c, -.5 + i * .115, -.63, .06, .065, 0, verlauf(c, 0, -.63, 0, -.56, GOLD)); c.restore(); }
+    c.fillStyle = "#f3cf5c"; c.beginPath(); c.moveTo(-.63, .63); c.lineTo(-.63, .47); c.lineTo(-.47, .63); c.fill();
+    platte(c, -.5, -.44, 1, .88, .07, STAHL); platte(c, -.42, -.52, .84, 1.04, .07, STAHL); box(c, -.4, -.42, .8, .84, .05, verlauf(c, -.4, -.42, .35, .42, ["#ffffff", "#c6d0d5", "#98a5ac", "#e9eef0", "#adb9bf"]));
+    schriftzug(c, "CPU", .008, -.052, .36, "rgb(255 255 255 / .8)"); schriftzug(c, "CPU", 0, -.06, .36, "#33414a"); box(c, -.26, .19, .52, .03, 0, "#5c6a72"); box(c, -.26, .26, .34, .03, 0, "#5c6a72");
+  },
+  c => { // Grafikkarte
+    platte(c, -.9, -.52, .1, 1.06, .02, STAHL); box(c, -.5, .36, .86, .06, 0, "#125032"); kontakte(c, -.48, .37, 11, .055, .02, .13);
+    platte(c, -.8, -.42, 1.64, .8, .09, DUNKEL);
+    c.fillStyle = verlauf(c, 0, -.42, 0, .38, ["#ff8a78", "#b3261a"]); c.beginPath(); c.moveTo(-.07, -.42); c.lineTo(.07, -.42); c.lineTo(.02, .38); c.lineTo(-.12, .38); c.fill();
+    luefter(c, -.42, -.02, .335, "#a5b2b9", "#38454d"); luefter(c, .42, -.02, .335, "#a5b2b9", "#38454d");
+    for (const [x, y] of [[-.74, -.36], [.78, -.36], [-.74, .32], [.78, .32]]) schraube(c, x, y, .035);
+  },
+  c => { // Netzteil mit Lüftergitter
+    platte(c, -.74, -.62, 1.48, 1.24, .05, DUNKEL); luefter(c, -.17, 0, .5, "#8b99a1", "#26323a");
+    c.lineWidth = .022; for (const r of [.16, .27, .38, .48]) { c.strokeStyle = verlauf(c, -.6, -.45, .25, .45, STAHL); c.beginPath(); c.arc(-.17, 0, r, 0, 6.2832); c.stroke(); }
+    c.beginPath(); for (let i = 0; i < 4; i++) { const w = i * .7854; c.moveTo(-.17 - Math.cos(w) * .5, -Math.sin(w) * .5); c.lineTo(-.17 + Math.cos(w) * .5, Math.sin(w) * .5); } c.stroke();
+    platte(c, .41, -.46, .26, .34, .03, ["#3b4850", "#0c1216"]); for (const [x, y] of [[.47, -.36], [.58, -.36], [.525, -.25]]) box(c, x, y, .035, .08, .01, verlauf(c, 0, y, 0, y + .08, GOLD));
+    platte(c, .44, .0, .2, .2, .03, ["#ff7a66", "#a31d12"]); schriftzug(c, "I O", .54, .1, .1, "#fff"); box(c, .42, .3, .25, .2, .02, "#f3cf5c"); schriftzug(c, "750W", .545, .4, .095, D);
+    for (const [x, y] of [[-.67, -.55], [.67, -.55], [-.67, .55], [.67, .55]]) schraube(c, x, y, .042);
+  },
+  c => { // Mainboard
+    platte(c, -.66, -.72, 1.32, 1.44, .04, ["#1d6a5a", "#0f4238", "#082a23"]);
+    c.strokeStyle = "rgb(90 220 180 / .55)"; c.lineWidth = .012; c.beginPath(); for (let i = 0; i < 7; i++) { c.moveTo(-.4 + i * .06, .02); c.lineTo(-.4 + i * .06, .08 + i * .025); c.lineTo(.2 + i * .05, .08 + i * .025); c.lineTo(.2 + i * .05, .34); } c.stroke();
+    platte(c, -.36, -.5, .5, .5, .03, STAHL); platte(c, -.27, -.41, .32, .32, .02, GOLD); c.fillStyle = "rgb(80 50 0 / .35)"; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) c.fillRect(-.24 + i * .055, -.38 + j * .055, .025, .025);
+    platte(c, -.63, -.5, .2, .44, .02, STAHL); for (let i = 0; i < 6; i++) box(c, -.61, -.47 + i * .068, .16, .022, 0, "#4b5961"); platte(c, -.36, -.69, .5, .14, .02, STAHL); for (let i = 0; i < 8; i++) box(c, -.33 + i * .058, -.67, .02, .1, 0, "#4b5961");
+    for (let i = 0; i < 4; i++) platte(c, .22 + i * .1, -.62, .065, .68, .01, i % 2 ? ["#5c6a73", "#1a242a"] : ["#ffe89a", "#b07f1a"]);
+    for (const y of [.26, .46, .62]) { platte(c, -.56, y, .74, .075, .01, STAHL); box(c, -.53, y + .025, .68, .025, 0, "#0c1216"); }
+    platte(c, .28, .28, .28, .28, .03, STAHL); schriftzug(c, "Z", .42, .425, .16, "#4b5961");
+    for (const [x, y] of [[-.56, .1], [-.47, .1], [.24, .16], [.34, .16], [.44, .16], [.54, .16]]) kreis(c, x, y, .036, kugel(c, x, y, .036, ["#fff", "#aab6bc", "#4b5961"]));
+    for (const [x, y] of [[-.6, -.66], [.6, -.66], [-.6, .66], [.6, .66]]) schraube(c, x, y, .035);
+  },
+  c => { // Notebook aus Aluminium
+    platte(c, -.66, -.62, 1.32, .92, .06, STAHL); box(c, -.62, -.58, 1.24, .84, .04, "#0c1216");
+    box(c, -.57, -.53, 1.14, .73, .015, verlauf(c, -.5, -.5, .5, .2, ["#7fd0ff", "#2c6fd1", "#1b2f7a"])); c.save(); c.beginPath(); c.rect(-.57, -.53, 1.14, .73); c.clip();
+    c.fillStyle = verlauf(c, 0, -.2, 0, .2, ["#ffb070", "#c2477c"]); c.beginPath(); c.moveTo(-.6, .2); c.quadraticCurveTo(-.2, -.35, .1, .02); c.quadraticCurveTo(.35, -.2, .6, .2); c.fill(); c.restore();
+    spiegelung(c, -.57, -.53, 1.14, .73); kreis(c, 0, -.555, .011, "#6b7982");
+    c.fillStyle = verlauf(c, 0, .3, 0, .62, ["#f4f7f8", "#b3bec4", "#8b979e"]); c.beginPath(); c.moveTo(-.66, .3); c.lineTo(.66, .3); c.lineTo(.84, .58); c.lineTo(-.84, .58); c.fill(); box(c, -.84, .58, 1.68, .05, [0, 0, .03, .03], verlauf(c, -.84, 0, .84, 0, STAHL));
+    for (let r = 0; r < 4; r++) { const b = .56 + r * .035, n = 12; for (let i = 0; i < n; i++) box(c, -b + i * (2 * b / n) + .006, .325 + r * .037, 2 * b / n - .014, .027, .006, "#26323a"); }
+    c.fillStyle = "#a3afb6"; c.beginPath(); c.moveTo(-.19, .49); c.lineTo(.19, .49); c.lineTo(.21, .565); c.lineTo(-.21, .565); c.fill();
+  },
+  c => { // Monitor
+    box(c, -.09, .3, .18, .32, 0, verlauf(c, -.09, 0, .09, 0, ["#7b8890", "#fcfeff", "#9aa6ad", "#5e6b73"])); c.fillStyle = verlauf(c, -.4, 0, .4, 0, STAHL); c.beginPath(); c.ellipse(0, .63, .4, .07, 0, 0, 6.2832); c.fill();
+    platte(c, -.84, -.56, 1.68, .94, .04, DUNKEL); box(c, -.79, -.51, 1.58, .8, .01, verlauf(c, 0, -.51, 0, .29, ["#141b4d", "#5a3a9a", "#e0709a", "#ffc27a"]));
+    c.save(); c.beginPath(); c.rect(-.79, -.51, 1.58, .8); c.clip(); kreis(c, .3, .02, .15, kugel(c, .3, .02, .15, ["#fffbe0", "#ffd36b"]));
+    c.fillStyle = verlauf(c, 0, -.2, 0, .3, ["#6b4fa8", "#251a4d"]); c.beginPath(); c.moveTo(-.8, .3); c.lineTo(-.45, -.2); c.lineTo(-.2, .08); c.lineTo(.02, -.08); c.lineTo(.4, .3); c.fill();
+    c.fillStyle = verlauf(c, 0, .0, 0, .3, ["#3d2f78", "#120d2b"]); c.beginPath(); c.moveTo(-.2, .3); c.lineTo(.25, .1); c.lineTo(.5, .18); c.lineTo(.8, .04); c.lineTo(.8, .3); c.fill(); c.restore();
+    spiegelung(c, -.79, -.51, 1.58, .8); schriftzug(c, "PC-MERGE", 0, .335, .055, "#b9c4ca"); kreis(c, .76, .335, .014, "#7dff9b");
+  },
+  c => { // Drucker
+    c.fillStyle = verlauf(c, 0, -.75, 0, -.2, ["#ffffff", "#d5dce0"]); c.fillRect(-.4, -.74, .8, .6); for (let i = 0; i < 3; i++) box(c, -.3, -.64 + i * .1, i === 2 ? .35 : .6, .035, 0, "#a9b5bc");
+    platte(c, -.76, -.3, 1.52, .66, .1, ["#fcfeff", "#cdd6db", "#8d9aa2"]); platte(c, -.76, -.3, 1.52, .2, .08, DUNKEL); box(c, .3, -.25, .34, .1, .02, "#5ce1ff"); kreis(c, -.6, -.2, .035, "#7dff9b"); kreis(c, -.48, -.2, .035, "#ffd75e"); box(c, -.54, .12, 1.08, .1, .03, "#0c1216");
+    c.fillStyle = verlauf(c, 0, .16, 0, .68, ["#c9d2d7", "#ffffff"]); c.beginPath(); c.moveTo(-.44, .17); c.lineTo(.44, .17); c.lineTo(.52, .68); c.lineTo(-.52, .68); c.fill(); c.fillStyle = verlauf(c, -.3, .3, .3, .6, ["#7fd0ff", "#2c6fd1"]); c.fillRect(-.34, .28, .3, .28); for (let i = 0; i < 4; i++) box(c, .04, .29 + i * .075, .32 - i % 2 * .1, .03, 0, "#8d9aa2");
+  },
+  c => { // Server-Schrank
+    platte(c, -.52, -.76, 1.04, 1.5, .05, ["#77858e", "#2b3942", "#121b21", "#4a5861"]); box(c, -.45, -.69, .9, 1.36, .02, "#080c10");
+    for (let i = 0; i < 6; i++) { const y = -.66 + i * .222; platte(c, -.42, y, .84, .195, .02, i % 3 === 2 ? ["#9aa7af", "#4b5961", "#2b3942"] : DUNKEL); for (let j = 0; j < 4; j++) box(c, -.37 + j * .125, y + .045, .1, .105, .01, verlauf(c, 0, y, 0, y + .15, ["#0a0f13", "#56646d"])); [["#7dff9b", 0], ["#5ce1ff", 1], [i % 2 ? "#ffd75e" : "#7dff9b", 2]].forEach(([f, k]) => kreis(c, .2 + k * .075, y + .07, .024, f)); box(c, .17, y + .12, .19, .025, 0, "#5ce1ff"); }
+  },
+  c => { // Gaming-PC mit Glasseite
+    platte(c, -.56, -.74, 1.12, 1.42, .05, ["#8d9aa2", "#3a4750", "#1a242a", "#56646d"]); box(c, -.5, .68, .2, .06, .02, D); box(c, .3, .68, .2, .06, .02, D);
+    box(c, -.49, -.66, .74, 1.26, .03, verlauf(c, -.49, -.66, .25, .6, ["#1a2450", "#0b1020", "#2a0f38"]));
+    for (const [y, f] of [[-.36, "#5ce1ff"], [.3, "#ff6bb0"]]) { const g = c.createRadialGradient(-.12, y, .1, -.12, y, .36); g.addColorStop(0, f); g.addColorStop(1, "transparent"); c.globalAlpha = .75; kreis(c, -.12, y, .36, g); c.globalAlpha = 1; luefter(c, -.12, y, .25, "#fff", f); }
+    platte(c, -.45, -.08, .64, .11, .02, STAHL); box(c, -.42, .035, .58, .022, 0, "#ffd75e"); spiegelung(c, -.49, -.66, .74, 1.26);
+    platte(c, .3, -.66, .2, 1.26, .02, DUNKEL); kreis(c, .4, -.55, .055, verlauf(c, .35, -.6, .45, -.5, STAHL)); kreis(c, .4, -.55, .032, "#7dff9b");
+    for (let i = 0; i < 9; i++) box(c, .335, -.36 + i * .095, .13, .045, .01, verlauf(c, 0, -.36 + i * .095, 0, -.31 + i * .095, ["#0a0f13", "#4b5961"])); box(c, .35, .5, .1, .03, .01, "#5ce1ff");
+  },
+];
+/* ---------- Symbolreihen: Obst, Tiere, Weltall (und die alten PC-Teile) ---------- */
+function form(c, farbe, weg) { c.fillStyle = farbe; c.beginPath(); weg(c); c.closePath(); c.fill(); }
+function oval(c, x, y, rx, ry, w, farbe) { c.fillStyle = farbe; c.beginPath(); c.ellipse(x, y, rx, ry, w, 0, 6.2832); c.fill(); }
+function strich(c, farbe, breit, weg) { c.strokeStyle = farbe; c.lineWidth = breit; c.lineCap = c.lineJoin = "round"; c.beginPath(); weg(c); c.stroke(); }
+function ball(c, x, y, r, hell, mittel, dunkel) { kreis(c, x, y, r, kugel(c, x, y, r, [hell, mittel, mittel, dunkel])); }
+function schein(c, x, y, rx, ry, w) { oval(c, x, y, rx, ry, w === undefined ? -.6 : w, "rgb(255 255 255 / .6)"); }
+function blatt(c, x, y, l, b, w) {
+  c.save(); c.translate(x, y); c.rotate(w);
+  form(c, verlauf(c, 0, -b, 0, b, ["#9be35a", "#2f8f3a", "#176328"]), c => { c.moveTo(0, 0); c.quadraticCurveTo(l * .5, -b * 1.6, l, 0); c.quadraticCurveTo(l * .5, b * 1.6, 0, 0); });
+  strich(c, "rgb(255 255 255 / .4)", .015, c => { c.moveTo(l * .08, 0); c.lineTo(l * .85, 0); }); c.restore();
+}
+function auge(c, x, y, r) { kreis(c, x, y, r, "#14181c"); kreis(c, x - r * .3, y - r * .35, r * .36, "#fff"); }
+function augen(c, x, y, r) { auge(c, -x, y, r); auge(c, x, y, r); }
+function mund(c, y, b, farbe) { strich(c, farbe || "#3b2418", .032, c => { c.moveTo(-b, y); c.quadraticCurveTo(-b * .5, y + b * .8, 0, y); c.quadraticCurveTo(b * .5, y + b * .8, b, y); }); }
+
+const OBST = [
+  ["Kirsche", "#f0dcae", c => {
+    strich(c, "#4f7a2a", .05, c => { c.moveTo(-.3, .12); c.quadraticCurveTo(-.2, -.35, .14, -.62); c.moveTo(.34, .18); c.quadraticCurveTo(.34, -.3, .14, -.62); });
+    blatt(c, .13, -.6, .55, .17, .35); ball(c, -.31, .32, .34, "#ff9a93", "#d81f2c", "#7d0713"); ball(c, .36, .38, .32, "#ff9a93", "#d81f2c", "#7d0713"); schein(c, -.43, .19, .09, .055); schein(c, .25, .26, .085, .05);
+  }],
+  ["Erdbeere", "#74bfe0", c => {
+    form(c, kugel(c, 0, 0, .8, ["#ff9b8c", "#e8263a", "#b30f27", "#7d0719"]), c => { c.moveTo(0, .74); c.bezierCurveTo(-.35, .6, -.74, .02, -.6, -.28); c.bezierCurveTo(-.48, -.52, -.15, -.48, 0, -.38); c.bezierCurveTo(.15, -.48, .48, -.52, .6, -.28); c.bezierCurveTo(.74, .02, .35, .6, 0, .74); });
+    for (const [x, y] of [[-.38, -.12], [-.13, -.14], [.13, -.14], [.38, -.12], [-.26, .1], [0, .09], [.26, .1], [-.13, .31], [.13, .31], [0, .52]]) oval(c, x, y, .025, .042, 0, "#ffe08a");
+    for (const w of [2.75, 2.1, 1.57, 1.04, .39]) blatt(c, 0, -.42, .42, .1, w); strich(c, "#3f7a2a", .06, c => { c.moveTo(0, -.42); c.lineTo(.06, -.68); }); schein(c, -.4, -.27, .08, .05);
+  }],
+  ["Trauben", "#f2cf4a", c => {
+    strich(c, "#6b4a22", .055, c => { c.moveTo(0, -.3); c.lineTo(.04, -.72); }); blatt(c, .03, -.55, .52, .2, .15); blatt(c, .02, -.55, .46, .18, 2.9);
+    [[-.42, -.22], [-.14, -.27], [.14, -.27], [.42, -.22], [-.28, .03], [0, 0], [.28, .03], [-.14, .28], [.14, .28], [0, .53]].forEach(([x, y]) => { ball(c, x, y, .175, "#d9a8ff", "#7a35b8", "#3a1165"); schein(c, x - .06, y - .07, .04, .025); });
+  }],
+  ["Zitrone", "#4f78cf", c => {
+    c.save(); c.rotate(-.45); blatt(c, .7, 0, .3, .12, -.9);
+    form(c, kugel(c, 0, 0, .72, ["#fffbd0", "#ffe53b", "#f0bd12", "#a87a00"]), c => { c.moveTo(-.76, 0); c.quadraticCurveTo(-.62, -.05, -.55, -.2); c.bezierCurveTo(-.3, -.58, .3, -.58, .55, -.2); c.quadraticCurveTo(.62, -.05, .76, 0); c.quadraticCurveTo(.62, .05, .55, .2); c.bezierCurveTo(.3, .58, -.3, .58, -.55, .2); c.quadraticCurveTo(-.62, .05, -.76, 0); });
+    for (const [x, y] of [[-.2, .1], [.05, .25], [.3, .05], [.15, -.12], [-.35, -.05], [-.05, -.02]]) kreis(c, x, y, .016, "rgb(140 100 0 / .4)"); schein(c, -.2, -.25, .17, .06, -.25); c.restore();
+  }],
+  ["Orange", "#2f9a7a", c => {
+    ball(c, -.12, -.06, .56, "#ffd89a", "#ff8f1f", "#a84a00"); blatt(c, -.1, -.55, .42, .14, -.25); kreis(c, -.12, -.55, .05, "#3f7a2a"); schein(c, -.34, -.3, .13, .075);
+    c.save(); c.translate(.3, .32); kreis(c, 0, 0, .39, "#e87400"); kreis(c, 0, 0, .35, "#fff0cf");
+    for (let i = 0; i < 8; i++) { c.save(); c.rotate(i * .7854); form(c, verlauf(c, 0, 0, .3, 0, ["#ffc255", "#ff9320"]), c => { c.moveTo(.04, 0); c.lineTo(.28, -.095); c.quadraticCurveTo(.34, 0, .28, .095); }); c.restore(); } c.restore();
+  }],
+  ["Apfel", "#f1e6c8", c => {
+    strich(c, "#5b3a1a", .065, c => { c.moveTo(0, -.35); c.quadraticCurveTo(.02, -.6, .12, -.74); }); blatt(c, .05, -.52, .5, .16, -.2);
+    form(c, kugel(c, -.05, .05, .8, ["#ff9c86", "#e02b2b", "#b01320", "#6b0712"]), c => { c.moveTo(0, -.33); c.bezierCurveTo(-.25, -.52, -.7, -.42, -.68, .06); c.bezierCurveTo(-.66, .45, -.35, .76, 0, .64); c.bezierCurveTo(.35, .76, .66, .45, .68, .06); c.bezierCurveTo(.7, -.42, .25, -.52, 0, -.33); });
+    oval(c, 0, -.33, .15, .05, 0, "rgb(70 0 10 / .55)"); schein(c, -.4, -.12, .16, .08, -1);
+  }],
+  ["Birne", "#c4503f", c => {
+    strich(c, "#5b3a1a", .06, c => { c.moveTo(0, -.6); c.lineTo(.08, -.8); }); blatt(c, .03, -.66, .42, .13, .1);
+    form(c, kugel(c, -.05, .1, .85, ["#f8ffc0", "#c6dc3d", "#93b321", "#4d6a0c"]), c => { c.moveTo(0, -.64); c.bezierCurveTo(-.3, -.64, -.24, -.25, -.4, -.03); c.bezierCurveTo(-.68, .3, -.5, .74, 0, .74); c.bezierCurveTo(.5, .74, .68, .3, .4, -.03); c.bezierCurveTo(.24, -.25, .3, -.64, 0, -.64); });
+    for (const [x, y] of [[.1, .3], [.25, .45], [-.05, .5], [.2, .12], [-.15, .25], [.05, -.1]]) kreis(c, x, y, .016, "rgb(90 80 10 / .45)"); schein(c, -.28, .16, .15, .07, -1.1);
+  }],
+  ["Pfirsich", "#7a5bb8", c => {
+    blatt(c, 0, -.5, .55, .17, -.3); blatt(c, 0, -.5, .5, .16, 3.5); ball(c, 0, .08, .62, "#ffe9c0", "#ff9e6e", "#b53a4a"); oval(c, .28, .18, .3, .42, .2, "rgb(230 50 80 / .28)");
+    strich(c, "rgb(150 40 50 / .6)", .035, c => { c.moveTo(0, -.5); c.quadraticCurveTo(-.24, .0, -.02, .62); }); kreis(c, 0, -.52, .045, "#5b3a1a"); schein(c, -.34, -.16, .13, .075);
+  }],
+  ["Banane", "#c65a94", c => {
+    c.save(); c.rotate(-.15); const b = (x, w, f) => { c.save(); c.translate(x, 0); c.rotate(w); form(c, verlauf(c, -.3, -.3, .5, .4, f), c => { c.moveTo(-.02, -.7); c.bezierCurveTo(-.5, -.25, -.45, .45, .28, .66); c.quadraticCurveTo(.42, .7, .44, .56); c.bezierCurveTo(.05, .3, -.02, -.2, .12, -.66); }); strich(c, "rgb(140 90 0 / .45)", .022, c => { c.moveTo(.03, -.6); c.bezierCurveTo(-.25, -.15, -.15, .35, .36, .62); }); kreis(c, .37, .63, .055, "#5b3a12"); c.restore(); };
+    b(.2, -.42, ["#ffe873", "#f0b81a", "#b87a08"]); b(-.04, 0, ["#fff8b0", "#ffd936", "#d89a10"]); box(c, -.03, -.8, .2, .18, .05, "#6b4a18"); schein(c, -.29, .0, .035, .13, .1); c.restore();
+  }],
+  ["Ananas", "#3d9bd0", c => {
+    for (const w of [2.75, 2.35, .4, .8, 2, 1.15, 1.57]) blatt(c, 0, -.2, .62, .12, -w);
+    c.save(); c.beginPath(); c.ellipse(0, .26, .43, .51, 0, 0, 6.2832); c.fillStyle = kugel(c, 0, .26, .55, ["#fff0a0", "#f8b81f", "#d08010", "#7a4300"]); c.fill(); c.clip();
+    strich(c, "rgb(120 65 0 / .55)", .025, c => { for (let i = -7; i < 8; i++) { c.moveTo(i * .17 - .6, -.4); c.lineTo(i * .17 + .6, .9); c.moveTo(i * .17 + .6, -.4); c.lineTo(i * .17 - .6, .9); } }); c.restore(); schein(c, -.2, .0, .09, .055);
+  }],
+  ["Kokosnuss", "#5fbf95", c => {
+    ball(c, -.16, -.16, .55, "#b98a5e", "#7a4a26", "#3a1f0c"); strich(c, "rgb(60 30 10 / .5)", .02, c => { for (let i = 0; i < 9; i++) { const w = 2.6 + i * .33; c.moveTo(-.16 + Math.cos(w) * .3, -.16 + Math.sin(w) * .3); c.lineTo(-.16 + Math.cos(w + .12) * .5, -.16 + Math.sin(w + .12) * .5); } }); for (const [x, y] of [[-.38, -.42], [-.2, -.5], [-.24, -.33]]) kreis(c, x, y, .05, "#2a1406");
+    c.save(); c.translate(.2, .24); c.rotate(-.5); oval(c, 0, 0, .56, .44, 0, "#4a2812"); oval(c, 0, 0, .52, .4, 0, "#8a5a30"); oval(c, 0, 0, .47, .355, 0, "#ffffff"); c.fillStyle = verlauf(c, 0, -.25, 0, .25, ["#c9d6d2", "#f4faf6"]); c.beginPath(); c.ellipse(0, .015, .34, .235, 0, 0, 6.2832); c.fill(); oval(c, -.12, .1, .12, .04, -.1, "#fff"); c.restore();
+  }],
+  ["Melone", "#252c39", c => {
+    c.save(); c.translate(0, -.24); c.rotate(-.12);
+    const halb = (r, f) => form(c, f, c => c.arc(0, 0, r, 0, Math.PI));
+    halb(.86, verlauf(c, -.8, 0, .8, .4, ["#5fc04a", "#1f7a2e", "#0f4f1c"])); halb(.77, "#eaf7c8"); halb(.7, verlauf(c, 0, 0, 0, .7, ["#ff6b6b", "#ee2f48", "#ff7f7a"]));
+    for (const [x, y] of [[-.42, .15], [-.14, .14], [.14, .14], [.42, .15], [-.28, .34], [0, .36], [.28, .34], [-.1, .54], [.12, .54]]) oval(c, x, y, .03, .052, -x * .7, "#1d1012"); box(c, -.7, 0, 1.4, .03, 0, "rgb(255 255 255 / .5)"); c.restore();
+  }],
+];
+/* Tiere: eigene Figuren im niedlichen 90er-Briefpapier-Stil (Kulleraugen, große Ohren, riesige Füße) */
+function flausch(c, x, y, rx, ry, w, f, rand) { // weiche Fläche mit dunkler Kontur
+  c.beginPath(); c.ellipse(x, y, rx, ry, w, 0, 6.2832); const r = Math.max(rx, ry), g = c.createRadialGradient(x - rx * .35, y - ry * .4, r * .05, x, y, r); g.addColorStop(0, f[0]); g.addColorStop(.6, f[1]); g.addColorStop(1, f[2]);
+  c.fillStyle = g; c.fill(); c.lineWidth = .028; c.strokeStyle = rand; c.stroke();
+}
+function knuddel(c, o) { // o: fell [hell, mittel, dunkel], rand, bauch, fuss, sohle, hinten(), ohren(), maske(), schnauze(), augeY, wange
+  const f = o.fell, fuss = o.fuss || f, ay = o.augeY === undefined ? -.24 : o.augeY;
+  if (o.hinten) o.hinten(c);
+  flausch(c, 0, .34, .35, .33, 0, f, o.rand); oval(c, 0, .38, .22, .24, 0, o.bauch);
+  for (const s of [-1, 1]) { flausch(c, s * .36, .31, .12, .17, s * -.7, o.arm || f, o.rand); flausch(c, s * .35, .6, .28, .19, s * .22, fuss, o.rand); oval(c, s * .37, .62, .15, .095, s * .22, o.sohle); for (const d of [-.13, 0, .13]) kreis(c, s * .35 + d, .49 + Math.abs(d) * .25 + s * d * .2, .032, o.sohle); }
+  if (o.ohren) o.ohren(c);
+  flausch(c, 0, -.16, .53, .46, 0, f, o.rand); if (o.maske) o.maske(c);
+  for (const s of [-1, 1]) oval(c, s * .37, .02, .1, .068, 0, o.wange || "rgb(255 95 125 / .5)");
+  for (const s of [-1, 1]) { const x = s * (o.augeX || .135); c.beginPath(); c.ellipse(x, ay, .13, .175, s * .08, 0, 6.2832); c.fillStyle = "#fff"; c.fill(); c.lineWidth = .02; c.strokeStyle = o.rand; c.stroke(); oval(c, x - s * .03, ay + .035, .075, .11, 0, "#1c1420"); kreis(c, x - s * .03 - .025, ay - .015, .034, "#fff"); kreis(c, x - s * .03 + .025, ay + .085, .016, "#fff"); }
+  o.schnauze(c);
+}
+function lachen(c, y, b, farbe) { strich(c, farbe, .028, c => { c.moveTo(-b, y); c.quadraticCurveTo(0, y + b * .95, b, y); c.moveTo(-b - .025, y - .015); c.lineTo(-b + .02, y - .012); c.moveTo(b + .025, y - .015); c.lineTo(b - .02, y - .012); }); }
+function nase(c, y, rx, ry, farbe) { oval(c, 0, y, rx, ry, 0, farbe); oval(c, -rx * .3, y - ry * .35, rx * .32, ry * .25, -.3, "rgb(255 255 255 / .75)"); }
+function ohrpaar(c, x, y, rx, ry, w, f, innen, rand) { for (const s of [-1, 1]) { flausch(c, s * x, y, rx, ry, s * w, f, rand); oval(c, s * x, y + ry * .08, rx * .64, ry * .66, s * w, innen); } }
+function zipfel(c, f, innen, rand) { for (const s of [-1, 1]) { const w = (b, h) => c => { c.moveTo(s * (.5 - b), -.28); c.quadraticCurveTo(s * (.6 - b * .7), -.66 + h, s * (.52 - b * .3), -.82 + h * 1.6); c.quadraticCurveTo(s * (.28 + b * .2), -.76 + h, s * (.1 + b), -.5); }; form(c, f, w(0, 0)); strich(c, rand, .028, w(0, 0)); form(c, innen, w(.08, .08)); } }
+const TIERE = [
+  ["Marienkäfer", "#a5d66c", c => knuddel(c, {
+    fell: ["#ff9c8a", "#ea3a30", "#a81414"], rand: "#5a0c10", bauch: "#ffe3c4", fuss: ["#5a5560", "#2c2832", "#141218"], arm: ["#5a5560", "#2c2832", "#141218"], sohle: "#ff9aa8",
+    ohren: c => { strich(c, "#2c2832", .04, c => { for (const s of [-1, 1]) { c.moveTo(s * .16, -.55); c.quadraticCurveTo(s * .18, -.72, s * .34, -.74); } }); for (const s of [-1, 1]) ball(c, s * .36, -.74, .075, "#8a8494", "#2c2832", "#141218"); },
+    maske: c => { for (const [x, y, r] of [[-.34, -.4, .075], [.34, -.4, .075], [0, -.53, .065], [-.47, -.14, .05], [.47, -.14, .05]]) kreis(c, x, y, r, "#2c2832"); oval(c, 0, -.08, .37, .31, 0, "#ffe3c4"); },
+    schnauze: c => { nase(c, .0, .055, .042, "#d9433a"); lachen(c, .075, .11, "#5a0c10"); },
+  })],
+  ["Küken", "#58b7d8", c => knuddel(c, {
+    fell: ["#fffbd2", "#ffe05a", "#eeb021"], rand: "#a86a08", bauch: "#fff6bd", fuss: ["#ffc98a", "#ff9a3a", "#d96a10"], sohle: "#ffd9a8",
+    ohren: c => { for (const [w, l] of [[-.5, .2], [0, .27], [.5, .2]]) { c.save(); c.translate(0, -.56); c.rotate(w); flausch(c, 0, -l * .5, .07, l * .62, 0, ["#fffbd2", "#ffe05a", "#eeb021"], "#a86a08"); c.restore(); } },
+    schnauze: c => { form(c, "#ff8f2a", c => { c.moveTo(-.15, -.02); c.quadraticCurveTo(0, -.13, .15, -.02); c.quadraticCurveTo(0, .06, -.15, -.02); }); form(c, "#d9620c", c => { c.moveTo(-.11, .01); c.quadraticCurveTo(0, .06, .11, .01); c.quadraticCurveTo(0, .2, -.11, .01); }); oval(c, -.04, -.05, .035, .014, -.2, "rgb(255 255 255 / .7)"); },
+  })],
+  ["Maus", "#f0a24a", c => knuddel(c, {
+    fell: ["#f6f3ff", "#c9c2e2", "#9a90bd"], rand: "#4f466e", bauch: "#f8f5ff", sohle: "#ffb9cc",
+    hinten: c => strich(c, "#e79ab2", .055, c => { c.moveTo(.25, .5); c.bezierCurveTo(.75, .5, .85, .15, .68, .08); c.bezierCurveTo(.56, .05, .58, .2, .68, .2); }),
+    ohren: c => ohrpaar(c, .5, -.5, .29, .3, .35, ["#f6f3ff", "#c9c2e2", "#9a90bd"], "#ffc3d3", "#4f466e"),
+    maske: c => oval(c, 0, .08, .24, .16, 0, "#f8f5ff"),
+    schnauze: c => { strich(c, "#7a70a0", .016, c => { for (const s of [-1, 1]) for (const d of [-.04, .04]) { c.moveTo(s * .22, .06 + d); c.lineTo(s * .55, .05 + d * 2.6); } }); nase(c, .0, .075, .055, "#ec5f86"); lachen(c, .09, .1, "#4f466e"); box(c, -.045, .135, .09, .07, .015, "#fff"); strich(c, "#4f466e", .012, c => { c.moveTo(0, .14); c.lineTo(0, .2); });
+      form(c, "#3f8fdc", c => { c.moveTo(0, .32); c.quadraticCurveTo(-.24, .18, -.25, .33); c.quadraticCurveTo(-.24, .46, 0, .34); c.quadraticCurveTo(.24, .46, .25, .33); c.quadraticCurveTo(.24, .18, 0, .32); }); kreis(c, 0, .33, .05, "#1f63ab"); },
+  })],
+  ["Frosch", "#e88fb4", c => knuddel(c, {
+    fell: ["#dcf8a8", "#86cf52", "#4a9a30"], rand: "#22561a", bauch: "#f0fcc8", sohle: "#d2f09a", augeY: -.5, augeX: .22,
+    ohren: c => { for (const s of [-1, 1]) flausch(c, s * .23, -.49, .21, .24, 0, ["#dcf8a8", "#86cf52", "#4a9a30"], "#22561a"); },
+    maske: c => { for (const s of [-1, 1]) oval(c, s * .23, -.42, .18, .17, 0, "#86cf52"); },
+    schnauze: c => { for (const s of [-1, 1]) oval(c, s * .05, -.13, .018, .026, 0, "#22561a"); strich(c, "#22561a", .034, c => { c.moveTo(-.33, -.02); c.quadraticCurveTo(0, .3, .33, -.02); }); form(c, "#f0708c", c => { c.moveTo(-.09, .13); c.quadraticCurveTo(0, .05, .09, .13); c.quadraticCurveTo(0, .16, -.09, .13); }); },
+  })],
+  ["Katze", "#5a6fd0", c => knuddel(c, {
+    fell: ["#ffe8bd", "#ffb45c", "#e07f22"], rand: "#7d3c08", bauch: "#fff4de", sohle: "#ffb3bd",
+    hinten: c => { strich(c, "#7d3c08", .17, c => { c.moveTo(.25, .5); c.bezierCurveTo(.8, .5, .5, .0, .74, -.02); }); strich(c, "#ffa845", .12, c => { c.moveTo(.25, .5); c.bezierCurveTo(.8, .5, .5, .0, .74, -.02); }); },
+    ohren: c => zipfel(c, "#ffa845", "#ffc3c9", "#7d3c08"),
+    maske: c => { strich(c, "#d0691a", .05, c => { for (const x of [-.13, 0, .13]) { c.moveTo(x, -.58); c.lineTo(x * .75, -.47); } c.moveTo(-.5, -.12); c.lineTo(-.41, -.11); c.moveTo(.5, -.12); c.lineTo(.41, -.11); }); oval(c, -.09, .07, .13, .1, 0, "#fff4de"); oval(c, .09, .07, .13, .1, 0, "#fff4de"); },
+    schnauze: c => { strich(c, "#a55a1a", .016, c => { for (const s of [-1, 1]) for (const d of [-.04, .04]) { c.moveTo(s * .22, .06 + d); c.lineTo(s * .57, .05 + d * 2.6); } }); nase(c, -.01, .06, .043, "#ec5f86"); mund(c, .07, .11, "#7d3c08"); },
+  })],
+  ["Schwein", "#6fbf73", c => knuddel(c, {
+    fell: ["#fff0f3", "#ffbccb", "#ee8aa3"], rand: "#96405a", bauch: "#ffe3ea", sohle: "#f58fa9", wange: "rgb(255 70 110 / .5)",
+    hinten: c => strich(c, "#ee8aa3", .05, c => { c.moveTo(.3, .4); c.bezierCurveTo(.7, .4, .72, .14, .58, .16); c.bezierCurveTo(.46, .2, .6, .36, .74, .24); }),
+    ohren: c => zipfel(c, "#ffb0c2", "#f58fa9", "#96405a"),
+    schnauze: c => { flausch(c, 0, .02, .19, .125, 0, ["#ffd9e2", "#ff9db4", "#ec7d98"], "#96405a"); oval(c, -.065, .02, .028, .05, 0, "#96405a"); oval(c, .065, .02, .028, .05, 0, "#96405a"); lachen(c, .18, .1, "#96405a"); },
+  })],
+  ["Pinguin", "#f2d04a", c => knuddel(c, {
+    fell: ["#a9bede", "#4b6290", "#273657"], rand: "#141d33", bauch: "#ffffff", fuss: ["#ffc98a", "#ff9a3a", "#d96a10"], sohle: "#ffd9a8",
+    ohren: c => { strich(c, "#273657", .06, c => { c.moveTo(-.02, -.58); c.quadraticCurveTo(-.08, -.72, -.16, -.74); c.moveTo(.02, -.58); c.quadraticCurveTo(.05, -.74, .13, -.78); }); },
+    maske: c => { oval(c, -.18, -.18, .23, .27, .15, "#fff"); oval(c, .18, -.18, .23, .27, -.15, "#fff"); oval(c, 0, .05, .3, .19, 0, "#fff"); },
+    schnauze: c => { form(c, "#ff9a3a", c => { c.moveTo(-.13, -.02); c.quadraticCurveTo(0, -.12, .13, -.02); c.quadraticCurveTo(0, .16, -.13, -.02); }); strich(c, "#b8560c", .02, c => { c.moveTo(-.12, -.015); c.quadraticCurveTo(0, .04, .12, -.015); });
+      box(c, -.3, .2, .6, .11, .05, "#e23b3b"); box(c, .08, .25, .13, .25, .04, "#e23b3b"); box(c, .08, .42, .13, .03, 0, "#fff"); },
+  })],
+  ["Hase", "#8d76cc", c => knuddel(c, {
+    fell: ["#fffaf2", "#f0dcc6", "#c9a98a"], rand: "#6e4c34", bauch: "#fffdf8", sohle: "#ffb3c4",
+    hinten: c => flausch(c, .42, .44, .15, .15, 0, ["#ffffff", "#fff6ee", "#dcc8b6"], "#6e4c34"),
+    ohren: c => { flausch(c, -.24, -.62, .135, .32, -.12, ["#fffaf2", "#f0dcc6", "#c9a98a"], "#6e4c34"); oval(c, -.24, -.6, .07, .22, -.12, "#ffb9c9"); flausch(c, .27, -.6, .135, .32, .3, ["#fffaf2", "#f0dcc6", "#c9a98a"], "#6e4c34"); oval(c, .27, -.58, .07, .22, .3, "#ffb9c9"); },
+    maske: c => { oval(c, -.09, .07, .13, .1, 0, "#fffdf8"); oval(c, .09, .07, .13, .1, 0, "#fffdf8"); },
+    schnauze: c => { nase(c, -.01, .06, .043, "#ee6a8c"); mund(c, .07, .1, "#6e4c34"); box(c, -.05, .13, .1, .085, .02, "#fff"); strich(c, "#6e4c34", .012, c => { c.moveTo(0, .13); c.lineTo(0, .21); });
+      form(c, "#ff8a2a", c => { c.moveTo(-.13, .3); c.quadraticCurveTo(0, .22, .13, .3); c.quadraticCurveTo(.1, .5, 0, .62); c.quadraticCurveTo(-.1, .5, -.13, .3); }); blatt(c, 0, .29, .16, .05, -1); blatt(c, 0, .29, .16, .05, -2.1); },
+  })],
+  ["Fuchs", "#3f8f8c", c => knuddel(c, {
+    fell: ["#ffd3a0", "#ff8f3f", "#cf5416"], rand: "#6e2606", bauch: "#fff6ea", fuss: ["#a3664a", "#6b3420", "#3c1a0e"], arm: ["#a3664a", "#6b3420", "#3c1a0e"], sohle: "#ffc0b0",
+    hinten: c => { flausch(c, .58, .2, .22, .42, .45, ["#ffd3a0", "#ff8f3f", "#cf5416"], "#6e2606"); oval(c, .72, -.08, .13, .15, .45, "#fff6ea"); },
+    ohren: c => zipfel(c, "#f57f30", "#5a2a1a", "#6e2606"),
+    maske: c => { for (const s of [-1, 1]) form(c, "#fff6ea", c => { c.moveTo(s * .52, -.1); c.quadraticCurveTo(s * .3, -.16, 0, -.03); c.lineTo(0, .29); c.quadraticCurveTo(s * .42, .25, s * .52, -.1); }); },
+    schnauze: c => { nase(c, .02, .075, .055, "#2a1612"); mund(c, .11, .11, "#6e2606"); },
+  })],
+  ["Panda", "#d8574a", c => knuddel(c, {
+    fell: ["#ffffff", "#f7f5f2", "#cfcbd0"], rand: "#2c2832", bauch: "#ffffff", fuss: ["#77727f", "#3b3744", "#1d1a22"], arm: ["#77727f", "#3b3744", "#1d1a22"], sohle: "#ffb3c4",
+    ohren: c => ohrpaar(c, .42, -.55, .2, .2, 0, ["#77727f", "#3b3744", "#1d1a22"], "#6a6474", "#1d1a22"),
+    maske: c => { for (const s of [-1, 1]) oval(c, s * .19, -.2, .19, .24, s * .5, "#3b3744"); },
+    schnauze: c => { nase(c, .02, .07, .05, "#2c2832"); mund(c, .1, .1, "#2c2832"); strich(c, "#4f9a3a", .045, c => { c.moveTo(-.38, .46); c.lineTo(-.2, .18); }); blatt(c, -.21, .2, .2, .07, -.3); blatt(c, -.21, .2, .17, .06, -1.5); },
+  })],
+  ["Elefant", "#c3cf52", c => knuddel(c, {
+    fell: ["#e6f1fb", "#a3bcd8", "#6b87aa"], rand: "#33496a", bauch: "#e9f3fc", sohle: "#ffc3d0", augeY: -.28, augeX: .17,
+    ohren: c => ohrpaar(c, .57, -.2, .28, .38, -.15, ["#e6f1fb", "#a3bcd8", "#6b87aa"], "#ffc0d0", "#33496a"),
+    maske: c => strich(c, "#33496a", .03, c => { c.moveTo(-.05, -.6); c.quadraticCurveTo(-.12, -.7, -.05, -.76); c.moveTo(.03, -.6); c.quadraticCurveTo(.02, -.7, .1, -.75); }),
+    schnauze: c => { lachen(c, .15, .17, "#33496a"); for (const [f, b] of [["#33496a", .21], ["#b3cae3", .155]]) strich(c, f, b, c => { c.moveTo(0, -.08); c.bezierCurveTo(0, .25, .02, .36, .2, .33); c.quadraticCurveTo(.29, .3, .29, .2); }); strich(c, "#6b87aa", .018, c => { for (const y of [.02, .1, .18]) { c.moveTo(-.06, y); c.quadraticCurveTo(0, y + .03, .06, y); } }); oval(c, .29, .15, .05, .025, 0, "#ff9db4"); },
+  })],
+  ["Löwe", "#252c39", c => knuddel(c, {
+    fell: ["#fff0b8", "#ffcb5c", "#dd962a"], rand: "#74400a", bauch: "#fff3cf", sohle: "#ffbfa0",
+    hinten: c => { strich(c, "#dd962a", .06, c => { c.moveTo(.28, .5); c.bezierCurveTo(.75, .5, .6, .2, .74, .16); }); ball(c, .75, .12, .11, "#e8955a", "#b0561a", "#74300a"); },
+    ohren: c => { for (let i = 0; i < 14; i++) { const w = i * .4488; flausch(c, Math.cos(w) * .52, -.16 + Math.sin(w) * .46, .19, .19, 0, i % 2 ? ["#f0a060", "#c9682a", "#8a3c0e"] : ["#e88a48", "#b0561a", "#74300a"], "#74300a"); } ohrpaar(c, .42, -.52, .15, .15, 0, ["#fff0b8", "#ffcb5c", "#dd962a"], "#ffb09a", "#74400a"); },
+    maske: c => { oval(c, -.09, .07, .13, .1, 0, "#fff3cf"); oval(c, .09, .07, .13, .1, 0, "#fff3cf"); },
+    schnauze: c => { nase(c, -.01, .085, .06, "#a04a2a"); mund(c, .075, .11, "#74400a"); for (const s of [-1, 1]) for (const [x, y] of [[.1, .05], [.15, .08], [.11, .11]]) kreis(c, s * x, y, .01, "#a8621a"); },
+  })],
+];
+const ALL = [
+  ["Stern", "#3f55b0", c => {
+    form(c, verlauf(c, -.5, -.6, .5, .6, ["#fffbd0", "#ffd83a", "#e59a0c"]), c => { for (let i = 0; i < 10; i++) { const w = i * .6283 - 1.5708, r = i % 2 ? .34 : .76; c.lineTo(Math.cos(w) * r, Math.sin(w) * r); } });
+    for (let i = 0; i < 5; i++) { const w = i * 1.2566 - 1.5708; form(c, "rgb(160 90 0 / .22)", c => { c.moveTo(0, 0); c.lineTo(Math.cos(w) * .76, Math.sin(w) * .76); c.lineTo(Math.cos(w + .6283) * .34, Math.sin(w + .6283) * .34); }); }
+  }],
+  ["Mond", "#7a55ad", c => {
+    form(c, kugel(c, -.1, 0, .8, ["#ffffff", "#f2ecd0", "#d6cba0", "#948a62"]), c => { c.arc(0, 0, .7, .75, 5.0); c.quadraticCurveTo(-.32, -.1, .512, .477); });
+    for (const [x, y, r] of [[-.42, -.1, .09], [-.3, .3, .11], [-.18, -.4, .06], [-.05, .45, .06]]) { kreis(c, x, y, r, "rgb(120 110 70 / .4)"); kreis(c, x + .015, y + .02, r * .8, "rgb(255 250 220 / .5)"); } for (const [x, y] of [[.3, -.3], [.5, -.02]]) form(c, "#fff3b0", c => { for (let i = 0; i < 8; i++) { const w = i * .7854, r = i % 2 ? .035 : .12; c.lineTo(x + Math.cos(w) * r, y + Math.sin(w) * r); } });
+  }],
+  ["Komet", "#2f86a2", c => {
+    form(c, verlauf(c, .7, -.6, -.2, .3, ["rgb(255 90 20 / .15)", "#ff7a1f", "#ffd34a"]), c => { c.moveTo(.76, -.62); c.quadraticCurveTo(.2, -.42, -.42, -.1); c.lineTo(.02, .56); c.quadraticCurveTo(.3, .1, .6, -.1); c.lineTo(.32, -.02); });
+    ball(c, -.2, .24, .39, "#d9c4ae", "#8d725c", "#3f2d22"); for (const [x, y, r] of [[-.3, .15, .09], [-.08, .35, .1], [-.36, .4, .06], [-.08, .08, .05]]) { kreis(c, x, y, r, "#54402f"); kreis(c, x + .015, y + .02, r * .7, "#7c634e"); }
+  }],
+  ["Satellit", "#dc8a3c", c => {
+    c.save(); c.rotate(-.5); platte(c, -.3, -.03, .6, .06, 0, STAHL);
+    for (const x of [-.82, .3]) { platte(c, x, -.21, .52, .42, .02, ["#6fb6ff", "#2358b8", "#132f73"]); strich(c, "rgb(255 255 255 / .55)", .014, c => { for (let i = 1; i < 4; i++) { c.moveTo(x + i * .13, -.2); c.lineTo(x + i * .13, .2); } c.moveTo(x, 0); c.lineTo(x + .52, 0); }); }
+    platte(c, -.18, -.32, .36, .6, .05, GOLD); strich(c, "#e8edf0", .035, c => { c.moveTo(0, .28); c.lineTo(0, .52); }); form(c, verlauf(c, -.25, 0, .25, 0, STAHL), c => { c.moveTo(-.25, .68); c.quadraticCurveTo(0, .32, .25, .68); }); kreis(c, 0, -.12, .07, "#16324a"); kreis(c, -.02, -.14, .025, "#fff"); c.restore();
+  }],
+  ["Rakete", "#62aee0", c => {
+    c.save(); c.rotate(.6); form(c, verlauf(c, 0, .4, 0, .84, ["#fff3a0", "#ff9a1f", "#e8361a"]), c => { c.moveTo(-.16, .42); c.quadraticCurveTo(-.2, .65, 0, .84); c.quadraticCurveTo(.2, .65, .16, .42); });
+    for (const s of [-1, 1]) form(c, verlauf(c, 0, 0, s * .5, .5, ["#ff7a66", "#b3201a"]), c => { c.moveTo(s * .2, .08); c.quadraticCurveTo(s * .5, .22, s * .46, .55); c.lineTo(s * .18, .4); });
+    form(c, verlauf(c, -.3, 0, .3, 0, ["#ffffff", "#e6ebee", "#8d9aa3"]), c => { c.moveTo(0, -.8); c.bezierCurveTo(.3, -.5, .34, .05, .2, .44); c.lineTo(-.2, .44); c.bezierCurveTo(-.34, .05, -.3, -.5, 0, -.8); }); form(c, "#e03a2c", c => { c.moveTo(0, -.8); c.quadraticCurveTo(.18, -.62, .235, -.42); c.lineTo(-.235, -.42); c.quadraticCurveTo(-.18, -.62, 0, -.8); });
+    kreis(c, 0, -.16, .155, "#73818a"); kreis(c, 0, -.16, .12, kugel(c, 0, -.16, .12, ["#d0f4ff", "#3a9ad8", "#10497a"])); box(c, -.21, .3, .42, .07, 0, "#e03a2c"); c.restore();
+  }],
+  ["Ufo", "#4ea368", c => {
+    form(c, verlauf(c, 0, .15, 0, .8, ["rgb(255 250 150 / .85)", "rgb(255 250 150 / .1)"]), c => { c.moveTo(-.22, .2); c.lineTo(.22, .2); c.lineTo(.42, .78); c.lineTo(-.42, .78); }); form(c, kugel(c, 0, -.2, .45, ["#ffffff", "#a8e6ff", "#4a9ac8"]), c => c.arc(0, -.1, .37, Math.PI, 0));
+    oval(c, 0, -.2, .15, .2, 0, "#7fd84a"); for (const s of [-1, 1]) oval(c, s * .065, -.24, .04, .065, s * .4, "#14181c"); c.fillStyle = verlauf(c, -.8, -.1, .8, .3, STAHL); c.beginPath(); c.ellipse(0, .06, .8, .24, 0, 0, 6.2832); c.fill(); oval(c, 0, .0, .5, .1, 0, "rgb(20 40 50 / .35)");
+    [["#ff5a4a", -.58], ["#ffd84a", -.3], ["#5cf08a", 0], ["#ffd84a", .3], ["#ff5a4a", .58]].forEach(([f, x]) => ball(c, x, .16 - x * x * .22, .062, "#fff", f, f));
+  }],
+  ["Roboter", "#93bf4c", c => {
+    strich(c, "#7b8890", .05, c => { c.moveTo(0, -.52); c.lineTo(0, -.72); }); ball(c, 0, -.74, .085, "#ffd0c0", "#ff3a24", "#a80f0a"); for (const s of [-1, 1]) { platte(c, s * .6 - .075, -.3, .15, .28, .05, GOLD); platte(c, s * .5 - .075, .3, .15, .34, .07, DUNKEL); ball(c, s * .5, .66, .095, "#fff", "#bcc7cd", "#5e6b73"); }
+    platte(c, -.36, .24, .72, .48, .1, STAHL); platte(c, -.54, -.54, 1.08, .74, .17, ["#ffffff", "#c3d0d8", "#8d9ba4", "#dfe7eb", "#98a5ad"]); box(c, -.43, -.42, .86, .49, .11, "#101a2c");
+    for (const s of [-1, 1]) { ball(c, s * .19, -.23, .125, "#eaffff", "#4fe0ff", "#0d7fb0"); kreis(c, s * .19 - .035, -.275, .035, "#fff"); schraube(c, s * .28, .64, .035); } strich(c, "#4fe0ff", .035, c => { c.moveTo(-.12, -.05); c.quadraticCurveTo(0, .03, .12, -.05); });
+    ["#ff5a4a", "#ffd84a", "#5cf08a"].forEach((f, i) => ball(c, -.17 + i * .17, .4, .055, "#fff", f, f)); box(c, -.2, .52, .4, .06, .02, "#3a4953");
+  }],
+  ["Astronaut", "#cf5252", c => {
+    platte(c, -.5, .42, 1, .36, .14, ["#ffffff", "#ccd4d9", "#8a969e"]); box(c, -.14, .52, .28, .15, .03, "#2f6fc8"); for (const s of [-1, 1]) box(c, s * .62 - .08, -.24, .16, .36, .06, verlauf(c, 0, -.24, 0, .12, STAHL));
+    ball(c, 0, -.08, .62, "#ffffff", "#e6ebee", "#8b98a1"); form(c, verlauf(c, -.4, -.4, .4, .3, ["#ffe9a0", "#d98a1a", "#5a2f08", "#1a1008"]), c => c.ellipse(0, -.05, .46, .37, 0, 0, 6.2832)); schein(c, -.2, -.2, .13, .06); kreis(c, .2, .1, .03, "rgb(255 255 255 / .6)");
+  }],
+  ["Erde", "#f0cf5a", c => {
+    c.save(); c.beginPath(); c.arc(0, 0, .7, 0, 6.2832); c.clip(); kreis(c, 0, 0, .7, kugel(c, 0, 0, .7, ["#b8ecff", "#3a96e0", "#1c5cb8", "#0a2a66"]));
+    c.fillStyle = "#4fae4a"; for (const p of [[-.5, -.5, -.05, -.55, -.1, -.25, -.35, -.05, -.62, -.2], [-.3, .02, .0, .1, -.05, .4, -.22, .68, -.34, .3], [.2, -.55, .75, -.5, .75, -.1, .45, -.05, .25, -.25], [.22, -.08, .55, .05, .5, .4, .32, .5, .2, .2]]) { c.beginPath(); for (let i = 0; i <= 10; i += 2) { const n = i % 10, m = (i + 2) % 10, mx = (p[n] + p[m]) / 2, my = (p[n + 1] + p[m + 1]) / 2; if (i) c.quadraticCurveTo(p[n], p[n + 1], mx, my); else c.moveTo(mx, my); } c.fill(); }
+    for (const [x, y, b] of [[-.2, -.32, .3], [.35, .12, .28], [-.35, .42, .22]]) oval(c, x, y, b, .045, -.1, "rgb(255 255 255 / .75)"); const g = c.createRadialGradient(-.2, -.25, .3, 0, 0, .72); g.addColorStop(0, "rgb(0 10 40 / 0)"); g.addColorStop(1, "rgb(0 10 40 / .55)"); kreis(c, 0, 0, .7, g); c.restore(); schein(c, -.32, -.38, .15, .08);
+  }],
+  ["Saturn", "#8f4590", c => {
+    c.save(); c.rotate(-.35); const ring = (a, e) => { for (const [r, b, f] of [[.8, .07, "#f0d9a0"], [.7, .07, "#b88d50"], [.61, .05, "#f7e8c0"]]) { c.strokeStyle = f; c.lineWidth = b; c.lineCap = "butt"; c.beginPath(); c.ellipse(0, 0, r, r * .3, 0, a, e); c.stroke(); } };
+    ring(Math.PI, 6.2832); c.save(); c.beginPath(); c.arc(0, 0, .5, 0, 6.2832); c.clip(); ball(c, 0, 0, .5, "#fff3cc", "#eec070", "#8a5418"); for (const [y, h, f] of [[-.3, .07, "rgb(160 95 30 / .4)"], [-.12, .09, "rgb(255 245 210 / .45)"], [.06, .08, "rgb(160 95 30 / .4)"], [.26, .07, "rgb(120 65 20 / .4)"]]) box(c, -.5, y, 1, h, 0, f); c.restore(); ring(0, Math.PI); c.restore();
+  }],
+  ["Galaxie", "#5a52d6", c => {
+    c.save(); c.beginPath(); c.arc(0, 0, .82, 0, 6.2832); c.fillStyle = kugel(c, 0, 0, .82, ["#2a1a5e", "#140d38", "#0a0720"]); c.fill(); c.clip(); c.rotate(-.4); c.scale(1, .62);
+    for (let arm = 0; arm < 2; arm++) for (let i = 70; i > 0; i--) { const w = arm * Math.PI + i * .075, r = .1 + i * .0104, z = Math.sin(i * 12.9 + arm * 5) * .05; kreis(c, Math.cos(w) * (r + z), Math.sin(w) * (r + z), .15 - i * .0012, i > 45 ? "rgb(90 140 255 / .16)" : i > 22 ? "rgb(200 110 255 / .2)" : "rgb(255 170 200 / .26)"); if (i % 3 === 0) kreis(c, Math.cos(w) * (r + z * 2), Math.sin(w) * (r + z * 2), .018, "#fff"); }
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, .34); g.addColorStop(0, "#fffef0"); g.addColorStop(.35, "#ffe49a"); g.addColorStop(1, "rgb(255 170 90 / 0)"); kreis(c, 0, 0, .34, g); c.restore();
+    for (const [x, y, r] of [[-.55, -.42, .022], [.6, .35, .02], [.2, -.66, .024], [-.3, .62, .02], [.62, -.3, .016], [-.68, .2, .016]]) kreis(c, x, y, r, "#fff");
+  }],
+  ["Sonne", "#252c39", c => {
+    for (let i = 0; i < 16; i++) { c.save(); c.rotate(i * .3927); form(c, i % 2 ? "#ff8a1f" : "#ffc53a", c => { c.moveTo(.45, -.12); c.lineTo(i % 2 ? .74 : .86, 0); c.lineTo(.45, .12); }); c.restore(); }
+    ball(c, 0, 0, .54, "#fffde0", "#ffd23a", "#f0850f"); augen(c, .18, -.08, .07); oval(c, -.32, .1, .08, .05, 0, "rgb(255 90 30 / .5)"); oval(c, .32, .1, .08, .05, 0, "rgb(255 90 30 / .5)"); strich(c, "#8a3a08", .045, c => { c.moveTo(-.2, .13); c.quadraticCurveTo(0, .35, .2, .13); });
+  }],
+];
+const PC = [["Schraube", "#a9b4ba"], ["RAM", "#4fb477"], ["SSD", "#ef8f35"], ["CPU", "#f2cf4a"], ["Grafikkarte", "#d94f43"], ["Netzteil", "#76828f"], ["Mainboard", "#2b9a86"], ["Notebook", "#4d8bdc"], ["Monitor", "#9a6bcb"], ["Drucker", "#58b4c9"], ["Server", "#c8709f"], ["Gaming-PC", "#252c39"]].map((t, i) => [...t, BILDER[i]]);
+const reihe = (id, titel, l) => ({ id, titel, teile: l.map(([name, farbe, bild], i) => ({ id: id + i, name, farbe, bild, bunt: i === l.length - 1 })) });
+const SAETZE = [reihe("obst", "Obst", OBST), reihe("tiere", "Tiere", TIERE), reihe("all", "Weltall", ALL), reihe("pc", "PC-Teile", PC)];
+const WECHSEL = 3; // die ersten drei Reihen wechseln sich ab, PC-Teile nur auf Wunsch
+let satzWahl = speicher.lies("symbole", "auto"), satz = null;
+if (satzWahl !== "auto" && !SAETZE.some(s => s.id === satzWahl)) satzWahl = "auto";
+/* ---------- Kulissen: je Symbolreihe ein Hintergrund, hinter dem Automaten und abgedunkelt im Bildschirm ---------- */
+const zufall = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }; // immer gleich, damit nichts springt
+function flaeche(c, w, y, h, farben) { c.fillStyle = verlauf(c, 0, y, 0, y + h, farben); c.fillRect(0, y, w, h); }
+function schimmer(c, x, y, r, farbe) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, farbe); g.addColorStop(1, farbe.replace(/\/ [\d.]+\)/, "/ 0)")); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function wolke(c, x, y, g) { for (const [dx, dy, r] of [[-1, .1, .55], [-.35, -.25, .7], [.4, -.1, .62], [1, .15, .48], [0, .2, .7]]) kreis(c, x + dx * g, y + dy * g, r * g, "rgb(255 255 255 / .85)"); }
+function huegel(c, w, h, y, hoch, wellen, versatz, farben) {
+  c.fillStyle = verlauf(c, 0, y - hoch, 0, h, farben); c.beginPath(); c.moveTo(0, h);
+  for (let i = 0; i <= 40; i++) c.lineTo(i / 40 * w, y - Math.sin(i / 40 * Math.PI * wellen + versatz) * hoch); c.lineTo(w, h); c.fill();
+}
+function palme(c, x, y, g, neig) {
+  const ox = x + neig * g * .35, oy = y - g;
+  c.lineCap = "round"; for (let i = 0; i < 14; i++) { const t = i / 14, u = (i + 1.2) / 14, px = v => x + neig * g * .35 * v * v, py = v => y - g * v; c.strokeStyle = i % 2 ? "#8a5a2c" : "#a8713a"; c.lineWidth = g * (.085 - t * .04); c.beginPath(); c.moveTo(px(t), py(t)); c.lineTo(px(u), py(u)); c.stroke(); }
+  c.save(); c.translate(ox, oy); c.scale(g, g);
+  for (const w of [-2.9, -.25, -2.35, -.8, 2.75, .4, -1.57]) { c.save(); c.rotate(w); form(c, verlauf(c, 0, -.1, 0, .1, ["#7ed957", "#2f9a3f", "#14602c"]), c => { c.moveTo(0, 0); c.quadraticCurveTo(.28, -.16, .56, Math.cos(w) > 0 ? .14 : -.14); c.quadraticCurveTo(.26, .03, 0, 0); }); c.restore(); }
+  for (const [dx, dy] of [[-.05, .03], [.05, .04], [0, .075]]) ball(c, dx, dy, .045, "#b98a5e", "#7a4a26", "#3a1f0c"); c.restore();
+}
+function baum(c, x, y, g) { c.fillStyle = verlauf(c, x - g * .08, 0, x + g * .08, 0, ["#a87442", "#6b4522"]); c.fillRect(x - g * .07, y - g * .5, g * .14, g * .5); for (const [dx, dy, r] of [[-.24, -.55, .25], [.24, -.55, .25], [0, -.8, .3], [0, -.52, .28]]) ball(c, x + dx * g, y + dy * g, r * g, "#a6e36a", "#4fae44", "#24702c"); }
+function blume(c, x, y, g, farbe) { c.strokeStyle = "#2f8a36"; c.lineWidth = g * .16; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - g * 1.5); c.stroke(); for (let i = 0; i < 5; i++) kreis(c, x + Math.cos(i * 1.257) * g * .42, y - g * 1.7 + Math.sin(i * 1.257) * g * .42, g * .34, farbe); kreis(c, x, y - g * 1.7, g * .3, "#ffd84a"); }
+/* Jede Kulisse: malen(c, Breite, Höhe, l, r) mit l und r als Mitte der sichtbaren Streifen links und rechts vom Automaten;
+   figuren: [Nummer des Symbols, Seite, Höhe 0 bis 1, Größe, Drehung, steht am Boden] · dunkel: Abdunklung im Bildschirm */
+const KULISSEN = {
+  obst: {
+    dunkel: .6, figuren: [[9, -1, .87, 1.15, 0, 1], [11, 1, .88, 1.1, 0, 1], [8, -1, .72, .7, .2, 1], [4, 1, .73, .75, 0, 1]],
+    malen(c, w, h, l, r) {
+      flaeche(c, w, 0, h * .56, ["#1f9fd0", "#7fd8e6", "#ffe9b0"]); schimmer(c, r, h * .17, h * .3, "rgb(255 240 170 / .9)"); kreis(c, r, h * .17, h * .055, "#fff6c4"); wolke(c, l, h * .13, h * .035); wolke(c, w * .7, h * .3, h * .03);
+      flaeche(c, w, h * .55, h * .13, ["#1787b8", "#2cc0cf"]); for (let i = 0; i < 70; i++) { c.fillStyle = "rgb(255 255 255 / .45)"; c.fillRect(zufall(i) * w, h * (.56 + zufall(i + 90) * .11), 10 + zufall(i + 40) * 26, 1.6); }
+      huegel(c, w, h, h * .685, h * .012, 5, 1, ["#fff0bd", "#f3cf80", "#d59f4e"]); for (let i = 0; i < 160; i++) kreis(c, zufall(i + 300) * w, h * (.72 + zufall(i + 500) * .28), 1.3, "rgb(150 95 30 / .35)");
+      palme(c, l - h * .03, h * .75, h * .42, .5); palme(c, r + h * .03, h * .76, h * .47, -.55);
+    },
+  },
+  tiere: {
+    dunkel: .62, figuren: [[7, -1, .72, .85, 0, 1], [11, -1, .9, 1.15, 0, 1], [4, 1, .73, .85, 0, 1], [9, 1, .9, 1.15, 0, 1]],
+    malen(c, w, h, l, r) {
+      flaeche(c, w, 0, h * .7, ["#4fb0ee", "#a6dcfa", "#e8f8e8"]); schimmer(c, l, h * .13, h * .25, "rgb(255 245 170 / .95)"); kreis(c, l, h * .13, h * .05, "#ffe97a"); wolke(c, r, h * .14, h * .038); wolke(c, w * .3, h * .27, h * .028);
+      huegel(c, w, h, h * .55, h * .06, 3, .4, ["#a9dc86", "#79bf62"]); huegel(c, w, h, h * .63, h * .045, 4, 2, ["#8fd467", "#4f9f45"]); baum(c, l - h * .03, h * .63, h * .24); baum(c, r + h * .035, h * .64, h * .27);
+      huegel(c, w, h, h * .7, h * .02, 5, .5, ["#8ee060", "#4fae40", "#2c7a2e"]); const f = ["#ff7fa8", "#ffffff", "#ffb03a", "#b58cff", "#ff6a5a"]; for (let i = 0; i < 90; i++) { const t = zufall(i + 60); blume(c, zufall(i) * w, h * (.75 + t * .25), 3 + t * 4, f[i % 5]); }
+    },
+  },
+  all: {
+    dunkel: .35, figuren: [[4, -1, .3, 1, .15, 0], [7, -1, .82, 1, 0, 1], [5, 1, .42, .95, .1, 0], [6, 1, .83, 1, 0, 1]],
+    malen(c, w, h, l, r) {
+      flaeche(c, w, 0, h, ["#070616", "#15103c", "#2c1650"]); schimmer(c, l + w * .06, h * .5, h * .5, "rgb(200 60 170 / .38)"); schimmer(c, r - w * .05, h * .28, h * .5, "rgb(50 110 230 / .42)"); schimmer(c, w * .5, h * .8, h * .5, "rgb(255 120 80 / .2)");
+      for (let i = 0; i < 420; i++) kreis(c, zufall(i) * w, zufall(i + 700) * h, .5 + zufall(i + 1300) ** 4 * 2.2, ["#ffffff", "#cfe0ff", "#ffe9c4"][i % 3]);
+      for (const [x, y, g] of [[l + h * .06, h * .09, 9], [r - h * .06, h * .6, 8], [l - h * .04, h * .55, 7]]) form(c, "#fff", c => { for (let i = 0; i < 8; i++) { const k = i * .7854, q = i % 2 ? g * .16 : g; c.lineTo(x + Math.cos(k) * q, y + Math.sin(k) * q); } });
+      ball(c, r, h * .15, h * .085, "#ffe0b0", "#e08a4a", "#5a2430"); c.save(); c.translate(r, h * .15); c.rotate(-.35); for (const q of [.15, .135]) { c.strokeStyle = q > .14 ? "#f4d9a4" : "#b98a58"; c.lineWidth = h * .01; c.beginPath(); c.ellipse(0, 0, h * q, h * q * .28, 0, -.35, Math.PI + .35); c.stroke(); } c.restore();
+      huegel(c, w, h, h * .83, h * .022, 5, .3, ["#b9b4c8", "#77718c", "#3c3750"]); for (let i = 0; i < 26; i++) { const x = zufall(i + 30) * w, y = h * (.87 + zufall(i + 80) * .12), g = h * (.008 + zufall(i + 120) * .016); oval(c, x, y, g * 1.8, g * .7, 0, "#4c4663"); oval(c, x, y + g * .16, g * 1.55, g * .5, 0, "#6d6783"); }
+    },
+  },
+  pc: {
+    dunkel: .45, figuren: [[3, -1, .3, 1, 0, 0], [4, -1, .72, 1.05, 0, 0], [6, 1, .3, 1.05, 0, 0], [5, 1, .72, 1, 0, 0]],
+    malen(c, w, h) {
+      flaeche(c, w, 0, h, ["#0c3f38", "#0a2f2c", "#061d1d"]); c.lineCap = c.lineJoin = "round";
+      for (let i = 0; i < 90; i++) { let x = Math.round(zufall(i) * w / 16) * 16, y = Math.round(zufall(i + 200) * h / 16) * 16; const f = ["#1f8a6c", "#2fae86", "#c79a3c"][i % 3], ri = zufall(i + 400) > .5 ? 1 : -1; c.strokeStyle = f; c.lineWidth = 2.4; c.globalAlpha = .75; c.beginPath(); c.moveTo(x, y); kreis(c, x, y, 5, f); c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 4; k++) { const n = (2 + Math.floor(zufall(i * 7 + k) * 5)) * 16; if (k % 2) { x += n * ri * .4; y += n * .4; } else if (i % 2) y += n; else x += n * ri; c.lineTo(x, y); } c.stroke(); kreis(c, x, y, 5, f); kreis(c, x, y, 2, "#061d1d"); }
+      c.globalAlpha = 1; for (let i = 0; i < 16; i++) { const x = zufall(i + 610) * w, y = zufall(i + 640) * h; schimmer(c, x, y, 26, i % 2 ? "rgb(90 255 170 / .6)" : "rgb(80 200 255 / .6)"); kreis(c, x, y, 3, "#eafff4"); }
+    },
+  },
+};
+function maleKulisse(cv, innen) {
+  const w = cv.clientWidth, h = cv.clientHeight, m = Math.min(devicePixelRatio, 2), k = KULISSEN[satz.id]; if (!w || !h) return;
+  cv.width = Math.round(w * m); cv.height = Math.round(h * m); const c = cv.getContext("2d"); c.setTransform(m, 0, 0, m, 0, 0);
+  const rand = innen ? w * .22 : (w - $("spiel").offsetWidth) / 2, l = Math.max(rand / 2, 20), r = w - l; k.malen(c, w, h, l, r);
+  if (innen) { c.fillStyle = "rgb(6 8 26 / " + k.dunkel + ")"; c.fillRect(0, 0, w, h); return; }
+  if (rand < 50) return; // kaum Platz neben dem Automaten
+  for (const [i, seite, y, gr, dreh, steht] of k.figuren) {
+    const g = Math.min(rand * .4, h * .1) * gr, x = seite < 0 ? l : r; if (steht) oval(c, x, y * h + g * .74, g * .75, g * .13, 0, "rgb(0 0 0 / .28)");
+    c.save(); c.translate(x, y * h); c.rotate(dreh); c.scale(g, g); satz.teile[i].bild(c); c.restore();
+  }
+}
+function zeigeKulisse() { maleKulisse($("kulisse"), false); maleKulisse($("innen"), true); }
+
+function setzeSatz(naechster) { // naechster: neue Runde, bei "auto" kommt die nächste Reihe
+  let s = SAETZE.find(s => s.id === satzWahl);
+  if (!s) { const i = SAETZE.findIndex(s => s.id === (satz ? satz.id : speicher.lies("satz", "all"))); s = !naechster && satz ? satz : SAETZE[(i + 1) % WECHSEL]; }
+  if (satzWahl === "auto") speicher.schreib("satz", s.id);
+  if (s === satz) return;
+  satz = s; TEILE.forEach((t, i) => Object.assign(t, s.teile[i]));
+  $("satzname").textContent = s.titel; zeigeKette(); zeigeKulisse();
+}
+
+/* Jedes Teil wird einmal je Größe vorgezeichnet: Metallscheibe und Glanz bleiben stehen (Licht kommt immer von oben links), nur das Bild dreht sich mit. */
+const vorrat = new Map();
+function misch(hex, f) { const z = f > 0 ? 255 : 0, a = Math.abs(f); return "rgb(" + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - a) + z * a)).join(" ") + ")"; }
+function leinwand(pr, male) { const cv = document.createElement("canvas"); cv.width = cv.height = 2 * pr + 4; const c = cv.getContext("2d"); c.translate(pr + 2, pr + 2); c.scale(pr, pr); male(c); return cv; }
+function maleScheibe(c, farbe, bunt) {
+  const ring = c.createConicGradient(-2.36, 0, 0);
+  (bunt ? ["#ff5f6d", "#ffd75e", "#6fe08d", "#5ce1ff", "#a77bff", "#ff5f6d"] : [.75, .1, -.35, .15, .55, 0, -.4, .1, .75].map(f => misch(farbe, f))).forEach((f, i, l) => ring.addColorStop(i / (l.length - 1), f));
+  kreis(c, 0, 0, 1, misch(farbe, -.55)); kreis(c, 0, 0, .975, ring); kreis(c, 0, 0, .885, verlauf(c, -.6, -.65, .6, .65, [misch(farbe, -.5), misch(farbe, .55)]));
+  kreis(c, 0, 0, .86, verlauf(c, -.55, -.65, .55, .65, [misch(farbe, .5), misch(farbe, .15), misch(farbe, -.1), misch(farbe, .15), misch(farbe, -.18)]));
+  c.lineWidth = .012; for (let r = .1, i = 0; r < .85; r += .03, i++) { c.strokeStyle = i % 2 ? "rgb(255 255 255 / .13)" : "rgb(0 0 0 / .07)"; c.beginPath(); c.arc(0, 0, r, 0, 6.2832); c.stroke(); }
+}
+function maleGlanz(c) {
+  c.save(); c.beginPath(); c.arc(0, 0, .97, 0, 6.2832); c.clip();
+  c.fillStyle = verlauf(c, -.3, -1, .1, 0, ["rgb(255 255 255 / .5)", "rgb(255 255 255 / .04)"]); c.beginPath(); c.ellipse(-.08, -.62, .74, .4, -.12, 0, 6.2832); c.fill();
+  const g = c.createRadialGradient(-.2, -.25, .6, 0, 0, 1); g.addColorStop(0, "transparent"); g.addColorStop(1, "rgb(0 0 0 / .26)"); kreis(c, 0, 0, 1, g); c.restore();
+}
+function vorlage(teil, pr) {
+  const k = teil.id + "/" + pr; let v = vorrat.get(k);
+  if (!v) {
+    if (vorrat.size > 160) vorrat.clear();
+    v = {
+      grund: leinwand(pr, c => maleScheibe(c, teil.farbe, teil.bunt)),
+      bild: leinwand(pr, c => { // Schatten unter dem ganzen Bild
+        const b = leinwand(pr, teil.bild); c.setTransform(1, 0, 0, 1, 0, 0); c.shadowColor = "rgb(0 0 0 / .55)"; c.shadowBlur = pr * .09; c.drawImage(b, 0, 0);
+      }),
+      glanz: leinwand(pr, maleGlanz),
+    };
+    vorrat.set(k, v);
+  }
+  return v;
+}
+function zeichneTeil(c, stufe, x, y, r, winkel, teil = TEILE[stufe]) {
+  const pr = Math.max(8, Math.ceil(c.getTransform().a * (c === ctx ? TEILE[stufe].r : r))), v = vorlage(teil, pr), h = -pr - 2;
+  c.save(); c.translate(x, y); c.scale(r / pr, r / pr);
+  c.drawImage(v.grund, h, h); c.rotate(winkel); c.drawImage(v.bild, h, h); c.rotate(-winkel); c.drawImage(v.glanz, h, h);
+  c.restore();
+}
+
+/* ---------- Bild ---------- */
+function passeAn(cv, einheitB) { // Auflösung an Anzeige anpassen, liefert Maßstab
+  const b = Math.max(1, Math.round(cv.clientWidth * devicePixelRatio)), h = Math.max(1, Math.round(cv.clientHeight * devicePixelRatio));
+  if (cv.width !== b || cv.height !== h) { cv.width = b; cv.height = h; }
+  return b / einheitB;
+}
+function male() {
+  const m = passeAn(brett, B);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, brett.width, brett.height);
+  ctx.setTransform(m, 0, 0, m, beben ? (Math.random() - .5) * beben * m : 0, beben ? (Math.random() - .5) * beben * m : 0);
+
+  // Kiste
+  box(ctx, 0, LINIE - 22, B, H - LINIE + 22, [4, 4, 14, 14], verlauf(ctx, 0, 0, B, 0, ["#ffc14a", "#c4741a", "#ffc14a"]));
+  box(ctx, LINKS, LINIE - 22, RECHTS - LINKS, BODEN - LINIE + 22, [0, 0, 6, 6], verlauf(ctx, 0, LINIE, 0, BODEN, ["#18214a", "#0e1430"]));
+  let gefahr = 0;
+  for (const k of koerper) gefahr = Math.max(gefahr, k.oben);
+  const blinkt = gefahr > .25;
+  ctx.strokeStyle = blinkt ? "#ff4a34" : "#7f8bc4"; ctx.lineWidth = blinkt ? 4 : 2; ctx.setLineDash([10, 8]);
+  ctx.beginPath(); ctx.moveTo(LINKS, LINIE); ctx.lineTo(RECHTS, LINIE); ctx.stroke(); ctx.setLineDash([]);
+
+  // Gehaltenes Teil mit Ziellinie
+  if (!vorbei) {
+    const r = TEILE[aktuell].r, x = begrenze(zielX, r), da = 1 - wartet / PAUSE;
+    if (da >= 1) { ctx.strokeStyle = "rgb(255 255 255 / .28)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, LINIE); ctx.lineTo(x, BODEN); ctx.stroke(); }
+    if (da > .3) zeichneTeil(ctx, aktuell, x, HALTE_Y, r * Math.min(1, (da - .3) / .5), 0);
+  }
+  for (const k of koerper) {
+    zeichneTeil(ctx, k.stufe, k.x, k.y, k.r, k.a);
+    if (k.oben > .25) { ctx.strokeStyle = "#ff4a34"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(k.x, k.y, k.r, -1.5708, -1.5708 + 6.2832 * Math.min(1, k.oben / UEBERLAUF)); ctx.stroke(); }
+  }
+  for (const f of funken) { ctx.globalAlpha = 1 - f.t / .6; kreis(ctx, f.x, f.y, f.gr, f.farbe); }
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  for (const t of texte) {
+    const p = t.t / t.dauer;
+    ctx.globalAlpha = Math.min(1, (1 - p) * 2.5);
+    ctx.font = "700 " + t.gr + "px Bahnschrift, 'Segoe UI', sans-serif";
+    const halb = ctx.measureText(t.text).width / 2 + 6, x = Math.max(halb, Math.min(B - halb, t.x)), y = Math.max(30, t.y - p * 38);
+    ctx.lineWidth = 6; ctx.strokeStyle = "#17303a"; ctx.strokeText(t.text, x, y);
+    ctx.fillStyle = "#ffc93c"; ctx.fillText(t.text, x, y);
+  }
+  ctx.globalAlpha = 1;
+}
+function kleinesBild(cv, stufe, r, teil) {
+  const m = passeAn(cv, 2), c = cv.getContext("2d");
+  c.setTransform(m, 0, 0, m, 0, 0); c.clearRect(0, 0, 2, 2);
+  if (stufe >= 0) return zeichneTeil(c, stufe, 1, 1, r, 0, teil);
+  kreis(c, 1, 1, r, "#2a3154"); c.fillStyle = W; c.font = "700 1px Bahnschrift, 'Segoe UI', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", 1, 1.06);
+}
+function zeigeStand() {
+  $("punkte").textContent = punkte.toLocaleString("de-DE");
+  $("rekord").textContent = Math.max(altRekord, punkte).toLocaleString("de-DE");
+}
+function zeigeNaechstes() { kleinesBild($("naechstes"), danach, .5 + TEILE[danach].r / 105); }
+function passeBrett() { // Spielfeld im Verhältnis 2:3 in den Bildschirm einpassen
+  const schmal = matchMedia("(max-width: 860px), (max-aspect-ratio: 1/1)").matches, f = $("feld");
+  if (schmal) f.style.width = ""; // alte Breite vor dem Messen lösen
+  const b = Math.floor(Math.min(schmal ? f.clientWidth : innerWidth - 450, f.clientHeight * B / H));
+  f.style.width = schmal ? "" : b + "px"; brett.style.width = b + "px"; brett.style.height = Math.round(b * H / B) + "px";
+}
+function zeigeKette() {
+  if (!$("kette").children.length) $("kette").append(...TEILE.map(() => {
+    const li = document.createElement("li"), cv = document.createElement("canvas"); cv.width = cv.height = 42; li.append(cv, document.createElement("span")); return li;
+  }));
+  [...$("kette").children].forEach((li, i) => {
+    const kennt = i < entdeckt;
+    li.className = kennt ? "" : "fremd"; li.lastChild.textContent = kennt ? TEILE[i].name : "Unbekannt";
+    kleinesBild(li.firstChild, kennt ? i : -1, .96);
+  });
+}
+
+/* ---------- Bedienung ---------- */
+function ziele(e) { const r = brett.getBoundingClientRect(); zielX = (e.clientX - r.left) / r.width * B; }
+let zeiger = null;
+brett.addEventListener("pointermove", e => { if (zeiger === null || zeiger === e.pointerId) ziele(e); });
+brett.addEventListener("pointerdown", e => {
+  if (e.button !== 0 || zeiger !== null) return;
+  ziele(e); druecke(true);
+  if (e.pointerType === "mouse") return lassFallen(); // Finger: erst zielen, beim Loslassen fällt es
+  zeiger = e.pointerId; brett.setPointerCapture(zeiger);
+});
+brett.addEventListener("pointerup", e => { if (e.pointerId === zeiger) { zeiger = null; ziele(e); lassFallen(); } });
+brett.addEventListener("pointercancel", e => { if (e.pointerId === zeiger) zeiger = null; });
+brett.addEventListener("contextmenu", e => e.preventDefault());
+
+addEventListener("keydown", e => {
+  if ($("fkwahl").open || $("symwahl").open || $("rekwahl").open || e.target.tagName === "INPUT") return;
+  if (e.key.toLowerCase() === "f" && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) return oeffneFadenkreuz();
+  if (e.key.toLowerCase() === "m" && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) return schalteTon();
+  if (e.key.toLowerCase() === "s" && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) return oeffneSymbolwahl();
+  if (e.key.toLowerCase() === "r" && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) return oeffneRekorde();
+  if (e.key.toLowerCase() === "h" && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) return schalteMusik();
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { tasten.add(e.key); e.preventDefault(); }
+  else if ((e.key === " " || e.key === "ArrowDown") && e.target.tagName !== "BUTTON") { e.preventDefault(); druecke(true); if (!e.repeat) lassFallen(); }
+});
+for (const art of ["pointerdown", "pointerup", "keydown"]) addEventListener(art, weckeTon, true);
+addEventListener("keyup", e => { tasten.delete(e.key); druecke(false); });
+addEventListener("blur", () => tasten.clear());
+
+function oeffneFadenkreuz() { tasten.clear(); $("fkwahl").showModal(); }
+$("fk").addEventListener("click", oeffneFadenkreuz);
+$("fkwahl").addEventListener("close", () => $("fk").blur());
+$("fkwahl").addEventListener("change", e => {
+  if (e.target.name === "fkgroesse") fk.groesse = +e.target.value; else fk.farbe = e.target.value;
+  speicher.schreib("fadenkreuz", fk); zeigeFadenkreuz();
+});
+$("musik").addEventListener("click", () => { schalteMusik(); $("musik").blur(); });
+$("ton").addEventListener("click", () => { schalteTon(); $("ton").blur(); });
+
+/* ---------- Bedienpult: Stick folgt dem Zielen, roter Knopf geht beim Klicken hinein ---------- */
+let neigung = 0, griff = null;
+function bewegeStick() {
+  const r = TEILE[aktuell].r, ziel = (begrenze(zielX, r) - B / 2) / (B / 2 - LINKS - r) * 27;
+  if (Math.abs(ziel - neigung) < .05) return;
+  neigung += (ziel - neigung) * .3; $("hebel").setAttribute("transform", "rotate(" + neigung.toFixed(2) + " 70 102)");
+}
+function druecke(an) { $("knopf").classList.toggle("gedrueckt", an); }
+$("knopf").addEventListener("pointerdown", e => { if (e.button !== 0) return; druecke(true); if (!$("ende").hidden) neuesSpiel(); else lassFallen(); });
+$("knopf").addEventListener("click", e => { if (e.detail === 0) lassFallen(); $("knopf").blur(); }); // Eingabetaste auf dem Knopf
+for (const art of ["pointerup", "pointercancel", "blur"]) addEventListener(art, () => druecke(false));
+$("stick").addEventListener("pointerdown", e => { if (e.button !== 0) return; griff = { id: e.pointerId, x: e.clientX, ziel: begrenze(zielX, TEILE[aktuell].r) }; $("stick").setPointerCapture(e.pointerId); });
+$("stick").addEventListener("pointermove", e => { if (griff && griff.id === e.pointerId) zielX = begrenze(griff.ziel + (e.clientX - griff.x) * 4, TEILE[aktuell].r); });
+for (const art of ["pointerup", "pointercancel"]) $("stick").addEventListener(art, () => { griff = null; });
+
+/* ---------- Auswahl der Symbole ---------- */
+function zeigeSymbolwahl() {
+  if (!$("symliste").children.length) for (const s of [{ id: "auto", titel: "Automatisch: jede Runde andere" }, ...SAETZE]) {
+    const l = document.createElement("label"), e = document.createElement("input"), t = document.createElement("span");
+    e.type = "radio"; e.name = "symbole"; e.value = s.id; t.textContent = s.titel; l.append(e, t);
+    if (s.teile) for (const i of [3, 5, 8]) { const cv = document.createElement("canvas"); cv.width = cv.height = 44; cv.stufe = i; l.append(cv); }
+    $("symliste").append(l);
+  }
+  document.querySelectorAll("[name=symbole]").forEach(e => {
+    e.checked = e.value === satzWahl; e.parentNode.classList.toggle("an", e.checked);
+    const s = SAETZE.find(s => s.id === e.value); if (s) e.parentNode.querySelectorAll("canvas").forEach(cv => kleinesBild(cv, cv.stufe, .96, s.teile[cv.stufe]));
+  });
+}
+function oeffneSymbolwahl() { tasten.clear(); $("symwahl").showModal(); zeigeSymbolwahl(); }
+$("symbole").addEventListener("click", oeffneSymbolwahl);
+$("symwahl").addEventListener("close", () => $("symbole").blur());
+$("symwahl").addEventListener("change", e => { satzWahl = e.target.value; speicher.schreib("symbole", satzWahl); setzeSatz(false); zeigeSymbolwahl(); zeigeNaechstes(); });
+document.querySelectorAll(".fertig").forEach(k => k.addEventListener("click", () => k.parentNode.close()));
+
+/* ---------- Bestenliste ansehen und löschen (Klick auf den Rekord oder Taste R) ---------- */
+let rekTimer = 0;
+function rekZurueck() { clearTimeout(rekTimer); $("rekweg").classList.remove("sicher"); $("rekweg").textContent = "Bestenliste löschen"; $("rekweg").disabled = !bestenliste().length; }
+function oeffneRekorde() { tasten.clear(); zeigeListe(); rekZurueck(); $("rekwahl").showModal(); $("rekwahl").querySelector(".fertig").focus(); }
+$("rekfeld").addEventListener("click", oeffneRekorde);
+$("rekwahl").addEventListener("close", () => { rekZurueck(); $("rekfeld").blur(); });
+$("rekweg").addEventListener("click", () => {
+  if (!$("rekweg").classList.contains("sicher")) { $("rekweg").classList.add("sicher"); $("rekweg").textContent = "Wirklich alles löschen?"; rekTimer = setTimeout(rekZurueck, 4000); return; }
+  speicher.schreib("bestenliste", []); altRekord = 0; zeigeListe(); zeigeStand(); rekZurueck(); $("namensfeld").hidden = true;
+});
+
+function neuZurueck() { clearTimeout(neuTimer); $("neu").classList.remove("sicher"); $("neu").textContent = "Neues Spiel"; }
+$("neu").addEventListener("click", () => {
+  if (vorbei || punkte === 0 || $("neu").classList.contains("sicher")) { neuesSpiel(); $("neu").blur(); return; }
+  $("neu").classList.add("sicher"); $("neu").textContent = "Wirklich neu?";
+  neuTimer = setTimeout(neuZurueck, 3000);
+});
+$("name").addEventListener("input", () => { spielername = $("name").value.trim(); speicher.schreib("name", spielername); merkeStand(); zeigeListe(); });
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("nochmal").focus(); } });
+$("nochmal").addEventListener("click", () => { neuesSpiel(); $("nochmal").blur(); });
+addEventListener("resize", () => { passeBrett(); zeigeKette(); zeigeNaechstes(); zeigeKulisse(); });
+
+/* ---------- Start ---------- */
+let vorher = 0, rest = 0;
+function bild(jetzt) {
+  rest += Math.min(.1, (jetzt - vorher) / 1000); vorher = jetzt; // nach Tab-Wechsel keine Zeit nachholen
+  if ($("fkwahl").open || $("symwahl").open || $("rekwahl").open) rest = 0; // Auswahl offen: Spiel wartet
+  while (rest >= 1 / 60) { schritt(1 / 60); rest -= 1 / 60; }
+  male(); bewegeStick(); requestAnimationFrame(bild);
+}
+neuesSpiel(); passeBrett(); zeigeKulisse(); zeigeKette(); zeigeTon(); zeigeMusik(); zeigeFadenkreuz();
+requestAnimationFrame(t => { vorher = t; bild(t); window.spielLaeuft = true; });
+</script>
+<script>
+// Nur iPhone-Fassung: Safari gibt Ton erst beim Loslassen des Fingers frei; danach ohne Internet spielbar
+["touchend", "click"].forEach(a => document.addEventListener(a, () => weckeTon(), { passive: true }));
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
