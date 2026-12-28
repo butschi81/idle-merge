@@ -21,44 +21,44 @@ body {
 #spiel {
   position: relative; height: 100vh; height: 100dvh; width: -moz-fit-content; width: fit-content; margin: 0 auto; padding: 0 30px; display: flex; flex-direction: column;
   background: linear-gradient(90deg, #000 0, transparent 5px, transparent 25px, #000 30px, #000 calc(100% - 30px), transparent calc(100% - 25px), transparent calc(100% - 5px), #000 100%),
-    repeating-linear-gradient(155deg, #f6e3b4 0 26px, var(--gelb) 26px 52px, var(--orange) 52px 78px, var(--rot) 78px 104px, #6d1a2a 104px 150px);
+    repeating-linear-gradient(155deg, #f6e3b4 0 26px, var(--gelb) 26px 52px, var(--orange) 52px 78px, var(--rot) 78px 104px, #c2185b 104px 150px);
   box-shadow: 0 0 60px #000;
 }
 #schild {
   height: var(--schild); min-height: 40px; max-height: 84px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
-  background: linear-gradient(#5a0f12, #a81c18 50%, #5a0f12); border: 3px solid #0d0b10; border-radius: 10px 10px 0 0;
+  background: linear-gradient(#c3122b, #ff3b3b 50%, #c3122b); border: 3px solid #1d1147; border-radius: 10px 10px 0 0;
 }
 #schild::before, #schild::after { content: ""; position: absolute; left: 0; right: 0; height: 9px; background: radial-gradient(circle, #fff6c8 0 2px, var(--lampe) 3px, transparent 4px) 0 0 / 18px 9px; animation: lampen 1.3s steps(1) infinite; }
 #schild::before { top: 1px; } #schild::after { bottom: 1px; animation-delay: -.65s; }
 h1 {
   font: italic 400 min(5vh, 46px)/1 Impact, "Arial Black", Bahnschrift, sans-serif; letter-spacing: .03em; white-space: nowrap; padding: 0 .3em; color: #fff3b8;
-  text-shadow: 0 0 6px #ffcf4a, 0 0 18px #ff9a1f, 0 0 34px #ff6a00; animation: leuchten 1.3s infinite;
+  text-shadow: 0 3px 0 #7a0a1c, 0 0 14px #ffb21f; animation: leuchten 1.3s infinite;
 }
-@keyframes leuchten { 0%, 52% { opacity: 1; } 60%, 92% { opacity: .38; } 100% { opacity: 1; } }
+@keyframes leuchten { 0%, 52% { opacity: 1; } 60%, 92% { opacity: .82; } 100% { opacity: 1; } }
 @keyframes lampen { 0% { opacity: 1; } 50% { opacity: .25; } }
 #kulisse { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* Bildschirm */
 #innen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 13px; }
-#stand, #feld, #kette { position: relative; } #kette, .wert span { text-shadow: 0 1px 3px #000, 0 0 6px #000; }
-#schirm { position: relative; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 158px auto 158px; gap: 18px; padding: 12px 18px; background: #0a0f1f; border: solid #17151c; border-width: 10px 6px; box-shadow: inset 0 0 0 2px #000, inset 0 0 50px #000; border-radius: 22px; }
-#schirm::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; border-radius: 14px; background: repeating-linear-gradient(rgb(0 0 0 / .13) 0 1px, transparent 1px 3px), linear-gradient(115deg, rgb(255 255 255 / .07), transparent 30%); }
+#stand, #feld, #kette { position: relative; }
+#schirm { position: relative; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 158px auto 158px; gap: 18px; padding: 12px 18px; background: #1b1470; border: solid #1d1147; border-width: 10px 6px; border-radius: 22px; }
+#stand, #kette { background: rgb(34 20 110 / .88); border: 3px solid #ffd23f; border-radius: 14px; }
 #feld { position: relative; min-width: 0; min-height: 0; }
 #brett { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; touch-action: none; cursor: crosshair; }
 .seite { min-height: 0; min-width: 0; }
-#stand { display: grid; align-content: center; gap: 2.6vh; }
-.wert span { display: block; font-size: 15px; color: #c9c3e6; }
-.wert b { display: block; font: 700 38px/1.1 Consolas, "Lucida Console", monospace; letter-spacing: -.04em; color: var(--lampe); text-shadow: 0 0 10px rgb(255 140 0 / .7); }
-#rekord { font-size: 26px; } #satzname { font-size: 22px; letter-spacing: 0; color: #7dffb0; text-shadow: 0 0 10px rgb(60 255 140 / .5); }
+#stand { display: grid; align-content: center; gap: 2.6vh; align-self: center; padding: 16px 14px; }
+.wert span { display: block; font-size: 15px; color: #fff; }
+.wert b { display: block; font: 700 38px/1.1 Consolas, "Lucida Console", monospace; letter-spacing: -.04em; color: #ffd83a; }
+#rekord { font-size: 26px; } #satzname { font-size: 22px; letter-spacing: 0; color: #5dffa0; }
 #naechstes { width: 96px; height: 96px; display: block; margin-top: 4px; }
-#kette { list-style: none; padding: 0; display: grid; align-content: center; gap: .45vh; height: 100%; }
+#kette { list-style: none; padding: 0; display: grid; align-content: center; gap: .45vh; align-self: center; padding: 10px; }
 #kette li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 9px; font-size: 15px; }
 #kette canvas { width: min(4.5vh, 42px); height: min(4.5vh, 42px); display: block; }
-#kette li.fremd { opacity: .5; }
+#kette li.fremd { color: #b9b0ee; }
 /* Bedienpult */
 #pult {
   height: var(--pult); min-height: 104px; max-height: 172px; flex: none; display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; justify-items: center; gap: 10px; padding: 0 14px;
-  background: linear-gradient(rgb(255 255 255 / .16), transparent 8%), radial-gradient(circle at 10px 10px, #77727f 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 10px) 10px, #77727f 0 3px, transparent 4px), linear-gradient(#383440, #1a181f);
-  border: 3px solid #0d0b10; border-top: 5px solid var(--gelb);
+  background: linear-gradient(rgb(255 255 255 / .16), transparent 8%), radial-gradient(circle at 10px 10px, #ffd23f 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 10px) 10px, #ffd23f 0 3px, transparent 4px), linear-gradient(#5a3fd6, #2f1c94);
+  border: 3px solid #1d1147; border-top: 5px solid var(--gelb);
 }
 #stick { height: calc(100% - 8px); width: 150px; touch-action: none; cursor: grab; overflow: visible; }
 button { font: inherit; font-size: 16px; font-weight: 700; color: var(--tinte); background: var(--hell); border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer; min-height: 40px; }
@@ -121,10 +121,10 @@ fieldset:disabled { opacity: .45; }
   #spiel { width: 100%; padding: 0 5px; }
   h1 { font-size: min(7.4vw, 40px); }
   #schirm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 6px 8px; border-width: 5px 3px; border-radius: 14px; }
-  #stand { grid-template-columns: auto auto auto auto; justify-content: space-between; align-items: center; gap: 8px; }
+  #stand { grid-template-columns: auto auto auto auto; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 10px; }
   .wert span { font-size: 13px; } .wert b { font-size: 24px; } #rekord { font-size: 18px; } #satzname { font-size: 16px; }
   #naechstes { width: 44px; height: 44px; margin: 0; }
-  #kette { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; height: auto; }
+  #kette { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; padding: 5px; }
   #kette li { display: block; } #kette span { display: none; }
   #kette canvas { width: 100%; height: auto; max-width: 44px; margin: auto; }
   #pult { padding: 0 4px; gap: 4px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } #stick { width: 80px; } #knopf { width: 84px; height: 84px; min-width: 0; }
@@ -764,57 +764,57 @@ function augen(c, x, y, r) { auge(c, -x, y, r); auge(c, x, y, r); }
 function mund(c, y, b, farbe) { strich(c, farbe || "#3b2418", .032, c => { c.moveTo(-b, y); c.quadraticCurveTo(-b * .5, y + b * .8, 0, y); c.quadraticCurveTo(b * .5, y + b * .8, b, y); }); }
 
 const OBST = [
-  ["Kirsche", "#f0dcae", c => {
+  ["Kirsche", "#ffe14a", c => {
     strich(c, "#4f7a2a", .05, c => { c.moveTo(-.3, .12); c.quadraticCurveTo(-.2, -.35, .14, -.62); c.moveTo(.34, .18); c.quadraticCurveTo(.34, -.3, .14, -.62); });
     blatt(c, .13, -.6, .55, .17, .35); ball(c, -.31, .32, .34, "#ff9a93", "#d81f2c", "#7d0713"); ball(c, .36, .38, .32, "#ff9a93", "#d81f2c", "#7d0713"); schein(c, -.43, .19, .09, .055); schein(c, .25, .26, .085, .05);
   }],
-  ["Erdbeere", "#74bfe0", c => {
+  ["Erdbeere", "#7fe0ff", c => {
     form(c, kugel(c, 0, 0, .8, ["#ff9b8c", "#e8263a", "#b30f27", "#7d0719"]), c => { c.moveTo(0, .74); c.bezierCurveTo(-.35, .6, -.74, .02, -.6, -.28); c.bezierCurveTo(-.48, -.52, -.15, -.48, 0, -.38); c.bezierCurveTo(.15, -.48, .48, -.52, .6, -.28); c.bezierCurveTo(.74, .02, .35, .6, 0, .74); });
     for (const [x, y] of [[-.38, -.12], [-.13, -.14], [.13, -.14], [.38, -.12], [-.26, .1], [0, .09], [.26, .1], [-.13, .31], [.13, .31], [0, .52]]) oval(c, x, y, .025, .042, 0, "#ffe08a");
     for (const w of [2.75, 2.1, 1.57, 1.04, .39]) blatt(c, 0, -.42, .42, .1, w); strich(c, "#3f7a2a", .06, c => { c.moveTo(0, -.42); c.lineTo(.06, -.68); }); schein(c, -.4, -.27, .08, .05);
   }],
-  ["Trauben", "#f2cf4a", c => {
+  ["Trauben", "#c6f03a", c => {
     strich(c, "#6b4a22", .055, c => { c.moveTo(0, -.3); c.lineTo(.04, -.72); }); blatt(c, .03, -.55, .52, .2, .15); blatt(c, .02, -.55, .46, .18, 2.9);
     [[-.42, -.22], [-.14, -.27], [.14, -.27], [.42, -.22], [-.28, .03], [0, 0], [.28, .03], [-.14, .28], [.14, .28], [0, .53]].forEach(([x, y]) => { ball(c, x, y, .175, "#d9a8ff", "#7a35b8", "#3a1165"); schein(c, x - .06, y - .07, .04, .025); });
   }],
-  ["Zitrone", "#4f78cf", c => {
+  ["Zitrone", "#3560ff", c => {
     c.save(); c.rotate(-.45); blatt(c, .7, 0, .3, .12, -.9);
     form(c, kugel(c, 0, 0, .72, ["#fffbd0", "#ffe53b", "#f0bd12", "#a87a00"]), c => { c.moveTo(-.76, 0); c.quadraticCurveTo(-.62, -.05, -.55, -.2); c.bezierCurveTo(-.3, -.58, .3, -.58, .55, -.2); c.quadraticCurveTo(.62, -.05, .76, 0); c.quadraticCurveTo(.62, .05, .55, .2); c.bezierCurveTo(.3, .58, -.3, .58, -.55, .2); c.quadraticCurveTo(-.62, .05, -.76, 0); });
     for (const [x, y] of [[-.2, .1], [.05, .25], [.3, .05], [.15, -.12], [-.35, -.05], [-.05, -.02]]) kreis(c, x, y, .016, "rgb(140 100 0 / .4)"); schein(c, -.2, -.25, .17, .06, -.25); c.restore();
   }],
-  ["Orange", "#2f9a7a", c => {
+  ["Orange", "#12b592", c => {
     ball(c, -.12, -.06, .56, "#ffd89a", "#ff8f1f", "#a84a00"); blatt(c, -.1, -.55, .42, .14, -.25); kreis(c, -.12, -.55, .05, "#3f7a2a"); schein(c, -.34, -.3, .13, .075);
     c.save(); c.translate(.3, .32); kreis(c, 0, 0, .39, "#e87400"); kreis(c, 0, 0, .35, "#fff0cf");
     for (let i = 0; i < 8; i++) { c.save(); c.rotate(i * .7854); form(c, verlauf(c, 0, 0, .3, 0, ["#ffc255", "#ff9320"]), c => { c.moveTo(.04, 0); c.lineTo(.28, -.095); c.quadraticCurveTo(.34, 0, .28, .095); }); c.restore(); } c.restore();
   }],
-  ["Apfel", "#f1e6c8", c => {
+  ["Apfel", "#d9f4ff", c => {
     strich(c, "#5b3a1a", .065, c => { c.moveTo(0, -.35); c.quadraticCurveTo(.02, -.6, .12, -.74); }); blatt(c, .05, -.52, .5, .16, -.2);
     form(c, kugel(c, -.05, .05, .8, ["#ff9c86", "#e02b2b", "#b01320", "#6b0712"]), c => { c.moveTo(0, -.33); c.bezierCurveTo(-.25, -.52, -.7, -.42, -.68, .06); c.bezierCurveTo(-.66, .45, -.35, .76, 0, .64); c.bezierCurveTo(.35, .76, .66, .45, .68, .06); c.bezierCurveTo(.7, -.42, .25, -.52, 0, -.33); });
     oval(c, 0, -.33, .15, .05, 0, "rgb(70 0 10 / .55)"); schein(c, -.4, -.12, .16, .08, -1);
   }],
-  ["Birne", "#c4503f", c => {
+  ["Birne", "#ff4a5c", c => {
     strich(c, "#5b3a1a", .06, c => { c.moveTo(0, -.6); c.lineTo(.08, -.8); }); blatt(c, .03, -.66, .42, .13, .1);
     form(c, kugel(c, -.05, .1, .85, ["#f8ffc0", "#c6dc3d", "#93b321", "#4d6a0c"]), c => { c.moveTo(0, -.64); c.bezierCurveTo(-.3, -.64, -.24, -.25, -.4, -.03); c.bezierCurveTo(-.68, .3, -.5, .74, 0, .74); c.bezierCurveTo(.5, .74, .68, .3, .4, -.03); c.bezierCurveTo(.24, -.25, .3, -.64, 0, -.64); });
     for (const [x, y] of [[.1, .3], [.25, .45], [-.05, .5], [.2, .12], [-.15, .25], [.05, -.1]]) kreis(c, x, y, .016, "rgb(90 80 10 / .45)"); schein(c, -.28, .16, .15, .07, -1.1);
   }],
-  ["Pfirsich", "#7a5bb8", c => {
+  ["Pfirsich", "#7a3df0", c => {
     blatt(c, 0, -.5, .55, .17, -.3); blatt(c, 0, -.5, .5, .16, 3.5); ball(c, 0, .08, .62, "#ffe9c0", "#ff9e6e", "#b53a4a"); oval(c, .28, .18, .3, .42, .2, "rgb(230 50 80 / .28)");
     strich(c, "rgb(150 40 50 / .6)", .035, c => { c.moveTo(0, -.5); c.quadraticCurveTo(-.24, .0, -.02, .62); }); kreis(c, 0, -.52, .045, "#5b3a1a"); schein(c, -.34, -.16, .13, .075);
   }],
-  ["Banane", "#c65a94", c => {
+  ["Banane", "#ff3fa4", c => {
     c.save(); c.rotate(-.15); const b = (x, w, f) => { c.save(); c.translate(x, 0); c.rotate(w); form(c, verlauf(c, -.3, -.3, .5, .4, f), c => { c.moveTo(-.02, -.7); c.bezierCurveTo(-.5, -.25, -.45, .45, .28, .66); c.quadraticCurveTo(.42, .7, .44, .56); c.bezierCurveTo(.05, .3, -.02, -.2, .12, -.66); }); strich(c, "rgb(140 90 0 / .45)", .022, c => { c.moveTo(.03, -.6); c.bezierCurveTo(-.25, -.15, -.15, .35, .36, .62); }); kreis(c, .37, .63, .055, "#5b3a12"); c.restore(); };
     b(.2, -.42, ["#ffe873", "#f0b81a", "#b87a08"]); b(-.04, 0, ["#fff8b0", "#ffd936", "#d89a10"]); box(c, -.03, -.8, .2, .18, .05, "#6b4a18"); schein(c, -.29, .0, .035, .13, .1); c.restore();
   }],
-  ["Ananas", "#3d9bd0", c => {
+  ["Ananas", "#00b4f0", c => {
     for (const w of [2.75, 2.35, .4, .8, 2, 1.15, 1.57]) blatt(c, 0, -.2, .62, .12, -w);
     c.save(); c.beginPath(); c.ellipse(0, .26, .43, .51, 0, 0, 6.2832); c.fillStyle = kugel(c, 0, .26, .55, ["#fff0a0", "#f8b81f", "#d08010", "#7a4300"]); c.fill(); c.clip();
     strich(c, "rgb(120 65 0 / .55)", .025, c => { for (let i = -7; i < 8; i++) { c.moveTo(i * .17 - .6, -.4); c.lineTo(i * .17 + .6, .9); c.moveTo(i * .17 + .6, -.4); c.lineTo(i * .17 - .6, .9); } }); c.restore(); schein(c, -.2, .0, .09, .055);
   }],
-  ["Kokosnuss", "#5fbf95", c => {
+  ["Kokosnuss", "#34d058", c => {
     ball(c, -.16, -.16, .55, "#b98a5e", "#7a4a26", "#3a1f0c"); strich(c, "rgb(60 30 10 / .5)", .02, c => { for (let i = 0; i < 9; i++) { const w = 2.6 + i * .33; c.moveTo(-.16 + Math.cos(w) * .3, -.16 + Math.sin(w) * .3); c.lineTo(-.16 + Math.cos(w + .12) * .5, -.16 + Math.sin(w + .12) * .5); } }); for (const [x, y] of [[-.38, -.42], [-.2, -.5], [-.24, -.33]]) kreis(c, x, y, .05, "#2a1406");
     c.save(); c.translate(.2, .24); c.rotate(-.5); oval(c, 0, 0, .56, .44, 0, "#4a2812"); oval(c, 0, 0, .52, .4, 0, "#8a5a30"); oval(c, 0, 0, .47, .355, 0, "#ffffff"); c.fillStyle = verlauf(c, 0, -.25, 0, .25, ["#c9d6d2", "#f4faf6"]); c.beginPath(); c.ellipse(0, .015, .34, .235, 0, 0, 6.2832); c.fill(); oval(c, -.12, .1, .12, .04, -.1, "#fff"); c.restore();
   }],
-  ["Melone", "#252c39", c => {
+  ["Melone", "#ffc21a", c => {
     c.save(); c.translate(0, -.24); c.rotate(-.12);
     const halb = (r, f) => form(c, f, c => c.arc(0, 0, r, 0, Math.PI));
     halb(.86, verlauf(c, -.8, 0, .8, .4, ["#5fc04a", "#1f7a2e", "#0f4f1c"])); halb(.77, "#eaf7c8"); halb(.7, verlauf(c, 0, 0, 0, .7, ["#ff6b6b", "#ee2f48", "#ff7f7a"]));
@@ -826,11 +826,12 @@ function flausch(c, x, y, rx, ry, w, f, rand) { // weiche Fläche mit dunkler Ko
   c.beginPath(); c.ellipse(x, y, rx, ry, w, 0, 6.2832); const r = Math.max(rx, ry), g = c.createRadialGradient(x - rx * .35, y - ry * .4, r * .05, x, y, r); g.addColorStop(0, f[0]); g.addColorStop(.6, f[1]); g.addColorStop(1, f[2]);
   c.fillStyle = g; c.fill(); c.lineWidth = .028; c.strokeStyle = rand; c.stroke();
 }
+let nurKopf = false; // auf den Scheiben nur der Kopf, in der Kulisse die ganze Figur
 function knuddel(c, o) { // o: fell [hell, mittel, dunkel], rand, bauch, fuss, sohle, hinten(), ohren(), maske(), schnauze(), augeY, wange
   const f = o.fell, fuss = o.fuss || f, ay = o.augeY === undefined ? -.24 : o.augeY;
-  if (o.hinten) o.hinten(c);
-  flausch(c, 0, .34, .35, .33, 0, f, o.rand); oval(c, 0, .38, .22, .24, 0, o.bauch);
-  for (const s of [-1, 1]) { flausch(c, s * .36, .31, .12, .17, s * -.7, o.arm || f, o.rand); flausch(c, s * .35, .6, .28, .19, s * .22, fuss, o.rand); oval(c, s * .37, .62, .15, .095, s * .22, o.sohle); for (const d of [-.13, 0, .13]) kreis(c, s * .35 + d, .49 + Math.abs(d) * .25 + s * d * .2, .032, o.sohle); }
+  if (o.hinten && !nurKopf) o.hinten(c);
+  if (!nurKopf) flausch(c, 0, .34, .35, .33, 0, f, o.rand); if (!nurKopf) oval(c, 0, .38, .22, .24, 0, o.bauch);
+  if (!nurKopf) for (const s of [-1, 1]) { flausch(c, s * .36, .31, .12, .17, s * -.7, o.arm || f, o.rand); flausch(c, s * .35, .6, .28, .19, s * .22, fuss, o.rand); oval(c, s * .37, .62, .15, .095, s * .22, o.sohle); for (const d of [-.13, 0, .13]) kreis(c, s * .35 + d, .49 + Math.abs(d) * .25 + s * d * .2, .032, o.sohle); }
   if (o.ohren) o.ohren(c);
   flausch(c, 0, -.16, .53, .46, 0, f, o.rand); if (o.maske) o.maske(c);
   for (const s of [-1, 1]) oval(c, s * .37, .02, .1, .068, 0, o.wange || "rgb(255 95 125 / .5)");
@@ -842,79 +843,79 @@ function nase(c, y, rx, ry, farbe) { oval(c, 0, y, rx, ry, 0, farbe); oval(c, -r
 function ohrpaar(c, x, y, rx, ry, w, f, innen, rand) { for (const s of [-1, 1]) { flausch(c, s * x, y, rx, ry, s * w, f, rand); oval(c, s * x, y + ry * .08, rx * .64, ry * .66, s * w, innen); } }
 function zipfel(c, f, innen, rand) { for (const s of [-1, 1]) { const w = (b, h) => c => { c.moveTo(s * (.5 - b), -.28); c.quadraticCurveTo(s * (.6 - b * .7), -.66 + h, s * (.52 - b * .3), -.82 + h * 1.6); c.quadraticCurveTo(s * (.28 + b * .2), -.76 + h, s * (.1 + b), -.5); }; form(c, f, w(0, 0)); strich(c, rand, .028, w(0, 0)); form(c, innen, w(.08, .08)); } }
 const TIERE = [
-  ["Marienkäfer", "#a5d66c", c => knuddel(c, {
+  ["Marienkäfer", "#a4f03c", c => knuddel(c, {
     fell: ["#ff9c8a", "#ea3a30", "#a81414"], rand: "#5a0c10", bauch: "#ffe3c4", fuss: ["#5a5560", "#2c2832", "#141218"], arm: ["#5a5560", "#2c2832", "#141218"], sohle: "#ff9aa8",
     ohren: c => { strich(c, "#2c2832", .04, c => { for (const s of [-1, 1]) { c.moveTo(s * .16, -.55); c.quadraticCurveTo(s * .18, -.72, s * .34, -.74); } }); for (const s of [-1, 1]) ball(c, s * .36, -.74, .075, "#8a8494", "#2c2832", "#141218"); },
     maske: c => { for (const [x, y, r] of [[-.34, -.4, .075], [.34, -.4, .075], [0, -.53, .065], [-.47, -.14, .05], [.47, -.14, .05]]) kreis(c, x, y, r, "#2c2832"); oval(c, 0, -.08, .37, .31, 0, "#ffe3c4"); },
     schnauze: c => { nase(c, .0, .055, .042, "#d9433a"); lachen(c, .075, .11, "#5a0c10"); },
   })],
-  ["Küken", "#58b7d8", c => knuddel(c, {
+  ["Küken", "#1fa0ff", c => knuddel(c, {
     fell: ["#fffbd2", "#ffe05a", "#eeb021"], rand: "#a86a08", bauch: "#fff6bd", fuss: ["#ffc98a", "#ff9a3a", "#d96a10"], sohle: "#ffd9a8",
     ohren: c => { for (const [w, l] of [[-.5, .2], [0, .27], [.5, .2]]) { c.save(); c.translate(0, -.56); c.rotate(w); flausch(c, 0, -l * .5, .07, l * .62, 0, ["#fffbd2", "#ffe05a", "#eeb021"], "#a86a08"); c.restore(); } },
     schnauze: c => { form(c, "#ff8f2a", c => { c.moveTo(-.15, -.02); c.quadraticCurveTo(0, -.13, .15, -.02); c.quadraticCurveTo(0, .06, -.15, -.02); }); form(c, "#d9620c", c => { c.moveTo(-.11, .01); c.quadraticCurveTo(0, .06, .11, .01); c.quadraticCurveTo(0, .2, -.11, .01); }); oval(c, -.04, -.05, .035, .014, -.2, "rgb(255 255 255 / .7)"); },
   })],
-  ["Maus", "#f0a24a", c => knuddel(c, {
+  ["Maus", "#ff9d1f", c => knuddel(c, {
     fell: ["#f6f3ff", "#c9c2e2", "#9a90bd"], rand: "#4f466e", bauch: "#f8f5ff", sohle: "#ffb9cc",
     hinten: c => strich(c, "#e79ab2", .055, c => { c.moveTo(.25, .5); c.bezierCurveTo(.75, .5, .85, .15, .68, .08); c.bezierCurveTo(.56, .05, .58, .2, .68, .2); }),
     ohren: c => ohrpaar(c, .5, -.5, .29, .3, .35, ["#f6f3ff", "#c9c2e2", "#9a90bd"], "#ffc3d3", "#4f466e"),
     maske: c => oval(c, 0, .08, .24, .16, 0, "#f8f5ff"),
     schnauze: c => { strich(c, "#7a70a0", .016, c => { for (const s of [-1, 1]) for (const d of [-.04, .04]) { c.moveTo(s * .22, .06 + d); c.lineTo(s * .55, .05 + d * 2.6); } }); nase(c, .0, .075, .055, "#ec5f86"); lachen(c, .09, .1, "#4f466e"); box(c, -.045, .135, .09, .07, .015, "#fff"); strich(c, "#4f466e", .012, c => { c.moveTo(0, .14); c.lineTo(0, .2); });
-      form(c, "#3f8fdc", c => { c.moveTo(0, .32); c.quadraticCurveTo(-.24, .18, -.25, .33); c.quadraticCurveTo(-.24, .46, 0, .34); c.quadraticCurveTo(.24, .46, .25, .33); c.quadraticCurveTo(.24, .18, 0, .32); }); kreis(c, 0, .33, .05, "#1f63ab"); },
+      if (nurKopf) return; form(c, "#3f8fdc", c => { c.moveTo(0, .32); c.quadraticCurveTo(-.24, .18, -.25, .33); c.quadraticCurveTo(-.24, .46, 0, .34); c.quadraticCurveTo(.24, .46, .25, .33); c.quadraticCurveTo(.24, .18, 0, .32); }); kreis(c, 0, .33, .05, "#1f63ab"); },
   })],
-  ["Frosch", "#e88fb4", c => knuddel(c, {
+  ["Frosch", "#ff5fb0", c => knuddel(c, {
     fell: ["#dcf8a8", "#86cf52", "#4a9a30"], rand: "#22561a", bauch: "#f0fcc8", sohle: "#d2f09a", augeY: -.5, augeX: .22,
     ohren: c => { for (const s of [-1, 1]) flausch(c, s * .23, -.49, .21, .24, 0, ["#dcf8a8", "#86cf52", "#4a9a30"], "#22561a"); },
     maske: c => { for (const s of [-1, 1]) oval(c, s * .23, -.42, .18, .17, 0, "#86cf52"); },
     schnauze: c => { for (const s of [-1, 1]) oval(c, s * .05, -.13, .018, .026, 0, "#22561a"); strich(c, "#22561a", .034, c => { c.moveTo(-.33, -.02); c.quadraticCurveTo(0, .3, .33, -.02); }); form(c, "#f0708c", c => { c.moveTo(-.09, .13); c.quadraticCurveTo(0, .05, .09, .13); c.quadraticCurveTo(0, .16, -.09, .13); }); },
   })],
-  ["Katze", "#5a6fd0", c => knuddel(c, {
+  ["Katze", "#4a5cff", c => knuddel(c, {
     fell: ["#ffe8bd", "#ffb45c", "#e07f22"], rand: "#7d3c08", bauch: "#fff4de", sohle: "#ffb3bd",
     hinten: c => { strich(c, "#7d3c08", .17, c => { c.moveTo(.25, .5); c.bezierCurveTo(.8, .5, .5, .0, .74, -.02); }); strich(c, "#ffa845", .12, c => { c.moveTo(.25, .5); c.bezierCurveTo(.8, .5, .5, .0, .74, -.02); }); },
     ohren: c => zipfel(c, "#ffa845", "#ffc3c9", "#7d3c08"),
     maske: c => { strich(c, "#d0691a", .05, c => { for (const x of [-.13, 0, .13]) { c.moveTo(x, -.58); c.lineTo(x * .75, -.47); } c.moveTo(-.5, -.12); c.lineTo(-.41, -.11); c.moveTo(.5, -.12); c.lineTo(.41, -.11); }); oval(c, -.09, .07, .13, .1, 0, "#fff4de"); oval(c, .09, .07, .13, .1, 0, "#fff4de"); },
     schnauze: c => { strich(c, "#a55a1a", .016, c => { for (const s of [-1, 1]) for (const d of [-.04, .04]) { c.moveTo(s * .22, .06 + d); c.lineTo(s * .57, .05 + d * 2.6); } }); nase(c, -.01, .06, .043, "#ec5f86"); mund(c, .07, .11, "#7d3c08"); },
   })],
-  ["Schwein", "#6fbf73", c => knuddel(c, {
+  ["Schwein", "#2fd06a", c => knuddel(c, {
     fell: ["#fff0f3", "#ffbccb", "#ee8aa3"], rand: "#96405a", bauch: "#ffe3ea", sohle: "#f58fa9", wange: "rgb(255 70 110 / .5)",
     hinten: c => strich(c, "#ee8aa3", .05, c => { c.moveTo(.3, .4); c.bezierCurveTo(.7, .4, .72, .14, .58, .16); c.bezierCurveTo(.46, .2, .6, .36, .74, .24); }),
     ohren: c => zipfel(c, "#ffb0c2", "#f58fa9", "#96405a"),
     schnauze: c => { flausch(c, 0, .02, .19, .125, 0, ["#ffd9e2", "#ff9db4", "#ec7d98"], "#96405a"); oval(c, -.065, .02, .028, .05, 0, "#96405a"); oval(c, .065, .02, .028, .05, 0, "#96405a"); lachen(c, .18, .1, "#96405a"); },
   })],
-  ["Pinguin", "#f2d04a", c => knuddel(c, {
+  ["Pinguin", "#ffd92e", c => knuddel(c, {
     fell: ["#a9bede", "#4b6290", "#273657"], rand: "#141d33", bauch: "#ffffff", fuss: ["#ffc98a", "#ff9a3a", "#d96a10"], sohle: "#ffd9a8",
     ohren: c => { strich(c, "#273657", .06, c => { c.moveTo(-.02, -.58); c.quadraticCurveTo(-.08, -.72, -.16, -.74); c.moveTo(.02, -.58); c.quadraticCurveTo(.05, -.74, .13, -.78); }); },
     maske: c => { oval(c, -.18, -.18, .23, .27, .15, "#fff"); oval(c, .18, -.18, .23, .27, -.15, "#fff"); oval(c, 0, .05, .3, .19, 0, "#fff"); },
     schnauze: c => { form(c, "#ff9a3a", c => { c.moveTo(-.13, -.02); c.quadraticCurveTo(0, -.12, .13, -.02); c.quadraticCurveTo(0, .16, -.13, -.02); }); strich(c, "#b8560c", .02, c => { c.moveTo(-.12, -.015); c.quadraticCurveTo(0, .04, .12, -.015); });
-      box(c, -.3, .2, .6, .11, .05, "#e23b3b"); box(c, .08, .25, .13, .25, .04, "#e23b3b"); box(c, .08, .42, .13, .03, 0, "#fff"); },
+      if (nurKopf) return; box(c, -.3, .2, .6, .11, .05, "#e23b3b"); box(c, .08, .25, .13, .25, .04, "#e23b3b"); box(c, .08, .42, .13, .03, 0, "#fff"); },
   })],
-  ["Hase", "#8d76cc", c => knuddel(c, {
+  ["Hase", "#9a4dff", c => knuddel(c, {
     fell: ["#fffaf2", "#f0dcc6", "#c9a98a"], rand: "#6e4c34", bauch: "#fffdf8", sohle: "#ffb3c4",
     hinten: c => flausch(c, .42, .44, .15, .15, 0, ["#ffffff", "#fff6ee", "#dcc8b6"], "#6e4c34"),
     ohren: c => { flausch(c, -.24, -.62, .135, .32, -.12, ["#fffaf2", "#f0dcc6", "#c9a98a"], "#6e4c34"); oval(c, -.24, -.6, .07, .22, -.12, "#ffb9c9"); flausch(c, .27, -.6, .135, .32, .3, ["#fffaf2", "#f0dcc6", "#c9a98a"], "#6e4c34"); oval(c, .27, -.58, .07, .22, .3, "#ffb9c9"); },
     maske: c => { oval(c, -.09, .07, .13, .1, 0, "#fffdf8"); oval(c, .09, .07, .13, .1, 0, "#fffdf8"); },
     schnauze: c => { nase(c, -.01, .06, .043, "#ee6a8c"); mund(c, .07, .1, "#6e4c34"); box(c, -.05, .13, .1, .085, .02, "#fff"); strich(c, "#6e4c34", .012, c => { c.moveTo(0, .13); c.lineTo(0, .21); });
-      form(c, "#ff8a2a", c => { c.moveTo(-.13, .3); c.quadraticCurveTo(0, .22, .13, .3); c.quadraticCurveTo(.1, .5, 0, .62); c.quadraticCurveTo(-.1, .5, -.13, .3); }); blatt(c, 0, .29, .16, .05, -1); blatt(c, 0, .29, .16, .05, -2.1); },
+      if (nurKopf) return; form(c, "#ff8a2a", c => { c.moveTo(-.13, .3); c.quadraticCurveTo(0, .22, .13, .3); c.quadraticCurveTo(.1, .5, 0, .62); c.quadraticCurveTo(-.1, .5, -.13, .3); }); blatt(c, 0, .29, .16, .05, -1); blatt(c, 0, .29, .16, .05, -2.1); },
   })],
-  ["Fuchs", "#3f8f8c", c => knuddel(c, {
+  ["Fuchs", "#00c8c4", c => knuddel(c, {
     fell: ["#ffd3a0", "#ff8f3f", "#cf5416"], rand: "#6e2606", bauch: "#fff6ea", fuss: ["#a3664a", "#6b3420", "#3c1a0e"], arm: ["#a3664a", "#6b3420", "#3c1a0e"], sohle: "#ffc0b0",
     hinten: c => { flausch(c, .58, .2, .22, .42, .45, ["#ffd3a0", "#ff8f3f", "#cf5416"], "#6e2606"); oval(c, .72, -.08, .13, .15, .45, "#fff6ea"); },
     ohren: c => zipfel(c, "#f57f30", "#5a2a1a", "#6e2606"),
     maske: c => { for (const s of [-1, 1]) form(c, "#fff6ea", c => { c.moveTo(s * .52, -.1); c.quadraticCurveTo(s * .3, -.16, 0, -.03); c.lineTo(0, .29); c.quadraticCurveTo(s * .42, .25, s * .52, -.1); }); },
     schnauze: c => { nase(c, .02, .075, .055, "#2a1612"); mund(c, .11, .11, "#6e2606"); },
   })],
-  ["Panda", "#d8574a", c => knuddel(c, {
+  ["Panda", "#ff4b4b", c => knuddel(c, {
     fell: ["#ffffff", "#f7f5f2", "#cfcbd0"], rand: "#2c2832", bauch: "#ffffff", fuss: ["#77727f", "#3b3744", "#1d1a22"], arm: ["#77727f", "#3b3744", "#1d1a22"], sohle: "#ffb3c4",
     ohren: c => ohrpaar(c, .42, -.55, .2, .2, 0, ["#77727f", "#3b3744", "#1d1a22"], "#6a6474", "#1d1a22"),
     maske: c => { for (const s of [-1, 1]) oval(c, s * .19, -.2, .19, .24, s * .5, "#3b3744"); },
-    schnauze: c => { nase(c, .02, .07, .05, "#2c2832"); mund(c, .1, .1, "#2c2832"); strich(c, "#4f9a3a", .045, c => { c.moveTo(-.38, .46); c.lineTo(-.2, .18); }); blatt(c, -.21, .2, .2, .07, -.3); blatt(c, -.21, .2, .17, .06, -1.5); },
+    schnauze: c => { nase(c, .02, .07, .05, "#2c2832"); mund(c, .1, .1, "#2c2832"); if (!nurKopf) strich(c, "#4f9a3a", .045, c => { c.moveTo(-.38, .46); c.lineTo(-.2, .18); }); if (!nurKopf) blatt(c, -.21, .2, .2, .07, -.3); if (!nurKopf) blatt(c, -.21, .2, .17, .06, -1.5); },
   })],
-  ["Elefant", "#c3cf52", c => knuddel(c, {
+  ["Elefant", "#d2f53c", c => knuddel(c, {
     fell: ["#e6f1fb", "#a3bcd8", "#6b87aa"], rand: "#33496a", bauch: "#e9f3fc", sohle: "#ffc3d0", augeY: -.28, augeX: .17,
     ohren: c => ohrpaar(c, .57, -.2, .28, .38, -.15, ["#e6f1fb", "#a3bcd8", "#6b87aa"], "#ffc0d0", "#33496a"),
     maske: c => strich(c, "#33496a", .03, c => { c.moveTo(-.05, -.6); c.quadraticCurveTo(-.12, -.7, -.05, -.76); c.moveTo(.03, -.6); c.quadraticCurveTo(.02, -.7, .1, -.75); }),
     schnauze: c => { lachen(c, .15, .17, "#33496a"); for (const [f, b] of [["#33496a", .21], ["#b3cae3", .155]]) strich(c, f, b, c => { c.moveTo(0, -.08); c.bezierCurveTo(0, .25, .02, .36, .2, .33); c.quadraticCurveTo(.29, .3, .29, .2); }); strich(c, "#6b87aa", .018, c => { for (const y of [.02, .1, .18]) { c.moveTo(-.06, y); c.quadraticCurveTo(0, y + .03, .06, y); } }); oval(c, .29, .15, .05, .025, 0, "#ff9db4"); },
   })],
-  ["Löwe", "#252c39", c => knuddel(c, {
+  ["Löwe", "#2a6cff", c => knuddel(c, {
     fell: ["#fff0b8", "#ffcb5c", "#dd962a"], rand: "#74400a", bauch: "#fff3cf", sohle: "#ffbfa0",
     hinten: c => { strich(c, "#dd962a", .06, c => { c.moveTo(.28, .5); c.bezierCurveTo(.75, .5, .6, .2, .74, .16); }); ball(c, .75, .12, .11, "#e8955a", "#b0561a", "#74300a"); },
     ohren: c => { for (let i = 0; i < 14; i++) { const w = i * .4488; flausch(c, Math.cos(w) * .52, -.16 + Math.sin(w) * .46, .19, .19, 0, i % 2 ? ["#f0a060", "#c9682a", "#8a3c0e"] : ["#e88a48", "#b0561a", "#74300a"], "#74300a"); } ohrpaar(c, .42, -.52, .15, .15, 0, ["#fff0b8", "#ffcb5c", "#dd962a"], "#ffb09a", "#74400a"); },
@@ -923,71 +924,71 @@ const TIERE = [
   })],
 ];
 const ALL = [
-  ["Stern", "#3f55b0", c => {
+  ["Stern", "#2b46ff", c => {
     form(c, verlauf(c, -.5, -.6, .5, .6, ["#fffbd0", "#ffd83a", "#e59a0c"]), c => { for (let i = 0; i < 10; i++) { const w = i * .6283 - 1.5708, r = i % 2 ? .34 : .76; c.lineTo(Math.cos(w) * r, Math.sin(w) * r); } });
     for (let i = 0; i < 5; i++) { const w = i * 1.2566 - 1.5708; form(c, "rgb(160 90 0 / .22)", c => { c.moveTo(0, 0); c.lineTo(Math.cos(w) * .76, Math.sin(w) * .76); c.lineTo(Math.cos(w + .6283) * .34, Math.sin(w + .6283) * .34); }); }
   }],
-  ["Mond", "#7a55ad", c => {
-    form(c, kugel(c, -.1, 0, .8, ["#ffffff", "#f2ecd0", "#d6cba0", "#948a62"]), c => { c.arc(0, 0, .7, .75, 5.0); c.quadraticCurveTo(-.32, -.1, .512, .477); });
-    for (const [x, y, r] of [[-.42, -.1, .09], [-.3, .3, .11], [-.18, -.4, .06], [-.05, .45, .06]]) { kreis(c, x, y, r, "rgb(120 110 70 / .4)"); kreis(c, x + .015, y + .02, r * .8, "rgb(255 250 220 / .5)"); } for (const [x, y] of [[.3, -.3], [.5, -.02]]) form(c, "#fff3b0", c => { for (let i = 0; i < 8; i++) { const w = i * .7854, r = i % 2 ? .035 : .12; c.lineTo(x + Math.cos(w) * r, y + Math.sin(w) * r); } });
+  ["Mond", "#7b35f0", c => {
+    form(c, kugel(c, -.1, 0, .8, ["#ffffff", "#f2ecd0", "#d6cba0", "#948a62"]), c => { c.arc(0, 0, .7, .75, 5.0); c.quadraticCurveTo(-.78, -.16, .512, .477); });
+    for (const [x, y, r] of [[-.54, -.1, .08], [-.4, .3, .09], [-.34, -.46, .06], [-.12, .52, .05]]) { kreis(c, x, y, r, "rgb(120 110 70 / .4)"); kreis(c, x + .015, y + .02, r * .8, "rgb(255 250 220 / .5)"); } for (const [x, y] of [[.3, -.3], [.5, -.02]]) form(c, "#fff3b0", c => { for (let i = 0; i < 8; i++) { const w = i * .7854, r = i % 2 ? .035 : .12; c.lineTo(x + Math.cos(w) * r, y + Math.sin(w) * r); } });
   }],
-  ["Komet", "#2f86a2", c => {
-    form(c, verlauf(c, .7, -.6, -.2, .3, ["rgb(255 90 20 / .15)", "#ff7a1f", "#ffd34a"]), c => { c.moveTo(.76, -.62); c.quadraticCurveTo(.2, -.42, -.42, -.1); c.lineTo(.02, .56); c.quadraticCurveTo(.3, .1, .6, -.1); c.lineTo(.32, -.02); });
+  ["Komet", "#12b5e0", c => {
+    form(c, verlauf(c, .7, -.6, -.2, .3, ["#ff3d1f", "#ff8a1f", "#ffe04a"]), c => { c.moveTo(.76, -.62); c.quadraticCurveTo(.2, -.42, -.42, -.1); c.lineTo(.02, .56); c.quadraticCurveTo(.3, .1, .6, -.1); c.lineTo(.32, -.02); });
     ball(c, -.2, .24, .39, "#d9c4ae", "#8d725c", "#3f2d22"); for (const [x, y, r] of [[-.3, .15, .09], [-.08, .35, .1], [-.36, .4, .06], [-.08, .08, .05]]) { kreis(c, x, y, r, "#54402f"); kreis(c, x + .015, y + .02, r * .7, "#7c634e"); }
   }],
-  ["Satellit", "#dc8a3c", c => {
+  ["Satellit", "#ff9a2e", c => {
     c.save(); c.rotate(-.5); platte(c, -.3, -.03, .6, .06, 0, STAHL);
     for (const x of [-.82, .3]) { platte(c, x, -.21, .52, .42, .02, ["#6fb6ff", "#2358b8", "#132f73"]); strich(c, "rgb(255 255 255 / .55)", .014, c => { for (let i = 1; i < 4; i++) { c.moveTo(x + i * .13, -.2); c.lineTo(x + i * .13, .2); } c.moveTo(x, 0); c.lineTo(x + .52, 0); }); }
     platte(c, -.18, -.32, .36, .6, .05, GOLD); strich(c, "#e8edf0", .035, c => { c.moveTo(0, .28); c.lineTo(0, .52); }); form(c, verlauf(c, -.25, 0, .25, 0, STAHL), c => { c.moveTo(-.25, .68); c.quadraticCurveTo(0, .32, .25, .68); }); kreis(c, 0, -.12, .07, "#16324a"); kreis(c, -.02, -.14, .025, "#fff"); c.restore();
   }],
-  ["Rakete", "#62aee0", c => {
+  ["Rakete", "#2fd07a", c => {
     c.save(); c.rotate(.6); form(c, verlauf(c, 0, .4, 0, .84, ["#fff3a0", "#ff9a1f", "#e8361a"]), c => { c.moveTo(-.16, .42); c.quadraticCurveTo(-.2, .65, 0, .84); c.quadraticCurveTo(.2, .65, .16, .42); });
     for (const s of [-1, 1]) form(c, verlauf(c, 0, 0, s * .5, .5, ["#ff7a66", "#b3201a"]), c => { c.moveTo(s * .2, .08); c.quadraticCurveTo(s * .5, .22, s * .46, .55); c.lineTo(s * .18, .4); });
     form(c, verlauf(c, -.3, 0, .3, 0, ["#ffffff", "#e6ebee", "#8d9aa3"]), c => { c.moveTo(0, -.8); c.bezierCurveTo(.3, -.5, .34, .05, .2, .44); c.lineTo(-.2, .44); c.bezierCurveTo(-.34, .05, -.3, -.5, 0, -.8); }); form(c, "#e03a2c", c => { c.moveTo(0, -.8); c.quadraticCurveTo(.18, -.62, .235, -.42); c.lineTo(-.235, -.42); c.quadraticCurveTo(-.18, -.62, 0, -.8); });
     kreis(c, 0, -.16, .155, "#73818a"); kreis(c, 0, -.16, .12, kugel(c, 0, -.16, .12, ["#d0f4ff", "#3a9ad8", "#10497a"])); box(c, -.21, .3, .42, .07, 0, "#e03a2c"); c.restore();
   }],
-  ["Ufo", "#4ea368", c => {
-    form(c, verlauf(c, 0, .15, 0, .8, ["rgb(255 250 150 / .85)", "rgb(255 250 150 / .1)"]), c => { c.moveTo(-.22, .2); c.lineTo(.22, .2); c.lineTo(.42, .78); c.lineTo(-.42, .78); }); form(c, kugel(c, 0, -.2, .45, ["#ffffff", "#a8e6ff", "#4a9ac8"]), c => c.arc(0, -.1, .37, Math.PI, 0));
+  ["Ufo", "#ff4fb0", c => {
+    form(c, verlauf(c, 0, .15, 0, .8, ["#fffbb0", "#ffe23a"]), c => { c.moveTo(-.22, .2); c.lineTo(.22, .2); c.lineTo(.42, .78); c.lineTo(-.42, .78); }); form(c, kugel(c, 0, -.2, .45, ["#ffffff", "#a8e6ff", "#4a9ac8"]), c => c.arc(0, -.1, .37, Math.PI, 0));
     oval(c, 0, -.2, .15, .2, 0, "#7fd84a"); for (const s of [-1, 1]) oval(c, s * .065, -.24, .04, .065, s * .4, "#14181c"); c.fillStyle = verlauf(c, -.8, -.1, .8, .3, STAHL); c.beginPath(); c.ellipse(0, .06, .8, .24, 0, 0, 6.2832); c.fill(); oval(c, 0, .0, .5, .1, 0, "rgb(20 40 50 / .35)");
     [["#ff5a4a", -.58], ["#ffd84a", -.3], ["#5cf08a", 0], ["#ffd84a", .3], ["#ff5a4a", .58]].forEach(([f, x]) => ball(c, x, .16 - x * x * .22, .062, "#fff", f, f));
   }],
-  ["Roboter", "#93bf4c", c => {
+  ["Roboter", "#ffd92e", c => {
     strich(c, "#7b8890", .05, c => { c.moveTo(0, -.52); c.lineTo(0, -.72); }); ball(c, 0, -.74, .085, "#ffd0c0", "#ff3a24", "#a80f0a"); for (const s of [-1, 1]) { platte(c, s * .6 - .075, -.3, .15, .28, .05, GOLD); platte(c, s * .5 - .075, .3, .15, .34, .07, DUNKEL); ball(c, s * .5, .66, .095, "#fff", "#bcc7cd", "#5e6b73"); }
     platte(c, -.36, .24, .72, .48, .1, STAHL); platte(c, -.54, -.54, 1.08, .74, .17, ["#ffffff", "#c3d0d8", "#8d9ba4", "#dfe7eb", "#98a5ad"]); box(c, -.43, -.42, .86, .49, .11, "#101a2c");
     for (const s of [-1, 1]) { ball(c, s * .19, -.23, .125, "#eaffff", "#4fe0ff", "#0d7fb0"); kreis(c, s * .19 - .035, -.275, .035, "#fff"); schraube(c, s * .28, .64, .035); } strich(c, "#4fe0ff", .035, c => { c.moveTo(-.12, -.05); c.quadraticCurveTo(0, .03, .12, -.05); });
     ["#ff5a4a", "#ffd84a", "#5cf08a"].forEach((f, i) => ball(c, -.17 + i * .17, .4, .055, "#fff", f, f)); box(c, -.2, .52, .4, .06, .02, "#3a4953");
   }],
-  ["Astronaut", "#cf5252", c => {
+  ["Astronaut", "#ff4545", c => {
     platte(c, -.5, .42, 1, .36, .14, ["#ffffff", "#ccd4d9", "#8a969e"]); box(c, -.14, .52, .28, .15, .03, "#2f6fc8"); for (const s of [-1, 1]) box(c, s * .62 - .08, -.24, .16, .36, .06, verlauf(c, 0, -.24, 0, .12, STAHL));
     ball(c, 0, -.08, .62, "#ffffff", "#e6ebee", "#8b98a1"); form(c, verlauf(c, -.4, -.4, .4, .3, ["#ffe9a0", "#d98a1a", "#5a2f08", "#1a1008"]), c => c.ellipse(0, -.05, .46, .37, 0, 0, 6.2832)); schein(c, -.2, -.2, .13, .06); kreis(c, .2, .1, .03, "rgb(255 255 255 / .6)");
   }],
-  ["Erde", "#f0cf5a", c => {
+  ["Erde", "#ffeaa0", c => {
     c.save(); c.beginPath(); c.arc(0, 0, .7, 0, 6.2832); c.clip(); kreis(c, 0, 0, .7, kugel(c, 0, 0, .7, ["#b8ecff", "#3a96e0", "#1c5cb8", "#0a2a66"]));
     c.fillStyle = "#4fae4a"; for (const p of [[-.5, -.5, -.05, -.55, -.1, -.25, -.35, -.05, -.62, -.2], [-.3, .02, .0, .1, -.05, .4, -.22, .68, -.34, .3], [.2, -.55, .75, -.5, .75, -.1, .45, -.05, .25, -.25], [.22, -.08, .55, .05, .5, .4, .32, .5, .2, .2]]) { c.beginPath(); for (let i = 0; i <= 10; i += 2) { const n = i % 10, m = (i + 2) % 10, mx = (p[n] + p[m]) / 2, my = (p[n + 1] + p[m + 1]) / 2; if (i) c.quadraticCurveTo(p[n], p[n + 1], mx, my); else c.moveTo(mx, my); } c.fill(); }
     for (const [x, y, b] of [[-.2, -.32, .3], [.35, .12, .28], [-.35, .42, .22]]) oval(c, x, y, b, .045, -.1, "rgb(255 255 255 / .75)"); const g = c.createRadialGradient(-.2, -.25, .3, 0, 0, .72); g.addColorStop(0, "rgb(0 10 40 / 0)"); g.addColorStop(1, "rgb(0 10 40 / .55)"); kreis(c, 0, 0, .7, g); c.restore(); schein(c, -.32, -.38, .15, .08);
   }],
-  ["Saturn", "#8f4590", c => {
+  ["Saturn", "#b02ee0", c => {
     c.save(); c.rotate(-.35); const ring = (a, e) => { for (const [r, b, f] of [[.8, .07, "#f0d9a0"], [.7, .07, "#b88d50"], [.61, .05, "#f7e8c0"]]) { c.strokeStyle = f; c.lineWidth = b; c.lineCap = "butt"; c.beginPath(); c.ellipse(0, 0, r, r * .3, 0, a, e); c.stroke(); } };
     ring(Math.PI, 6.2832); c.save(); c.beginPath(); c.arc(0, 0, .5, 0, 6.2832); c.clip(); ball(c, 0, 0, .5, "#fff3cc", "#eec070", "#8a5418"); for (const [y, h, f] of [[-.3, .07, "rgb(160 95 30 / .4)"], [-.12, .09, "rgb(255 245 210 / .45)"], [.06, .08, "rgb(160 95 30 / .4)"], [.26, .07, "rgb(120 65 20 / .4)"]]) box(c, -.5, y, 1, h, 0, f); c.restore(); ring(0, Math.PI); c.restore();
   }],
-  ["Galaxie", "#5a52d6", c => {
+  ["Galaxie", "#8fd8ff", c => {
     c.save(); c.beginPath(); c.arc(0, 0, .82, 0, 6.2832); c.fillStyle = kugel(c, 0, 0, .82, ["#2a1a5e", "#140d38", "#0a0720"]); c.fill(); c.clip(); c.rotate(-.4); c.scale(1, .62);
     for (let arm = 0; arm < 2; arm++) for (let i = 70; i > 0; i--) { const w = arm * Math.PI + i * .075, r = .1 + i * .0104, z = Math.sin(i * 12.9 + arm * 5) * .05; kreis(c, Math.cos(w) * (r + z), Math.sin(w) * (r + z), .15 - i * .0012, i > 45 ? "rgb(90 140 255 / .16)" : i > 22 ? "rgb(200 110 255 / .2)" : "rgb(255 170 200 / .26)"); if (i % 3 === 0) kreis(c, Math.cos(w) * (r + z * 2), Math.sin(w) * (r + z * 2), .018, "#fff"); }
     const g = c.createRadialGradient(0, 0, 0, 0, 0, .34); g.addColorStop(0, "#fffef0"); g.addColorStop(.35, "#ffe49a"); g.addColorStop(1, "rgb(255 170 90 / 0)"); kreis(c, 0, 0, .34, g); c.restore();
     for (const [x, y, r] of [[-.55, -.42, .022], [.6, .35, .02], [.2, -.66, .024], [-.3, .62, .02], [.62, -.3, .016], [-.68, .2, .016]]) kreis(c, x, y, r, "#fff");
   }],
-  ["Sonne", "#252c39", c => {
+  ["Sonne", "#1f8bff", c => {
     for (let i = 0; i < 16; i++) { c.save(); c.rotate(i * .3927); form(c, i % 2 ? "#ff8a1f" : "#ffc53a", c => { c.moveTo(.45, -.12); c.lineTo(i % 2 ? .74 : .86, 0); c.lineTo(.45, .12); }); c.restore(); }
     ball(c, 0, 0, .54, "#fffde0", "#ffd23a", "#f0850f"); augen(c, .18, -.08, .07); oval(c, -.32, .1, .08, .05, 0, "rgb(255 90 30 / .5)"); oval(c, .32, .1, .08, .05, 0, "rgb(255 90 30 / .5)"); strich(c, "#8a3a08", .045, c => { c.moveTo(-.2, .13); c.quadraticCurveTo(0, .35, .2, .13); });
   }],
 ];
-const PC = [["Schraube", "#a9b4ba"], ["RAM", "#4fb477"], ["SSD", "#ef8f35"], ["CPU", "#f2cf4a"], ["Grafikkarte", "#d94f43"], ["Netzteil", "#76828f"], ["Mainboard", "#2b9a86"], ["Notebook", "#4d8bdc"], ["Monitor", "#9a6bcb"], ["Drucker", "#58b4c9"], ["Server", "#c8709f"], ["Gaming-PC", "#252c39"]].map((t, i) => [...t, BILDER[i]]);
+const PC = [["Schraube", "#ff9a2e"], ["RAM", "#ff6fc0"], ["SSD", "#ffd92e"], ["CPU", "#a04dff"], ["Grafikkarte", "#35cfff"], ["Netzteil", "#9bea3c"], ["Mainboard", "#ff5a4a"], ["Notebook", "#2fd07a"], ["Monitor", "#ffb84a"], ["Drucker", "#2b6bff"], ["Server", "#00d0b8"], ["Gaming-PC", "#fff06a"]].map((t, i) => [...t, BILDER[i]]);
 const reihe = (id, titel, l) => ({ id, titel, teile: l.map(([name, farbe, bild], i) => ({ id: id + i, name, farbe, bild, bunt: i === l.length - 1 })) });
 const SAETZE = [reihe("obst", "Obst", OBST), reihe("tiere", "Tiere", TIERE), reihe("all", "Weltall", ALL), reihe("pc", "PC-Teile", PC)];
 const WECHSEL = 3; // die ersten drei Reihen wechseln sich ab, PC-Teile nur auf Wunsch
 let satzWahl = speicher.lies("symbole", "auto"), satz = null;
 if (satzWahl !== "auto" && !SAETZE.some(s => s.id === satzWahl)) satzWahl = "auto";
-/* ---------- Kulissen: je Symbolreihe ein Hintergrund, hinter dem Automaten und abgedunkelt im Bildschirm ---------- */
+/* ---------- Kulissen: je Symbolreihe ein Hintergrund, hinter dem Automaten und im Bildschirm ---------- */
 const zufall = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }; // immer gleich, damit nichts springt
 function flaeche(c, w, y, h, farben) { c.fillStyle = verlauf(c, 0, y, 0, y + h, farben); c.fillRect(0, y, w, h); }
 function schimmer(c, x, y, r, farbe) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, farbe); g.addColorStop(1, farbe.replace(/\/ [\d.]+\)/, "/ 0)")); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
@@ -1006,40 +1007,40 @@ function palme(c, x, y, g, neig) {
 function baum(c, x, y, g) { c.fillStyle = verlauf(c, x - g * .08, 0, x + g * .08, 0, ["#a87442", "#6b4522"]); c.fillRect(x - g * .07, y - g * .5, g * .14, g * .5); for (const [dx, dy, r] of [[-.24, -.55, .25], [.24, -.55, .25], [0, -.8, .3], [0, -.52, .28]]) ball(c, x + dx * g, y + dy * g, r * g, "#a6e36a", "#4fae44", "#24702c"); }
 function blume(c, x, y, g, farbe) { c.strokeStyle = "#2f8a36"; c.lineWidth = g * .16; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - g * 1.5); c.stroke(); for (let i = 0; i < 5; i++) kreis(c, x + Math.cos(i * 1.257) * g * .42, y - g * 1.7 + Math.sin(i * 1.257) * g * .42, g * .34, farbe); kreis(c, x, y - g * 1.7, g * .3, "#ffd84a"); }
 /* Jede Kulisse: malen(c, Breite, Höhe, l, r) mit l und r als Mitte der sichtbaren Streifen links und rechts vom Automaten;
-   figuren: [Nummer des Symbols, Seite, Höhe 0 bis 1, Größe, Drehung, steht am Boden] · dunkel: Abdunklung im Bildschirm */
+   figuren: [Nummer des Symbols, Seite, Höhe 0 bis 1, Größe, Drehung, steht am Boden] */
 const KULISSEN = {
   obst: {
-    dunkel: .6, figuren: [[9, -1, .87, 1.15, 0, 1], [11, 1, .88, 1.1, 0, 1], [8, -1, .72, .7, .2, 1], [4, 1, .73, .75, 0, 1]],
+    figuren: [[9, -1, .87, 1.15, 0, 1], [11, 1, .88, 1.1, 0, 1], [8, -1, .72, .7, .2, 1], [4, 1, .73, .75, 0, 1]],
     malen(c, w, h, l, r) {
-      flaeche(c, w, 0, h * .56, ["#1f9fd0", "#7fd8e6", "#ffe9b0"]); schimmer(c, r, h * .17, h * .3, "rgb(255 240 170 / .9)"); kreis(c, r, h * .17, h * .055, "#fff6c4"); wolke(c, l, h * .13, h * .035); wolke(c, w * .7, h * .3, h * .03);
-      flaeche(c, w, h * .55, h * .13, ["#1787b8", "#2cc0cf"]); for (let i = 0; i < 70; i++) { c.fillStyle = "rgb(255 255 255 / .45)"; c.fillRect(zufall(i) * w, h * (.56 + zufall(i + 90) * .11), 10 + zufall(i + 40) * 26, 1.6); }
-      huegel(c, w, h, h * .685, h * .012, 5, 1, ["#fff0bd", "#f3cf80", "#d59f4e"]); for (let i = 0; i < 160; i++) kreis(c, zufall(i + 300) * w, h * (.72 + zufall(i + 500) * .28), 1.3, "rgb(150 95 30 / .35)");
+      flaeche(c, w, 0, h * .56, ["#0a86ff", "#38cdff", "#c8f6ff"]); schimmer(c, r, h * .17, h * .3, "rgb(255 240 170 / .9)"); kreis(c, r, h * .17, h * .055, "#fff6c4"); wolke(c, l, h * .13, h * .035); wolke(c, w * .7, h * .3, h * .03);
+      flaeche(c, w, h * .55, h * .13, ["#0077e0", "#12d6d6"]); for (let i = 0; i < 24; i++) { c.fillStyle = "rgb(255 255 255 / .7)"; c.fillRect(zufall(i) * w, h * (.56 + zufall(i + 90) * .11), 16 + zufall(i + 40) * 30, 3); }
+      huegel(c, w, h, h * .685, h * .012, 5, 1, ["#fff0a0", "#ffd55a", "#ffb13b"]);
       palme(c, l - h * .03, h * .75, h * .42, .5); palme(c, r + h * .03, h * .76, h * .47, -.55);
     },
   },
   tiere: {
-    dunkel: .62, figuren: [[7, -1, .72, .85, 0, 1], [11, -1, .9, 1.15, 0, 1], [4, 1, .73, .85, 0, 1], [9, 1, .9, 1.15, 0, 1]],
+    figuren: [[7, -1, .72, .85, 0, 1], [11, -1, .9, 1.15, 0, 1], [4, 1, .73, .85, 0, 1], [9, 1, .9, 1.15, 0, 1]],
     malen(c, w, h, l, r) {
-      flaeche(c, w, 0, h * .7, ["#4fb0ee", "#a6dcfa", "#e8f8e8"]); schimmer(c, l, h * .13, h * .25, "rgb(255 245 170 / .95)"); kreis(c, l, h * .13, h * .05, "#ffe97a"); wolke(c, r, h * .14, h * .038); wolke(c, w * .3, h * .27, h * .028);
-      huegel(c, w, h, h * .55, h * .06, 3, .4, ["#a9dc86", "#79bf62"]); huegel(c, w, h, h * .63, h * .045, 4, 2, ["#8fd467", "#4f9f45"]); baum(c, l - h * .03, h * .63, h * .24); baum(c, r + h * .035, h * .64, h * .27);
-      huegel(c, w, h, h * .7, h * .02, 5, .5, ["#8ee060", "#4fae40", "#2c7a2e"]); const f = ["#ff7fa8", "#ffffff", "#ffb03a", "#b58cff", "#ff6a5a"]; for (let i = 0; i < 90; i++) { const t = zufall(i + 60); blume(c, zufall(i) * w, h * (.75 + t * .25), 3 + t * 4, f[i % 5]); }
+      flaeche(c, w, 0, h * .7, ["#1493ff", "#62cbff", "#d6f7ff"]); schimmer(c, l, h * .13, h * .25, "rgb(255 245 170 / .95)"); kreis(c, l, h * .13, h * .05, "#ffe97a"); wolke(c, r, h * .14, h * .038); wolke(c, w * .3, h * .27, h * .028);
+      huegel(c, w, h, h * .55, h * .06, 3, .4, ["#a8ee5a", "#5fce3e"]); huegel(c, w, h, h * .63, h * .045, 4, 2, ["#7fe03c", "#2fae3a"]); baum(c, l - h * .03, h * .63, h * .24); baum(c, r + h * .035, h * .64, h * .27);
+      huegel(c, w, h, h * .7, h * .02, 5, .5, ["#8df04a", "#3fc93c", "#1f9a3a"]); const f = ["#ff7fa8", "#ffffff", "#ffb03a", "#b58cff", "#ff6a5a"]; for (let i = 0; i < 46; i++) { const t = zufall(i + 60); blume(c, zufall(i) * w, h * (.75 + t * .25), 5 + t * 5, f[i % 5]); }
     },
   },
   all: {
-    dunkel: .35, figuren: [[4, -1, .3, 1, .15, 0], [7, -1, .82, 1, 0, 1], [5, 1, .42, .95, .1, 0], [6, 1, .83, 1, 0, 1]],
+    figuren: [[4, -1, .3, 1, .15, 0], [7, -1, .82, 1, 0, 1], [5, 1, .42, .95, .1, 0], [6, 1, .83, 1, 0, 1]],
     malen(c, w, h, l, r) {
-      flaeche(c, w, 0, h, ["#070616", "#15103c", "#2c1650"]); schimmer(c, l + w * .06, h * .5, h * .5, "rgb(200 60 170 / .38)"); schimmer(c, r - w * .05, h * .28, h * .5, "rgb(50 110 230 / .42)"); schimmer(c, w * .5, h * .8, h * .5, "rgb(255 120 80 / .2)");
-      for (let i = 0; i < 420; i++) kreis(c, zufall(i) * w, zufall(i + 700) * h, .5 + zufall(i + 1300) ** 4 * 2.2, ["#ffffff", "#cfe0ff", "#ffe9c4"][i % 3]);
+      flaeche(c, w, 0, h, ["#1a1080", "#4a1fc0", "#b0309a"]); schimmer(c, l + w * .06, h * .5, h * .5, "rgb(200 60 170 / .38)"); schimmer(c, r - w * .05, h * .28, h * .5, "rgb(50 110 230 / .42)"); schimmer(c, w * .5, h * .8, h * .5, "rgb(255 120 80 / .2)");
+      for (let i = 0; i < 130; i++) kreis(c, zufall(i) * w, zufall(i + 700) * h, 1 + zufall(i + 1300) ** 4 * 2.2, ["#ffffff", "#cfe0ff", "#ffe9c4"][i % 3]);
       for (const [x, y, g] of [[l + h * .06, h * .09, 9], [r - h * .06, h * .6, 8], [l - h * .04, h * .55, 7]]) form(c, "#fff", c => { for (let i = 0; i < 8; i++) { const k = i * .7854, q = i % 2 ? g * .16 : g; c.lineTo(x + Math.cos(k) * q, y + Math.sin(k) * q); } });
       ball(c, r, h * .15, h * .085, "#ffe0b0", "#e08a4a", "#5a2430"); c.save(); c.translate(r, h * .15); c.rotate(-.35); for (const q of [.15, .135]) { c.strokeStyle = q > .14 ? "#f4d9a4" : "#b98a58"; c.lineWidth = h * .01; c.beginPath(); c.ellipse(0, 0, h * q, h * q * .28, 0, -.35, Math.PI + .35); c.stroke(); } c.restore();
-      huegel(c, w, h, h * .83, h * .022, 5, .3, ["#b9b4c8", "#77718c", "#3c3750"]); for (let i = 0; i < 26; i++) { const x = zufall(i + 30) * w, y = h * (.87 + zufall(i + 80) * .12), g = h * (.008 + zufall(i + 120) * .016); oval(c, x, y, g * 1.8, g * .7, 0, "#4c4663"); oval(c, x, y + g * .16, g * 1.55, g * .5, 0, "#6d6783"); }
+      huegel(c, w, h, h * .83, h * .022, 5, .3, ["#d9ccff", "#9a86e8", "#5f48b8"]); for (let i = 0; i < 26; i++) { const x = zufall(i + 30) * w, y = h * (.87 + zufall(i + 80) * .12), g = h * (.008 + zufall(i + 120) * .016); oval(c, x, y, g * 1.8, g * .7, 0, "#5a45b0"); oval(c, x, y + g * .16, g * 1.55, g * .5, 0, "#8570d8"); }
     },
   },
   pc: {
-    dunkel: .45, figuren: [[3, -1, .3, 1, 0, 0], [4, -1, .72, 1.05, 0, 0], [6, 1, .3, 1.05, 0, 0], [5, 1, .72, 1, 0, 0]],
+    figuren: [[3, -1, .3, 1, 0, 0], [4, -1, .72, 1.05, 0, 0], [6, 1, .3, 1.05, 0, 0], [5, 1, .72, 1, 0, 0]],
     malen(c, w, h) {
-      flaeche(c, w, 0, h, ["#0c3f38", "#0a2f2c", "#061d1d"]); c.lineCap = c.lineJoin = "round";
-      for (let i = 0; i < 90; i++) { let x = Math.round(zufall(i) * w / 16) * 16, y = Math.round(zufall(i + 200) * h / 16) * 16; const f = ["#1f8a6c", "#2fae86", "#c79a3c"][i % 3], ri = zufall(i + 400) > .5 ? 1 : -1; c.strokeStyle = f; c.lineWidth = 2.4; c.globalAlpha = .75; c.beginPath(); c.moveTo(x, y); kreis(c, x, y, 5, f); c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 4; k++) { const n = (2 + Math.floor(zufall(i * 7 + k) * 5)) * 16; if (k % 2) { x += n * ri * .4; y += n * .4; } else if (i % 2) y += n; else x += n * ri; c.lineTo(x, y); } c.stroke(); kreis(c, x, y, 5, f); kreis(c, x, y, 2, "#061d1d"); }
+      flaeche(c, w, 0, h, ["#00a37a", "#008a78", "#006a70"]); c.lineCap = c.lineJoin = "round";
+      for (let i = 0; i < 44; i++) { let x = Math.round(zufall(i) * w / 16) * 16, y = Math.round(zufall(i + 200) * h / 16) * 16; const f = ["#2fe0a0", "#7dffc0", "#ffd23f"][i % 3], ri = zufall(i + 400) > .5 ? 1 : -1; c.strokeStyle = f; c.lineWidth = 4; c.globalAlpha = .75; c.beginPath(); c.moveTo(x, y); kreis(c, x, y, 5, f); c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 4; k++) { const n = (2 + Math.floor(zufall(i * 7 + k) * 5)) * 16; if (k % 2) { x += n * ri * .4; y += n * .4; } else if (i % 2) y += n; else x += n * ri; c.lineTo(x, y); } c.stroke(); kreis(c, x, y, 5, f); kreis(c, x, y, 2, "#005a5c"); }
       c.globalAlpha = 1; for (let i = 0; i < 16; i++) { const x = zufall(i + 610) * w, y = zufall(i + 640) * h; schimmer(c, x, y, 26, i % 2 ? "rgb(90 255 170 / .6)" : "rgb(80 200 255 / .6)"); kreis(c, x, y, 3, "#eafff4"); }
     },
   },
@@ -1048,8 +1049,7 @@ function maleKulisse(cv, innen) {
   const w = cv.clientWidth, h = cv.clientHeight, m = Math.min(devicePixelRatio, 2), k = KULISSEN[satz.id]; if (!w || !h) return;
   cv.width = Math.round(w * m); cv.height = Math.round(h * m); const c = cv.getContext("2d"); c.setTransform(m, 0, 0, m, 0, 0);
   const rand = innen ? w * .22 : (w - $("spiel").offsetWidth) / 2, l = Math.max(rand / 2, 20), r = w - l; k.malen(c, w, h, l, r);
-  if (innen) { c.fillStyle = "rgb(6 8 26 / " + k.dunkel + ")"; c.fillRect(0, 0, w, h); return; }
-  if (rand < 50) return; // kaum Platz neben dem Automaten
+  if (innen || rand < 50) return; // kaum Platz neben dem Automaten
   for (const [i, seite, y, gr, dreh, steht] of k.figuren) {
     const g = Math.min(rand * .4, h * .1) * gr, x = seite < 0 ? l : r; if (steht) oval(c, x, y * h + g * .74, g * .75, g * .13, 0, "rgb(0 0 0 / .28)");
     c.save(); c.translate(x, y * h); c.rotate(dreh); c.scale(g, g); satz.teile[i].bild(c); c.restore();
@@ -1066,32 +1066,42 @@ function setzeSatz(naechster) { // naechster: neue Runde, bei "auto" kommt die n
   $("satzname").textContent = s.titel; zeigeKette(); zeigeKulisse();
 }
 
-/* Jedes Teil wird einmal je Größe vorgezeichnet: Metallscheibe und Glanz bleiben stehen (Licht kommt immer von oben links), nur das Bild dreht sich mit. */
+/* Jedes Teil wird einmal je Größe vorgezeichnet: glatte Farbscheibe mit hellem Ring, darauf das Symbol mit dunklem Umriss. Nur das Symbol dreht sich mit. */
 const vorrat = new Map();
 function misch(hex, f) { const z = f > 0 ? 255 : 0, a = Math.abs(f); return "rgb(" + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - a) + z * a)).join(" ") + ")"; }
 function leinwand(pr, male) { const cv = document.createElement("canvas"); cv.width = cv.height = 2 * pr + 4; const c = cv.getContext("2d"); c.translate(pr + 2, pr + 2); c.scale(pr, pr); male(c); return cv; }
+const UMRISS = "#1d1147";
 function maleScheibe(c, farbe, bunt) {
-  const ring = c.createConicGradient(-2.36, 0, 0);
-  (bunt ? ["#ff5f6d", "#ffd75e", "#6fe08d", "#5ce1ff", "#a77bff", "#ff5f6d"] : [.75, .1, -.35, .15, .55, 0, -.4, .1, .75].map(f => misch(farbe, f))).forEach((f, i, l) => ring.addColorStop(i / (l.length - 1), f));
-  kreis(c, 0, 0, 1, misch(farbe, -.55)); kreis(c, 0, 0, .975, ring); kreis(c, 0, 0, .885, verlauf(c, -.6, -.65, .6, .65, [misch(farbe, -.5), misch(farbe, .55)]));
-  kreis(c, 0, 0, .86, verlauf(c, -.55, -.65, .55, .65, [misch(farbe, .5), misch(farbe, .15), misch(farbe, -.1), misch(farbe, .15), misch(farbe, -.18)]));
-  c.lineWidth = .012; for (let r = .1, i = 0; r < .85; r += .03, i++) { c.strokeStyle = i % 2 ? "rgb(255 255 255 / .13)" : "rgb(0 0 0 / .07)"; c.beginPath(); c.arc(0, 0, r, 0, 6.2832); c.stroke(); }
+  kreis(c, 0, 0, 1, UMRISS);
+  let rand = "#fff"; if (bunt) { rand = c.createConicGradient(-2.36, 0, 0); ["#ff3b4e", "#ffd21f", "#2fe06a", "#1fc8ff", "#a04dff", "#ff3b4e"].forEach((f, i, l) => rand.addColorStop(i / (l.length - 1), f)); }
+  kreis(c, 0, 0, .945, rand); kreis(c, 0, 0, .845, verlauf(c, 0, -.85, 0, .85, [misch(farbe, .22), farbe, misch(farbe, -.12)]));
 }
-function maleGlanz(c) {
-  c.save(); c.beginPath(); c.arc(0, 0, .97, 0, 6.2832); c.clip();
-  c.fillStyle = verlauf(c, -.3, -1, .1, 0, ["rgb(255 255 255 / .5)", "rgb(255 255 255 / .04)"]); c.beginPath(); c.ellipse(-.08, -.62, .74, .4, -.12, 0, 6.2832); c.fill();
-  const g = c.createRadialGradient(-.2, -.25, .6, 0, 0, 1); g.addColorStop(0, "transparent"); g.addColorStop(1, "rgb(0 0 0 / .26)"); kreis(c, 0, 0, 1, g); c.restore();
+const masse = new Map();
+function mass(teil) { // Mitte und Reichweite des Symbols, damit jedes die Scheibe gleich gut füllt
+  let m = masse.get(teil.id); if (m) return m;
+  const n = 200, cv = document.createElement("canvas"); cv.width = cv.height = n; const c = cv.getContext("2d"); c.translate(n / 2, n / 2); c.scale(80, 80); maleSymbol(c, teil);
+  const d = c.getImageData(0, 0, n, n).data, p = []; let l = n, r = 0, o = n, u = 0;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (d[(y * n + x) * 4 + 3] > 100) { p.push(x, y); l = Math.min(l, x); r = Math.max(r, x); o = Math.min(o, y); u = Math.max(u, y); }
+  const mx = (l + r) / 2, my = (o + u) / 2; let weit = 1; for (let i = 0; i < p.length; i += 2) weit = Math.max(weit, Math.hypot(p[i] - mx, p[i + 1] - my));
+  m = { x: (mx - n / 2) / 80, y: (my - n / 2) / 80, s: Math.min(.85, 1.09 - .38 * p.length / 2 / (Math.PI * weit * weit)) * 80 / weit }; masse.set(teil.id, m); return m;
+}
+function maleSymbol(c, teil) { nurKopf = true; try { teil.bild(c); } finally { nurKopf = false; } }
+function leuchte(cv, hoch) { // Farben satter, hoch < 1 hellt dunkle Stellen auf
+  const c = cv.getContext("2d"), b = c.getImageData(0, 0, cv.width, cv.height), d = b.data;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const g = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; for (let k = 0; k < 3; k++) d[i + k] = g + (d[i + k] - g) * 1.25 + 6; if (hoch < 1) for (let k = 0; k < 3; k++) d[i + k] = 255 * Math.pow(d[i + k] / 255, hoch); }
+  c.putImageData(b, 0, 0); return cv;
 }
 function vorlage(teil, pr) {
   const k = teil.id + "/" + pr; let v = vorrat.get(k);
   if (!v) {
     if (vorrat.size > 160) vorrat.clear();
+    const m = mass(teil), b = leuchte(leinwand(pr, c => { c.scale(m.s, m.s); c.translate(-m.x, -m.y); maleSymbol(c, teil); }), teil.id.startsWith("pc") ? .7 : 1);
+    const dunkel = leinwand(pr, c => { c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(b, 0, 0); c.globalCompositeOperation = "source-in"; c.fillStyle = UMRISS; c.fillRect(0, 0, 2 * pr + 4, 2 * pr + 4); });
     v = {
       grund: leinwand(pr, c => maleScheibe(c, teil.farbe, teil.bunt)),
-      bild: leinwand(pr, c => { // Schatten unter dem ganzen Bild
-        const b = leinwand(pr, teil.bild); c.setTransform(1, 0, 0, 1, 0, 0); c.shadowColor = "rgb(0 0 0 / .55)"; c.shadowBlur = pr * .09; c.drawImage(b, 0, 0);
+      bild: leinwand(pr, c => { // Umriss: das dunkle Abbild rundum versetzt, darüber das Symbol
+        c.setTransform(1, 0, 0, 1, 0, 0); const d = Math.max(.9, pr * .042); for (let i = 0; i < 20; i++) c.drawImage(dunkel, Math.cos(i * .31416) * d, Math.sin(i * .31416) * d); c.drawImage(b, 0, 0);
       }),
-      glanz: leinwand(pr, maleGlanz),
     };
     vorrat.set(k, v);
   }
@@ -1099,8 +1109,8 @@ function vorlage(teil, pr) {
 }
 function zeichneTeil(c, stufe, x, y, r, winkel, teil = TEILE[stufe]) {
   const pr = Math.max(8, Math.ceil(c.getTransform().a * (c === ctx ? TEILE[stufe].r : r))), v = vorlage(teil, pr), h = -pr - 2;
-  c.save(); c.translate(x, y); c.scale(r / pr, r / pr);
-  c.drawImage(v.grund, h, h); c.rotate(winkel); c.drawImage(v.bild, h, h); c.rotate(-winkel); c.drawImage(v.glanz, h, h);
+  c.save(); c.imageSmoothingQuality = "high"; c.translate(x, y); c.scale(r / pr, r / pr);
+  c.drawImage(v.grund, h, h); c.rotate(winkel); c.drawImage(v.bild, h, h);
   c.restore();
 }
 
@@ -1116,18 +1126,18 @@ function male() {
   ctx.setTransform(m, 0, 0, m, beben ? (Math.random() - .5) * beben * m : 0, beben ? (Math.random() - .5) * beben * m : 0);
 
   // Kiste
-  box(ctx, 0, LINIE - 22, B, H - LINIE + 22, [4, 4, 14, 14], verlauf(ctx, 0, 0, B, 0, ["#ffc14a", "#c4741a", "#ffc14a"]));
-  box(ctx, LINKS, LINIE - 22, RECHTS - LINKS, BODEN - LINIE + 22, [0, 0, 6, 6], verlauf(ctx, 0, LINIE, 0, BODEN, ["#18214a", "#0e1430"]));
+  box(ctx, 0, LINIE - 22, B, H - LINIE + 22, [4, 4, 14, 14], verlauf(ctx, 0, 0, B, 0, ["#ffd23f", "#ff9d1f", "#ffd23f"]));
+  box(ctx, LINKS, LINIE - 22, RECHTS - LINKS, BODEN - LINIE + 22, [0, 0, 6, 6], verlauf(ctx, 0, LINIE, 0, BODEN, ["#3a48d8", "#1f1f8f"]));
   let gefahr = 0;
   for (const k of koerper) gefahr = Math.max(gefahr, k.oben);
   const blinkt = gefahr > .25;
-  ctx.strokeStyle = blinkt ? "#ff4a34" : "#7f8bc4"; ctx.lineWidth = blinkt ? 4 : 2; ctx.setLineDash([10, 8]);
+  ctx.strokeStyle = blinkt ? "#ff4a34" : "#ffffff"; ctx.lineWidth = blinkt ? 4 : 2.5; ctx.setLineDash([10, 8]);
   ctx.beginPath(); ctx.moveTo(LINKS, LINIE); ctx.lineTo(RECHTS, LINIE); ctx.stroke(); ctx.setLineDash([]);
 
   // Gehaltenes Teil mit Ziellinie
   if (!vorbei) {
     const r = TEILE[aktuell].r, x = begrenze(zielX, r), da = 1 - wartet / PAUSE;
-    if (da >= 1) { ctx.strokeStyle = "rgb(255 255 255 / .28)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, LINIE); ctx.lineTo(x, BODEN); ctx.stroke(); }
+    if (da >= 1) { ctx.strokeStyle = "rgb(255 255 255 / .5)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, LINIE); ctx.lineTo(x, BODEN); ctx.stroke(); }
     if (da > .3) zeichneTeil(ctx, aktuell, x, HALTE_Y, r * Math.min(1, (da - .3) / .5), 0);
   }
   for (const k of koerper) {
@@ -1150,7 +1160,7 @@ function kleinesBild(cv, stufe, r, teil) {
   const m = passeAn(cv, 2), c = cv.getContext("2d");
   c.setTransform(m, 0, 0, m, 0, 0); c.clearRect(0, 0, 2, 2);
   if (stufe >= 0) return zeichneTeil(c, stufe, 1, 1, r, 0, teil);
-  kreis(c, 1, 1, r, "#2a3154"); c.fillStyle = W; c.font = "700 1px Bahnschrift, 'Segoe UI', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", 1, 1.06);
+  kreis(c, 1, 1, r, "#5546c8"); c.fillStyle = W; c.font = "700 1px Bahnschrift, 'Segoe UI', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", 1, 1.06);
 }
 function zeigeStand() {
   $("punkte").textContent = punkte.toLocaleString("de-DE");
